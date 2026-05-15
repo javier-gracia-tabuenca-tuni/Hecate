@@ -1,7 +1,8 @@
 # ============================================
 # Stage 1: Load data and dump at build time
 # ============================================
-FROM postgres:15 AS builder
+# syntax=docker/dockerfile:1
+FROM --platform=linux/amd64 postgres:15 AS builder
 
 ENV POSTGRES_DB=hecate
 ENV POSTGRES_USER=postgres
@@ -31,7 +32,7 @@ RUN set -e; \
 # ============================================
 # Stage 2: Lean runtime image with dump only
 # ============================================
-FROM postgres:15
+FROM --platform=linux/amd64 postgres:15
 
 ENV POSTGRES_DB=hecate
 ENV POSTGRES_USER=postgres

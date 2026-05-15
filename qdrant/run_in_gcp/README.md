@@ -21,6 +21,7 @@ gcloud compute instances create hecate-embedding \
   --image-family=pytorch-2-9-cu129-ubuntu-2204-nvidia-580 \
   --image-project=deeplearning-platform-release \
   --boot-disk-size=100GB \
+  --boot-disk-type=pd-ssd \
   --maintenance-policy=TERMINATE \
   --metadata="ssh-keys=$USERNAME:$(cat ~/.ssh/gcp_hecate.pub)"
 ```
@@ -70,7 +71,7 @@ gcloud compute ssh hecate-embedding \
 curl -fsSL https://get.docker.com | sudo sh
 sudo usermod -aG docker $USER
 newgrp docker
-sudo apt install -y python3.10-venv
+sudo apt install -y python3.10-venv postgresql-client
 ```
 
 ## 7. Start PostgreSQL and Qdrant on VM
@@ -82,6 +83,7 @@ gcloud auth configure-docker europe-west1-docker.pkg.dev
 # Pull + start PostgreSQL
 docker run -d --name hecate-db \
   -p 5432:5432 \
+  -e POSTGRES_PASSWORD=your_password \
   europe-west1-docker.pkg.dev/atlas-development-270609/hecate/postgres
 
 # Start Qdrant (pulled from Docker Hub)
@@ -90,7 +92,21 @@ docker run -d --name qdrant \
   qdrant/qdrant:latest
 ```
 
-## 8. Run embedding builder
+## 8. Wait for PostgreSQL to be ready
+
+The first run restores a large dump — can take 10-20 min. Wait until ready:
+
+```bash
+# Watch logs until restore completes
+docker logs -f hecate-db 2>&1 | grep -m1 "database system is ready to accept connections"
+
+# Verify data loaded
+psql -h localhost -U postgres -d hecate -c "SELECT count(*) FROM vocab_27_feb_2026.concept;"
+```
+
+> Expected: ~7.5M rows. If 0, restore still running — wait and retry.
+
+## 9. Run embedding builder
 
 ```bash
 cd ~/qdrant
@@ -101,7 +117,7 @@ cp config.template .env
 
 PyTorch will auto-detect the T4 (CUDA) and use it for embeddings.
 
-## 9. Copy results back
+## 10. Copy results back
 
 ```bash
 gcloud compute scp --recurse hecate-embedding:~/qdrant/collections ./collections \
@@ -111,7 +127,7 @@ gcloud compute scp --recurse hecate-embedding:~/qdrant/collections ./collections
 
 Then copy `collections/` into `qdrant/collections/` and build Docker images as usual.
 
-## 10. Delete VM when done
+## 11. Delete VM when done
 
 ```bash
 gcloud compute instances delete hecate-embedding --zone=europe-west1-b --project=atlas-development-270609

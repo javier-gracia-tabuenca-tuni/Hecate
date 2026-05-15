@@ -98,7 +98,7 @@ else
     load_csv "$DATA_DIR/DRUG_STRENGTH.csv" "drug_strength" "$VOCAB_SCHEMA"
     
     # Hecate-specific tables (comma-delimited, not tab)
-    local phoebe_file=""
+    phoebe_file=""
     [ -f "$DATA_DIR/PHOEBE.csv" ] && phoebe_file="$DATA_DIR/PHOEBE.csv"
     [ -f "$DATA_DIR/phoebe.csv" ] && phoebe_file="$DATA_DIR/phoebe.csv"
     if [ -n "$phoebe_file" ]; then
