@@ -11,6 +11,7 @@ from last checkpoint. Checkpoints saved in .checkpoint_<collection>.
 
 import os
 import sys
+import signal
 import uuid
 from typing import List, Optional
 from dataclasses import dataclass
@@ -215,30 +216,35 @@ class CollectionBuilder:
         last_name = checkpoint or ""
 
         with tqdm(total=total_hint, initial=already_done, desc="Embed+upload", unit="names") as pbar:
-            try:
-                for name, group in self._stream_name_groups(query, params):
-                    batch_names.append(name)
-                    batch_groups.append(group)
-                    last_name = name
-
-                    if len(batch_names) >= self.BATCH_SIZE:
-                        self._flush(collection_name, batch_names, batch_groups, pbar)
-                        self._save_checkpoint(collection_name, last_name)
-                        uploaded += len(batch_names)
-                        batch_names = []
-                        batch_groups = []
-
-                # flush remainder
-                if batch_names:
-                    self._flush(collection_name, batch_names, batch_groups, pbar)
-                    uploaded += len(batch_names)
-
-            except KeyboardInterrupt:
+            def _pause(signum, frame):
                 if last_name:
                     self._save_checkpoint(collection_name, last_name)
                 print(f"\nPaused. Checkpoint saved: '{last_name}'")
-                print(f"Restart the script to continue from this point.")
+                print("Restart the script to continue.")
                 sys.exit(0)
+
+            signal.signal(signal.SIGINT, _pause)
+            signal.signal(signal.SIGTERM, _pause)
+
+            for name, group in self._stream_name_groups(query, params):
+                batch_names.append(name)
+                batch_groups.append(group)
+                last_name = name
+
+                if len(batch_names) >= self.BATCH_SIZE:
+                    self._flush(collection_name, batch_names, batch_groups, pbar)
+                    self._save_checkpoint(collection_name, last_name)
+                    uploaded += len(batch_names)
+                    batch_names = []
+                    batch_groups = []
+
+            # flush remainder
+            if batch_names:
+                self._flush(collection_name, batch_names, batch_groups, pbar)
+                uploaded += len(batch_names)
+
+            signal.signal(signal.SIGINT, signal.SIG_DFL)
+            signal.signal(signal.SIGTERM, signal.SIG_DFL)
 
         self._clear_checkpoint(collection_name)
         print(f"Uploaded {uploaded:,} new points to '{collection_name}' (total: {already_done + uploaded:,})")
