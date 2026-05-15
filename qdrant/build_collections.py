@@ -51,7 +51,7 @@ class ConceptData:
 class CollectionBuilder:
     EMBEDDING_MODEL = "BAAI/bge-large-en-v1.5"
     EMBEDDING_DIMENSIONS = 1024
-    BATCH_SIZE = 128
+    BATCH_SIZE = 512
 
     def __init__(self, pg_host, pg_port, pg_user, pg_password, pg_dbname,
                  vocab_schema, qdrant_url):
@@ -63,7 +63,7 @@ class CollectionBuilder:
             "dbname": pg_dbname,
         }
         self.vocab_schema = vocab_schema
-        self.qdrant_client = QdrantClient(url=qdrant_url)
+        self.qdrant_client = QdrantClient(url=qdrant_url, timeout=300)
 
         print(f"Loading embedding model: {self.EMBEDDING_MODEL}")
         print("(First run downloads ~1.3GB to ~/.cache/huggingface/)")
@@ -75,6 +75,8 @@ class CollectionBuilder:
     def _get_device(self) -> str:
         try:
             import torch
+            if torch.cuda.is_available():
+                return "cuda"
             if torch.backends.mps.is_available():
                 return "mps"
         except Exception:
@@ -147,7 +149,7 @@ class CollectionBuilder:
         conn = self.get_pg_connection()
         try:
             with conn.cursor(name="stream_cur") as cur:
-                cur.itersize = 2000
+                cur.itersize = 20000
                 cur.execute(query, params)
                 current_name = None
                 group: List[ConceptData] = []
