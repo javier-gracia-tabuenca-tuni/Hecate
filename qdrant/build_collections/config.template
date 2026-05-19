@@ -1,0 +1,18 @@
+# Configuration Template
+# Copy this to .env and fill in your actual values
+
+# PostgreSQL
+PG_HOST=localhost
+PG_PORT=5432
+PG_USER=postgres
+PG_PASSWORD=your_password
+PG_DBNAME=hecate
+VOCAB_SCHEMA=vocab_27_feb_2026
+
+# Qdrant
+QDRANT_URL=http://localhost:6333
+
+# Google Cloud (Vertex AI) — uses GOOGLE_APPLICATION_CREDENTIALS for auth
+GOOGLE_APPLICATION_CREDENTIALS=/Users/javier/keys/atlas-development-270609-410deaacc58b.json
+GOOGLE_CLOUD_PROJECT=atlas-development-270609
+GOOGLE_CLOUD_LOCATION=europe-north1

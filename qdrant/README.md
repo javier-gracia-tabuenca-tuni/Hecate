@@ -9,199 +9,104 @@ Two collections are created:
 1. **`meddra`** - Main concept collection indexed by concept names
 2. **`synonyms`** - Synonym collection indexed by concept synonym names
 
-Both collections use the **BAAI/bge-large-en-v1.5** model with 1024 dimensions, running locally.
+Both collections use **Google Gemini `text-multilingual-embedding-002`** with 768 dimensions.
+
+## Directory Structure
+
+```
+qdrant/
+  build_collections/       # Scripts to build the collections
+    build_collections.py   # Main builder script
+    build.sh               # Setup + run script
+    requirements.txt
+    config.template        # Copy to .env and fill in credentials
+    collections/           # Qdrant storage output (copied here after build)
+  Dockerfile               # Packages collections/ into hecate-qdrant image
+```
 
 ## Prerequisites
 
 - PostgreSQL database with OHDSI vocabulary loaded
 - Qdrant instance running (local or remote)
 - Python 3.8+
-- **No API key required** - embeddings run locally on your machine
+- Google API key with Gemini API enabled
 
-## Installation
-
-```bash
-cd qdrant
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-**Note:** On first run, the BAAI embedding model (~1.3GB) will be automatically downloaded to `~/.cache/huggingface/`. This is a one-time download.
-
-## Configuration
-
-### Option 1: Using .env file (Recommended)
-
-Copy the configuration template and edit it:
+## Quick Start
 
 ```bash
+cd qdrant/build_collections
+
 cp config.template .env
-# Then edit .env with your actual values
-```
+# Edit .env — set PG_*, QDRANT_URL, GOOGLE_API_KEY
 
-The script will automatically load the `.env` file if `python-dotenv` is installed.
-
-### Option 2: Environment Variables
-
-Alternatively, set environment variables directly:
-
-```bash
-# PostgreSQL connection
-export PG_HOST=localhost
-export PG_PORT=5432
-export PG_USER=postgres
-export PG_PASSWORD=your_password
-export PG_DBNAME=hecate
-export VOCAB_SCHEMA=vocab_27_feb_2026
-
-# OpenAI API key (required)
-export OPENAI_API_KEY=sk-your-key-here
-```
-
-## Usage
-
-### Quick Start with build.sh (Recommended)
-
-```bash
-cd qdrant
-
-# Create and configure .env file
-cp config.template .env
-# Edit .env with your actual credentials
-
-# Run the build script (handles venv setup and dependencies)
 ./build.sh
 ```
 
-### Manual Build
+`build.sh` creates the virtualenv, installs dependencies, and runs the builder.
 
-Build all collections manually:
+## Configuration
 
-```bash
-cd qdrant
-
-# Setup
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# Configure
-cp config.template .env
-# Edit .env with your credentials
-
-# Build
-python build_collections.py
-```
-
-This will:
-1. Connect to PostgreSQL and fetch all concepts and synonyms
-2. Generate embeddings using OpenAI (this will incur API costs ~$2-3)
-3. Load the BAAI/bge-large-en-v1.5 model (downloads on first run)
-3. Generate embeddings locally using your CPU/GPU
-4. Create the `meddra` and `synonyms` collections in Qdrant
-5
-### Build Individual Collections
-
-You can modify the script to build only one collection by commenting out the other in the `build_all()` method.
-
-## Cost Estimation
-
-ThePerformance
-
-### M1/M2/M3 Mac (Apple Silicon)
-
-- **Speed**: ~500-1000 embeddings/second with MPS acceleration
-- **Time**: ~20-40 minutes for full OHDSI vocabulary (~1M concepts)
-- **Memory**: ~3-4GB RAM during processing
-- **Cost**: **FREE** - completely local, no API costs
-
-### Intel Mac / Linux
-
-- **Speed**: ~200-500 embeddings/second (CPU only)
-- **Time**: ~40-90 minutes for full vocabulary
-- **Memory**: ~2-3GB RAM
-- **Cost**: **FREE** - no API costs
-
-The script automatically detects and uses:
-- **MPS (Metal)** on Apple Silicon Macs for GPU acceleration
-- **CPU** on other systems
-
-## Cost Estimation
-
-**Total cost: $0.00** - The BAAI model runs entirely on your local machine with no API calls.
-
-The only "cost" is the one-time download of the model (~1.3GB) and compute time
-
-After running the script, the collections will be stored in Qdrant. To copy them for Docker deployment:
+Edit `.env` (copied from `config.template`):
 
 ```bash
-# Find your Qdrant storage directory
-# Default locations:
-# - Docker: /qdrant/storage
-# - Local: ./storage (relative to where Qdrant was started)
+PG_HOST=localhost
+PG_PORT=5432
+PG_USER=postgres
+PG_PASSWORD=your_password
+PG_DBNAME=hecate
+VOCAB_SCHEMA=vocab_27_feb_2026
 
-# Copy collections to docker build directory
-cp -r /path/to/qdrant/storage/* ./collections/
+QDRANT_URL=http://localhost:6333
+
+# Required — get one at https://aistudio.google.com/app/apikey
+GOOGLE_API_KEY=your_google_api_key
 ```
 
-The collections will then be included in the `hecate-qdrant` Docker image when you run `./build.sh`.
+## Pause / Resume
+
+Press `Ctrl+C` at any time to pause. A checkpoint is saved. Restart `./build.sh` to resume from the last checkpoint.
+
+## After Build
+
+Copy Qdrant storage into `collections/` for Docker packaging:
+
+```bash
+cp -r /path/to/qdrant/storage/* build_collections/collections/
+```
+
+Then build the Docker image from the project root:
+
+```bash
+./build.sh
+```
 
 ## Data Structure
 
 Each point in both collections has:
 
 - **id**: UUID (v4)
-- **vector**: 1024-dimensional embedding
+- **vector**: 768-dimensional Gemini embedding
 - **payload**:
   - `concept_name`: Original concept/synonym name
   - `concept_name_lower`: Lowercased for exact matching
-  - `concepts`: Array of concept objects, each containing: (default: 128).
+  - `concepts`: Array of concept objects with fields: `concept_id`, `concept_name`, `domain_id`, `vocabulary_id`, `concept_class_id`, `concept_code`, `standard_concept`, `invalid_reason`
+  - `concepts_truncated` *(optional)*: `true` if concepts array was truncated due to Qdrant payload size limits
 
-### Model Download Issues
+## Model
 
-If the model download fails or is interrupted:
-1. Delete the partial download: `rm -rf ~/.cache/huggingface/hub/models--BAAI--bge-large-en-v1.5`
-2. Re-run the script to download again
+**Google `text-multilingual-embedding-002`**
+- Dimensions: 768
+- Multilingual support
+- API: Google Generative AI (requires `GOOGLE_API_KEY`)
+- Batch size: 100 texts per request (handled automatically)
+- Retries: exponential backoff on API errors
 
-### PostgreSQL Connection Issues
+## Troubleshooting
 
-Ensure your PostgreSQL connection details are correct and the vocabulary schema exists with data loaded.
+**`GOOGLE_API_KEY` missing** — script exits with error. Set it in `.env`.
 
-### Qdrant Connection Issues
+**Qdrant payload too large** — handled automatically: chunks are split recursively, oversized single points have their `concepts` array halved until they fit.
 
-Ensure Qdrant is running and accessible at the configured URL.
+**PostgreSQL connection error** — verify credentials and that the vocabulary schema exists with data loaded.
 
-### Slow Performance
-
-- **On Mac**: Ensure you're running on Apple Silicon (M1/M2/M3) for MPS acceleration
-- **On Linux**: Consider using a machine with GPU and installing CUDA-enabled PyTorch
-- You can reduce `BATCH_SIZE` if memory is constrained, though this will be slightly slower
-
-## Model Information
-
-**BAAI/bge-large-en-v1.5**
-- Dimensions: 1024
-- License: MIT
-- Size: ~1.3GB
-- Quality: State-of-the-art for retrieval tasks
-- Paper: https://arxiv.org/abs/2309.07597
-- Hugging Face: https://huggingface.co/BAAI/bge-large-en-v1.5
-
-This model is specifically designed for semantic search and retrieval tasks, making it ideal for medical concept matching
-
-### Out of Memory
-
-If you run out of memory during embedding generation, reduce the `BATCH_SIZE` constant in the script.
-
-### OpenAI Rate Limits
-
-The script handles batching to avoid overwhelming the OpenAI API, but if you hit rate limits, you may need to add delays between batches.
-
-### PostgreSQL Connection Issues
-
-Ensure your PostgreSQL connection details are correct and the vocabulary schema exists with data loaded.
-
-### Qdrant Connection Issues
-
-Ensure Qdrant is running and accessible at the configured URL.
+**Qdrant connection error** — verify Qdrant is running at `QDRANT_URL`.

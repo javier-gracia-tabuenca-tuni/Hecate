@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Build Qdrant collections for Hecate.
+Build Qdrant collections for Hecate using Google Gemini embeddings.
 
 Creates 'meddra' (concept names) and 'synonyms' collections using
-local BAAI/bge-large-en-v1.5 embeddings — no API key required.
+text-multilingual-embedding-002 — 768 dimensions, multilingual.
 
 Supports pause/resume: kill the process anytime, restart to continue
 from last checkpoint. Checkpoints saved in .checkpoint_<collection>.
@@ -11,15 +11,19 @@ from last checkpoint. Checkpoints saved in .checkpoint_<collection>.
 
 import os
 import sys
+import time
 import signal
 import uuid
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import List, Optional
 from dataclasses import dataclass
 from pathlib import Path
 
 import psycopg2
 from psycopg2.extras import RealDictCursor
-from sentence_transformers import SentenceTransformer
+from google import genai
+from google.genai import types
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 from tqdm import tqdm
@@ -32,6 +36,11 @@ try:
         print(f"Loaded config from {dotenv_path}")
 except ImportError:
     pass
+
+# Expand ~ in credentials path so Google auth can find the file
+_creds = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")
+if _creds:
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.expanduser(_creds)
 
 CHECKPOINT_DIR = Path(__file__).parent
 
@@ -49,12 +58,15 @@ class ConceptData:
 
 
 class CollectionBuilder:
-    EMBEDDING_MODEL = "BAAI/bge-large-en-v1.5"
-    EMBEDDING_DIMENSIONS = 1024
-    BATCH_SIZE = 512
+    EMBEDDING_MODEL = "text-multilingual-embedding-002"
+    EMBEDDING_DIMENSIONS = 768
+    BATCH_SIZE = 512        # names to accumulate before embed+upload
+    EMBEDDING_API_BATCH = 100  # Vertex AI limit per request
+    EMBEDDING_API_WORKERS = 6  # parallel API calls
+    UPSERT_CHUNK_SIZE = 64  # points per Qdrant HTTP request
 
     def __init__(self, pg_host, pg_port, pg_user, pg_password, pg_dbname,
-                 vocab_schema, qdrant_url):
+                 vocab_schema, qdrant_url, gcp_project, gcp_location):
         self.pg_config = {
             "host": pg_host,
             "port": pg_port,
@@ -65,23 +77,8 @@ class CollectionBuilder:
         self.vocab_schema = vocab_schema
         self.qdrant_client = QdrantClient(url=qdrant_url, timeout=300)
 
-        print(f"Loading embedding model: {self.EMBEDDING_MODEL}")
-        print("(First run downloads ~1.3GB to ~/.cache/huggingface/)")
-        device = self._get_device()
-        print(f"Using device: {device}")
-        self.model = SentenceTransformer(self.EMBEDDING_MODEL, device=device)
-        print(f"Model loaded (dimensions: {self.EMBEDDING_DIMENSIONS})")
-
-    def _get_device(self) -> str:
-        try:
-            import torch
-            if torch.cuda.is_available():
-                return "cuda"
-            if torch.backends.mps.is_available():
-                return "mps"
-        except Exception:
-            pass
-        return "cpu"
+        self.genai_client = genai.Client(vertexai=True, project=gcp_project, location=gcp_location)
+        print(f"Embedding model: {self.EMBEDDING_MODEL} ({self.EMBEDDING_DIMENSIONS}d, Vertex AI {gcp_location})")
 
     def get_pg_connection(self):
         return psycopg2.connect(**self.pg_config, cursor_factory=RealDictCursor)
@@ -132,17 +129,31 @@ class CollectionBuilder:
             "invalid_reason": concept.invalid_reason,
         }
 
+    def _embed_batch(self, batch: List[str]) -> List[List[float]]:
+        for attempt in range(5):
+            try:
+                result = self.genai_client.models.embed_content(
+                    model=self.EMBEDDING_MODEL,
+                    contents=batch,
+                    config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
+                )
+                return [e.values for e in result.embeddings]
+            except Exception as e:
+                if attempt == 4:
+                    raise
+                time.sleep(2 ** attempt)
+
     def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
         if not texts:
             return []
-        prefixed = [f"Represent this medical term for retrieval: {t}" for t in texts]
-        embeddings = self.model.encode(
-            prefixed,
-            batch_size=self.BATCH_SIZE,
-            show_progress_bar=False,
-            normalize_embeddings=True,
-        )
-        return embeddings.tolist()
+        batches = [texts[i:i + self.EMBEDDING_API_BATCH]
+                   for i in range(0, len(texts), self.EMBEDDING_API_BATCH)]
+        results = [None] * len(batches)
+        with ThreadPoolExecutor(max_workers=self.EMBEDDING_API_WORKERS) as ex:
+            futures = {ex.submit(self._embed_batch, b): i for i, b in enumerate(batches)}
+            for future in as_completed(futures):
+                results[futures[future]] = future.result()
+        return [emb for batch in results for emb in batch]
 
     def _stream_name_groups(self, query: str, params: tuple = ()):
         """Server-side cursor stream — yields (name, [ConceptData]) groups."""
@@ -176,6 +187,53 @@ class CollectionBuilder:
                     yield current_name, group
         finally:
             conn.close()
+
+    def _upsert_with_retry(self, collection_name: str, points: list):
+        """Upsert points, splitting on payload-too-large errors down to single points."""
+        if not points:
+            return
+        try:
+            self.qdrant_client.upsert(collection_name=collection_name, points=points)
+        except Exception as e:
+            if "larger than allowed" not in str(e):
+                raise
+            if len(points) > 1:
+                mid = len(points) // 2
+                self._upsert_with_retry(collection_name, points[:mid])
+                self._upsert_with_retry(collection_name, points[mid:])
+            else:
+                # Single point too large — halve concepts array until it fits
+                p = points[0]
+                concepts = p.payload.get("concepts", [])
+                while len(concepts) > 1:
+                    concepts = concepts[: len(concepts) // 2]
+                    p.payload["concepts"] = concepts
+                    p.payload["concepts_truncated"] = True
+                    try:
+                        self.qdrant_client.upsert(collection_name=collection_name, points=points)
+                        return
+                    except Exception as inner:
+                        if "larger than allowed" not in str(inner):
+                            raise
+                raise RuntimeError(f"Cannot upsert point even with 1 concept: {p.payload.get('concept_name')}")
+
+    def _flush(self, collection_name, batch_names, batch_groups, pbar):
+        embeddings = self.generate_embeddings(batch_names)
+        points = [
+            PointStruct(
+                id=str(uuid.uuid4()),
+                vector=emb,
+                payload={
+                    "concept_name": n,
+                    "concept_name_lower": n.lower(),
+                    "concepts": [self.concept_to_payload(c) for c in grp],
+                }
+            )
+            for n, emb, grp in zip(batch_names, embeddings, batch_groups)
+        ]
+        for i in range(0, len(points), self.UPSERT_CHUNK_SIZE):
+            self._upsert_with_retry(collection_name, points[i:i + self.UPSERT_CHUNK_SIZE])
+        pbar.update(len(points))
 
     def _build_collection_streaming(
         self,
@@ -240,7 +298,6 @@ class CollectionBuilder:
                     batch_names = []
                     batch_groups = []
 
-            # flush remainder
             if batch_names:
                 self._flush(collection_name, batch_names, batch_groups, pbar)
                 uploaded += len(batch_names)
@@ -251,36 +308,21 @@ class CollectionBuilder:
         self._clear_checkpoint(collection_name)
         print(f"Uploaded {uploaded:,} new points to '{collection_name}' (total: {already_done + uploaded:,})")
 
-    def _flush(self, collection_name, batch_names, batch_groups, pbar):
-        embeddings = self.generate_embeddings(batch_names)
-        points = [
-            PointStruct(
-                id=str(uuid.uuid4()),
-                vector=emb,
-                payload={
-                    "concept_name": n,
-                    "concept_name_lower": n.lower(),
-                    "concepts": [self.concept_to_payload(c) for c in grp],
-                }
-            )
-            for n, emb, grp in zip(batch_names, embeddings, batch_groups)
-        ]
-        self.qdrant_client.upsert(collection_name=collection_name, points=points)
-        pbar.update(len(points))
-
     # ── Public build methods ──────────────────────────────────────────────
 
-    def build_meddra_collection(self):
+    def build_meddra_collection(self, limit: Optional[int] = None):
         print("\n" + "="*60)
-        print("Building 'meddra' collection")
+        print("Building 'meddra' collection" + (f" (limit {limit})" if limit else ""))
         print("="*60)
         schema = self.vocab_schema
+        limit_sql = f"LIMIT {limit}" if limit else ""
         fresh = f"""
             SELECT concept_name AS name, concept_id, concept_name, domain_id,
                    vocabulary_id, concept_class_id, concept_code,
                    standard_concept, invalid_reason
             FROM {schema}.concept
             ORDER BY concept_name, concept_id
+            {limit_sql}
         """
         resume = f"""
             SELECT concept_name AS name, concept_id, concept_name, domain_id,
@@ -289,14 +331,16 @@ class CollectionBuilder:
             FROM {schema}.concept
             WHERE concept_name > %s
             ORDER BY concept_name, concept_id
+            {limit_sql}
         """
-        self._build_collection_streaming("meddra", fresh, resume, total_hint=4_700_000)
+        self._build_collection_streaming("meddra", fresh, resume, total_hint=limit or 7_600_000)
 
-    def build_synonyms_collection(self):
+    def build_synonyms_collection(self, limit: Optional[int] = None):
         print("\n" + "="*60)
-        print("Building 'synonyms' collection")
+        print("Building 'synonyms' collection" + (f" (limit {limit})" if limit else ""))
         print("="*60)
         schema = self.vocab_schema
+        limit_sql = f"LIMIT {limit}" if limit else ""
         fresh = f"""
             SELECT cs.concept_synonym_name AS name,
                    c.concept_id, c.concept_name, c.domain_id,
@@ -305,6 +349,7 @@ class CollectionBuilder:
             FROM {schema}.concept_synonym cs
             JOIN {schema}.concept c ON cs.concept_id = c.concept_id
             ORDER BY cs.concept_synonym_name, c.concept_id
+            {limit_sql}
         """
         resume = f"""
             SELECT cs.concept_synonym_name AS name,
@@ -315,40 +360,77 @@ class CollectionBuilder:
             JOIN {schema}.concept c ON cs.concept_id = c.concept_id
             WHERE cs.concept_synonym_name > %s
             ORDER BY cs.concept_synonym_name, c.concept_id
+            {limit_sql}
         """
-        self._build_collection_streaming("synonyms", fresh, resume, total_hint=5_000_000)
+        self._build_collection_streaming("synonyms", fresh, resume, total_hint=limit or 5_000_000)
 
-    def build_all(self):
-        self.build_meddra_collection()
-        self.build_synonyms_collection()
+    def build_all(self, limit: Optional[int] = None):
+        self.build_meddra_collection(limit=limit)
+        self.build_synonyms_collection(limit=limit)
         print("\n" + "="*60)
         print("All collections built successfully!")
         print("="*60)
 
 
+FALLBACK_LOCATIONS = ["europe-west1", "europe-west4", "us-central1"]
+
+
+def _probe_location(project: str, configured: str) -> str:
+    """Try configured location first, then fallbacks. Returns working location or exits."""
+    probe_texts = ["Myocardial infarction"]
+    candidates = [configured] + [l for l in FALLBACK_LOCATIONS if l != configured]
+    print("Probing Vertex AI embedding connection...")
+    for location in candidates:
+        print(f"  {location} ...", end=" ", flush=True)
+        try:
+            client = genai.Client(vertexai=True, project=project, location=location)
+            client.models.embed_content(
+                model=CollectionBuilder.EMBEDDING_MODEL,
+                contents=probe_texts,
+                config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
+            )
+            print("OK")
+            if location != configured:
+                print(f"  (configured '{configured}' failed — using '{location}')")
+            return location
+        except Exception as e:
+            print(f"FAIL ({e})")
+    print("ERROR: no working Vertex AI location found", file=sys.stderr)
+    sys.exit(1)
+
+
 def main():
     config = {
-        "pg_host":      os.environ.get("PG_HOST", "localhost"),
-        "pg_port":      int(os.environ.get("PG_PORT", 5432)),
-        "pg_user":      os.environ.get("PG_USER", "postgres"),
-        "pg_password":  os.environ.get("PG_PASSWORD", ""),
-        "pg_dbname":    os.environ.get("PG_DBNAME", "hecate"),
-        "vocab_schema": os.environ.get("VOCAB_SCHEMA", "vocab_27_feb_2026"),
-        "qdrant_url":   os.environ.get("QDRANT_URL", "http://localhost:6333"),
+        "pg_host":        os.environ.get("PG_HOST", "localhost"),
+        "pg_port":        int(os.environ.get("PG_PORT", 5432)),
+        "pg_user":        os.environ.get("PG_USER", "postgres"),
+        "pg_password":    os.environ.get("PG_PASSWORD", ""),
+        "pg_dbname":      os.environ.get("PG_DBNAME", "hecate"),
+        "vocab_schema":   os.environ.get("VOCAB_SCHEMA", "vocab_27_feb_2026"),
+        "qdrant_url":     os.environ.get("QDRANT_URL", "http://localhost:6333"),
+        "gcp_project":  os.environ.get("GOOGLE_CLOUD_PROJECT", "atlas-development-270609"),
+        "gcp_location": os.environ.get("GOOGLE_CLOUD_LOCATION", "europe-north1"),
     }
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=None,
+                        help="Limit rows per collection (for testing)")
+    args = parser.parse_args()
 
     if not config["pg_password"]:
         print("Warning: PG_PASSWORD is empty", file=sys.stderr)
+
+    config["gcp_location"] = _probe_location(config["gcp_project"], config["gcp_location"])
 
     print("Configuration:")
     print(f"  PostgreSQL: {config['pg_user']}@{config['pg_host']}:{config['pg_port']}/{config['pg_dbname']}")
     print(f"  Vocab Schema: {config['vocab_schema']}")
     print(f"  Qdrant URL: {config['qdrant_url']}")
-    print(f"  Embedding Model: {CollectionBuilder.EMBEDDING_MODEL} (local)")
+    print(f"  Embedding Model: {CollectionBuilder.EMBEDDING_MODEL} (Vertex AI, {config['gcp_location']})")
     print()
 
     builder = CollectionBuilder(**config)
-    builder.build_all()
+    builder.build_all(limit=args.limit)
 
 
 if __name__ == "__main__":
