@@ -1,6 +1,6 @@
-# Deploy Hecate Collection Builder on GCP VM
+# Deploy Hecate on GCP VM
 
-Runs `build_collections/build.sh` on a GCP VM — embeddings via Vertex AI, no GPU needed.
+Runs `build_collections/build.sh` to build Qdrant collections, then deploys the API — all on one GCP VM. Embeddings via Vertex AI, no GPU needed.
 
 **Project:** `atlas-development-270609`  
 **Zone:** `europe-west1-b`  
@@ -142,7 +142,58 @@ The script starts postgres and qdrant containers automatically, then runs the co
 
 ---
 
-## 8. Copy results back
+## 8. Deploy the API on the VM
+
+The API container talks to the `hecate-db` and `qdrant` containers created by `build.sh`. Connect them through a named Docker network first.
+
+Run on **local machine** — copy API sources:
+
+```bash
+gcloud compute scp Dockerfile docker-entrypoint.sh \
+  hecate-embedding:~/ \
+  --zone=europe-west1-b --project=atlas-development-270609 \
+  --ssh-key-file=~/.ssh/gcp_hecate
+
+gcloud compute scp --recurse api \
+  hecate-embedding:~/ \
+  --zone=europe-west1-b --project=atlas-development-270609 \
+  --ssh-key-file=~/.ssh/gcp_hecate
+```
+
+On VM:
+
+```bash
+# Build the API image (first build ~10 min, Rust compilation)
+docker build -t hecate-api ~
+
+# Create a shared network and attach the existing containers
+docker network create hecate-net
+docker network connect hecate-net hecate-db
+docker network connect hecate-net qdrant
+
+# Run the API
+docker run -d \
+  --name hecate-api \
+  --network hecate-net \
+  -p 8080:8080 \
+  -v ~/gcp-key.json:/run/secrets/gcp-sa-key.json:ro \
+  -e PG__PASSWORD=<your-postgres-password> \
+  -e GOOGLE_CLOUD_PROJECT=atlas-development-270609 \
+  -e GOOGLE_CLOUD_LOCATION=europe-west1 \
+  hecate-api
+```
+
+Verify:
+
+```bash
+curl "http://localhost:8080/api/search?q=headache"
+```
+
+The API is now accessible on port 8080 of the VM's external IP.
+
+---
+
+## 9. Copy results back (optional — only if running API locally)
 
 Run on **local machine** (from repo root):
 
@@ -152,15 +203,11 @@ scp -i ~/.ssh/gcp_hecate -r \
   qdrant/build_collections/collections/
 ```
 
-Then build Docker images:
-
-```bash
-./build.sh
-```
-
 ---
 
-## 9. Delete VM when done
+## 10. Delete VM when done
+
+> **Note:** Skip this step if the API is still running on the VM.
 
 ```bash
 gcloud compute instances delete hecate-embedding \
