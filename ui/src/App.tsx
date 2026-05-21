@@ -66,7 +66,11 @@ function App() {
             options={suggestions}
             defaultActiveFirstOption={true}
           >
-            <Input.Search size="large" placeholder="Search for concepts" />
+            <Input.Search
+              size="large"
+              placeholder="Search for concepts"
+              onSearch={setSearchTerm}
+            />
           </AutoComplete>
         </div>
         <div

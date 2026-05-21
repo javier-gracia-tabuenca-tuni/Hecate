@@ -5,7 +5,7 @@ export const autocomplete = async (q: string): Promise<[string]> => {
   const client = createApiClient();
 
   return client
-    .get<[string]>(`/autocomplete?q=${q}`)
+    .get<[string]>(`/autocomplete?q=${encodeURIComponent(q)}`)
     .then((resp) => {
       return resp.data;
     })

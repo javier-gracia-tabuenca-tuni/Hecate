@@ -61,7 +61,7 @@ class CollectionBuilder:
     EMBEDDING_MODEL = "text-multilingual-embedding-002"
     EMBEDDING_DIMENSIONS = 768
     BATCH_SIZE = 512        # names to accumulate before embed+upload
-    EMBEDDING_API_BATCH = 100  # Vertex AI limit per request
+    EMBEDDING_API_BATCH = 50   # texts per API request (token limit ~20k)
     EMBEDDING_API_WORKERS = 6  # parallel API calls
     UPSERT_CHUNK_SIZE = 64  # points per Qdrant HTTP request
 
@@ -130,6 +130,8 @@ class CollectionBuilder:
         }
 
     def _embed_batch(self, batch: List[str]) -> List[List[float]]:
+        if not batch:
+            return []
         for attempt in range(5):
             try:
                 result = self.genai_client.models.embed_content(
@@ -139,6 +141,9 @@ class CollectionBuilder:
                 )
                 return [e.values for e in result.embeddings]
             except Exception as e:
+                if "input token count" in str(e) and len(batch) > 1:
+                    mid = len(batch) // 2
+                    return self._embed_batch(batch[:mid]) + self._embed_batch(batch[mid:])
                 if attempt == 4:
                     raise
                 time.sleep(2 ** attempt)

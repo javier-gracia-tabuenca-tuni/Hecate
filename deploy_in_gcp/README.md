@@ -147,8 +147,8 @@ The script starts postgres and qdrant containers automatically, then runs the co
 Run on **local machine**:
 
 ```bash
-# Build
-docker build -t hecate-api .
+# Build for linux/amd64 (GCP VM target; required when building on Apple Silicon)
+docker build --platform linux/amd64 -t hecate-api .
 
 # Tag and push
 docker tag hecate-api \
@@ -176,10 +176,11 @@ docker network create hecate-net
 docker network connect hecate-net hecate-db
 docker network connect hecate-net qdrant
 
-# Run the API
+# Run the API + UI
 docker run -d \
   --name hecate-api \
   --network hecate-net \
+  -p 8000:8000 \
   -p 8080:8080 \
   -v ~/gcp-key.json:/run/secrets/gcp-sa-key.json:ro \
   -e PG__PASSWORD=<your-postgres-password> \
@@ -191,14 +192,32 @@ docker run -d \
 Verify:
 
 ```bash
-curl "http://localhost:8080/api/search?q=headache"
+curl "http://localhost:8000/api/search?q=headache"
 ```
 
-The API is accessible on port 8080 of the VM's external IP.
+UI is served at port 8000 (nginx). API is served directly at port 8080 and also proxied via nginx at `http://localhost:8000/api`.
 
 ---
 
-## 10. Copy results back (optional — only if running API locally)
+## 10. Access the API via SSH tunnel
+
+Forwards VM ports to localhost without opening a firewall rule.
+
+Run on **local machine**:
+
+```bash
+gcloud compute ssh hecate-embedding \
+  --zone=europe-west1-b --project=atlas-development-270609 \
+  --ssh-key-file=~/.ssh/gcp_hecate \
+  -- -L 8000:localhost:8000 -L 8080:localhost:8080 -N
+```
+
+- UI: `http://localhost:8000`
+- API: `http://localhost:8080/api/search?q=headache`
+
+---
+
+## 11. Copy results back (optional — only if running API locally)
 
 Run on **local machine** (from repo root):
 
@@ -210,7 +229,7 @@ scp -i ~/.ssh/gcp_hecate -r \
 
 ---
 
-## 11. Delete VM when done
+## 12. Delete VM when done
 
 > **Note:** Skip this step if the API is still running on the VM.
 
