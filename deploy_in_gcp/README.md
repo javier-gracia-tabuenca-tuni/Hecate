@@ -142,31 +142,36 @@ The script starts postgres and qdrant containers automatically, then runs the co
 
 ---
 
-## 8. Deploy the API on the VM
+## 8. Build and push the API image to Artifact Registry
 
-The API container talks to the `hecate-db` and `qdrant` containers created by `build.sh`. Connect them through a named Docker network first.
-
-Run on **local machine** — copy API sources:
+Run on **local machine**:
 
 ```bash
-gcloud compute scp Dockerfile docker-entrypoint.sh \
-  hecate-embedding:~/ \
-  --zone=europe-west1-b --project=atlas-development-270609 \
-  --ssh-key-file=~/.ssh/gcp_hecate
+# Build
+docker build -t hecate-api .
 
-gcloud compute scp --recurse api \
-  hecate-embedding:~/ \
-  --zone=europe-west1-b --project=atlas-development-270609 \
-  --ssh-key-file=~/.ssh/gcp_hecate
+# Tag and push
+docker tag hecate-api \
+  europe-west1-docker.pkg.dev/atlas-development-270609/hecate/api
+
+docker push \
+  europe-west1-docker.pkg.dev/atlas-development-270609/hecate/api
 ```
+
+---
+
+## 9. Pull and run the API on the VM
+
+The API container talks to the `hecate-db` and `qdrant` containers created by `build.sh`. They need a shared Docker network.
 
 On VM:
 
 ```bash
-# Build the API image (first build ~10 min, Rust compilation)
-docker build -t hecate-api ~
+# Pull
+docker pull europe-west1-docker.pkg.dev/atlas-development-270609/hecate/api
+docker tag europe-west1-docker.pkg.dev/atlas-development-270609/hecate/api hecate-api
 
-# Create a shared network and attach the existing containers
+# Create shared network and attach existing containers
 docker network create hecate-net
 docker network connect hecate-net hecate-db
 docker network connect hecate-net qdrant
@@ -189,11 +194,11 @@ Verify:
 curl "http://localhost:8080/api/search?q=headache"
 ```
 
-The API is now accessible on port 8080 of the VM's external IP.
+The API is accessible on port 8080 of the VM's external IP.
 
 ---
 
-## 9. Copy results back (optional — only if running API locally)
+## 10. Copy results back (optional — only if running API locally)
 
 Run on **local machine** (from repo root):
 
@@ -205,7 +210,7 @@ scp -i ~/.ssh/gcp_hecate -r \
 
 ---
 
-## 10. Delete VM when done
+## 11. Delete VM when done
 
 > **Note:** Skip this step if the API is still running on the VM.
 
