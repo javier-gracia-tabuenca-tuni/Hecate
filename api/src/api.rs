@@ -637,7 +637,7 @@ async fn recommend(
     limit: u64,
     collection_name: &str,
 ) -> Result<Vec<ScoredPoint>, anyhow::Error> {
-    let vector = fetch_embeddings(input).await?.embedding;
+    let vector = fetch_embeddings(input).await?;
     Ok(client
         .search_points(SearchPointsBuilder::new(collection_name, vector, limit).with_payload(true))
         .await?

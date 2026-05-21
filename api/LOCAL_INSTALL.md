@@ -63,7 +63,7 @@ The API uses two Qdrant collections:
 Each point contains:
 
 - **id**: UUID
-- **vector**: 1024-dimensional embedding (generated with OpenAI `text-embedding-3-large`, dimensions=1024)
+- **vector**: 768-dimensional embedding (generated with Google `text-multilingual-embedding-002` via Vertex AI)
 - **payload**:
     - `concept_name` (string)
     - `concept_name_lower` (string) — lowercased, used for exact matching
@@ -74,8 +74,7 @@ Each point contains:
 
 Same structure as `meddra`, but built from concept synonyms rather than primary concept names.
 
-> **Note:** Generating embeddings for the full vocabulary requires significant OpenAI API usage. For a minimal local
-> setup you can load a subset.
+> **Note:** Generating embeddings for the full vocabulary requires a GCP service account with Vertex AI access. For a minimal local setup you can load a subset.
 
 ## 3. Startup Data Files
 
@@ -133,8 +132,10 @@ VOCAB_SCHEMA=vocab_27_feb_2026
 CACHE_MAX_CAPACITY=64
 CACHE_TTL_DAYS=21
 
-# OpenAI (for embedding unknown search queries)
-OPENAI_API_KEY=sk-your-key-here
+# Google Vertex AI (for embedding unknown search queries)
+GOOGLE_CLOUD_PROJECT=your-gcp-project-id
+GOOGLE_CLOUD_LOCATION=europe-west1
+GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
 
 # UMLS API key (optional — needed for the /api/concepts/{id}/definition endpoint)
 # Get one at https://uts.nlm.nih.gov/uts/
