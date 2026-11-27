@@ -187,13 +187,13 @@ The full run log is in `log.txt`.
 
 | | |
 |---|---|
-| Model | `{EMB['model']}`, {EMB['dimensions']} dims, task type `{EMB['document_task_type']}`, Vertex AI `{CONFIG['gcp']['location']}` |
+| Model | `{EMB['model']}`, {EMB['dimensions']} dims, task type `{EMB['document_task_type']}`, Vertex AI regions {', '.join(EMB.get('build_locations') or [CONFIG['gcp']['location']])} |
 | Started / finished (UTC) | {first} / {last} |
 | Total time | {sum(s["seconds"] for s in stats.values()) / 3600:.2f} h |
 | Estimated cost | **€ {sum(cost.values()):,.2f}** ({sum(s.get("tokens", 0) for s in stats.values()):,} tokens × ${price} per 1M tokens × {eur} EUR/USD; the GCP bill is authoritative) |
 | Validation ({now}) | {'✅ all checks pass' if passed else '❌ some checks fail'} |
 
-| Collection | Points | Names embedded | Concepts in payloads | API requests | Batches (5,000 names) | Retries | Truncated payloads | Time | Names/s | Resumes | Tokens | Estimated cost |
+| Collection | Points | Names embedded | Concepts in payloads | API requests | Batches (5,000–10,000 names) | Retries | Truncated payloads | Time | Names/s | Resumes | Tokens | Estimated cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 {chr(10).join(rows)}
 

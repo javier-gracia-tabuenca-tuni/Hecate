@@ -76,16 +76,16 @@ I checked `FinOMOP_vocabularies.zip` directly:
 ## Steps
 
 1. ✅ **Reorganise folders** (layout above) and write `DATA/data.yaml`.
-2. ✅ **Single Docker image** (`Dockerfile`, `docker/`, `docker-compose.yml`), with the data mounted. Not tested with real data yet.
-3. **Check the vocabulary further:**
+2. ✅ **Single Docker image** (`Dockerfile`, `docker/`, `docker-compose.yml`), with the data mounted. Built on the VM; the first-start Postgres restore was tested (≈10 min, into the `hecate_hecate-pgdata` volume).
+3. ✅ **Check the vocabulary further:** SNOMED2fi and VNRfi names are English (pathology terms, drug packages), so they are found by English names. 56,140 of 114,541 custom concepts have "Maps to".
    - the language of `concept_name` in SNOMED2fi and VNRfi
    - whether the custom concepts have "Maps to" rows (the postgres_db stats report this too)
-4. **Generate the Postgres database:** `DATA/postgres_db/generate_postgres_db/generate_postgres_db.sh`.
+4. ✅ **Generate the Postgres database** (done on the VM: all row counts match, dump 1.1 GB; stats in `DATA/postgres_db/output_postgres_db/README.md`): `DATA/postgres_db/generate_postgres_db/generate_postgres_db.sh`.
    - Loads the CSVs into a temporary `postgres:17` container (schema `vocab_finomop_2026_11`) and stops on any load error.
    - Checks CSV rows = database rows for every table, then dumps to `output_postgres_db/hecate.pgdump`.
    - Writes `README.md` (stats: rows per table, custom concepts and Finnish synonyms per vocabulary, "Maps to" coverage, timing, sizes) and `log.txt`.
    - Can run locally or on the VM; the dump is platform-independent.
-5. **Generate the embeddings on the VM. Full rebuild with `gemini-embedding-001`.**
+5. ⏳ **Generate the embeddings on the VM. Full rebuild with `gemini-embedding-001`.** Running. Throughput notes: 250 names per request; Vertex AI quota is per region, so requests are spread over 9 EU regions (`embeddings.build_locations`); upserts are sent as orjson over HTTP (the Python client's serialisation was the bottleneck). ≈560 names/s.
    - `build_collections.py` reads the CSV files from the zip **directly**, using the `duckdb` Python package as an in-process CSV reader to sort and group names. No database server needed, and no dependency on step 4. It writes to Qdrant as before.
    - Change `EMBEDDING_MODEL` in `build_collections.py` and in `api/src/embeddings.rs`, and pass `outputDimensionality=768` in both. Read the settings from `DATA/data.yaml`.
    - First, a small test on a few thousand names (Finnish synonyms included): check the maximum number of texts per request (5 already works, despite the docs saying 1), the throughput, the quota and the cost.
@@ -101,7 +101,7 @@ I checked `FinOMOP_vocabularies.zip` directly:
    - Every vector has 768 dims, and `all_pairs.txt` has one line per distinct `meddra` name.
    - Points with `concepts_truncated` (payload too large) are listed in the report. They explain any ID-count gap and must be the only cause of one.
 7. ✅ **Record counts:** reuse the existing `DATA/counts/record_counts/ConceptRecordCounts.json` (35,327 concepts, 9,722 of them custom FinOMOP concepts; stats in its README). Rebuilding them is out of scope: they come from FinnGen patient data, not from the vocabulary zip.
-8. **API changes:**
+8. ✅ **API changes:**
    - Switch the query model to `gemini-embedding-001` at 768 dims (`api/src/embeddings.rs`).
    - **Make `/api/search` also search the `synonyms` collection.** Right now only `/api/search_standard` does. The UI and MCP server call `/api/search`, which searches only `meddra`, so the Finnish synonyms would never show up in the UI. Merge the two result lists the way `search_standard` does, but without mapping to standard concepts.
 9. **Run on the VM and test:**

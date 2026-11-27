@@ -43,6 +43,9 @@ embeddings:
     concepts: meddra         # one point per distinct concept_name
     synonyms: synonyms       # one point per distinct concept_synonym_name
   qdrant_image: qdrant/qdrant:v1.18.0
+  # Vertex AI quota is per region: the build spreads requests over these EU regions
+  build_locations: [europe-west1, europe-west4, europe-north1, europe-west3, europe-west2,
+                    europe-west8, europe-west9, europe-southwest1, europe-central2]
   # For the cost estimate in output_embeddings/README.md (tokens are counted per request)
   price_usd_per_million_tokens: 0.15   # Vertex AI gemini-embedding-001, online requests
   usd_to_eur: 0.91                     # rate around 2026-11-17

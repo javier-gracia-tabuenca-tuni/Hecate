@@ -21,7 +21,6 @@ Usage:
 import argparse
 import itertools
 import json
-import math
 import os
 import signal
 import sys
@@ -33,12 +32,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import duckdb
+import numpy as np
+import orjson
+import requests
 import yaml
 from google import genai
 from google.genai import types
 from qdrant_client import QdrantClient
-from qdrant_client.models import (Distance, OptimizersConfigDiff, PayloadSchemaType,
-                                  PointStruct, VectorParams)
+from qdrant_client.models import Distance, OptimizersConfigDiff, PayloadSchemaType, VectorParams
 
 DATA_DIR = Path(__file__).resolve().parents[2]
 CONFIG = yaml.safe_load(open(DATA_DIR / "data.yaml"))
@@ -46,8 +47,9 @@ EMB = CONFIG["embeddings"]
 DEFAULT_OUTPUT_DIR = DATA_DIR / Path(EMB["output_qdrant_storage"]).parent
 
 TEXTS_PER_REQUEST = 250      # Vertex AI limit per :predict call
-NAMES_PER_FLUSH = 5000       # names embedded + upserted between checkpoints
+NAMES_PER_FLUSH = 10000      # names embedded + upserted between checkpoints
 UPSERT_CHUNK = 256           # points per Qdrant request
+UPSERT_WORKERS = 6           # parallel Qdrant requests
 MAX_RETRIES = 8
 
 CONCEPT_FIELDS = ["concept_id", "concept_name", "domain_id", "vocabulary_id",
@@ -118,21 +120,38 @@ def count_names(con, collection: str) -> int:
 # ── Embeddings ──────────────────────────────────────────────────────────────────
 
 class Embedder:
+    """Embeds with Vertex AI, spreading requests round-robin over several regions (quota is
+    per region). On an error the request moves to the next region; it only sleeps once
+    every region has been tried."""
+
     def __init__(self, workers: int):
-        self.client = genai.Client(vertexai=True, project=CONFIG["gcp"]["project"],
-                                   location=CONFIG["gcp"]["location"])
+        self.locations = EMB.get("build_locations") or [CONFIG["gcp"]["location"]]
         self.config = types.EmbedContentConfig(task_type=EMB["document_task_type"],
                                                output_dimensionality=EMB["dimensions"])
         self.pool = ThreadPoolExecutor(max_workers=workers)
+        self.local = threading.local()   # one client per thread and region
         self.lock = threading.Lock()
+        self.next_location = 0
         self.requests = 0
         self.retries = 0
         self.tokens = 0
 
+    def _client(self, location):
+        clients = self.local.__dict__.setdefault("clients", {})
+        if location not in clients:
+            clients[location] = genai.Client(vertexai=True, project=CONFIG["gcp"]["project"], location=location)
+        return clients[location]
+
     def _embed(self, texts):
-        for attempt in range(MAX_RETRIES):
+        with self.lock:
+            start = self.next_location
+            self.next_location = (self.next_location + 1) % len(self.locations)
+        n = len(self.locations)
+        for attempt in range(MAX_RETRIES * n):
+            location = self.locations[(start + attempt) % n]
             try:
-                r = self.client.models.embed_content(model=EMB["model"], contents=texts, config=self.config)
+                r = self._client(location).models.embed_content(model=EMB["model"], contents=texts,
+                                                                config=self.config)
                 tokens = sum(int(e.statistics.token_count) for e in r.embeddings
                              if e.statistics and e.statistics.token_count)
                 with self.lock:
@@ -140,13 +159,14 @@ class Embedder:
                     self.tokens += tokens
                 return [normalize(e.values) for e in r.embeddings]
             except Exception as e:
-                if attempt == MAX_RETRIES - 1:
+                if attempt == MAX_RETRIES * n - 1:
                     raise
                 with self.lock:
                     self.retries += 1
-                wait = min(60, 2 ** attempt)
-                log(f"  embed retry {attempt + 1} in {wait}s: {str(e)[:200]}")
-                time.sleep(wait)
+                if (attempt + 1) % n == 0:   # every region failed once in this round
+                    wait = min(60, 2 ** ((attempt + 1) // n))
+                    log(f"  all regions failed, retry in {wait}s: {str(e)[:150]}")
+                    time.sleep(wait)
 
     def embed(self, texts):
         chunks = [texts[i:i + TEXTS_PER_REQUEST] for i in range(0, len(texts), TEXTS_PER_REQUEST)]
@@ -155,8 +175,8 @@ class Embedder:
 
 def normalize(v):
     # gemini-embedding-001 vectors below 3072 dims are not unit length
-    n = math.sqrt(sum(x * x for x in v)) or 1.0
-    return [x / n for x in v]
+    a = np.asarray(v, dtype=np.float32)
+    return a / (np.linalg.norm(a) or 1.0)
 
 
 # ── Qdrant ──────────────────────────────────────────────────────────────────────
@@ -178,38 +198,60 @@ def ensure_collection(qdrant: QdrantClient, name: str, fresh: bool):
         log(f"Created collection '{name}'")
 
 
-def upsert(qdrant, collection, points, stats):
-    """Upsert, splitting on payload-too-large; a single oversized point gets its concepts halved."""
-    try:
-        qdrant.upsert(collection, points=points, wait=False)
-    except Exception as e:
-        if "larger than allowed" not in str(e) and "too large" not in str(e).lower():
-            raise
-        if len(points) > 1:
-            mid = len(points) // 2
-            upsert(qdrant, collection, points[:mid], stats)
-            upsert(qdrant, collection, points[mid:], stats)
-            return
-        p = points[0]
-        total = len(p.payload["concepts"])
-        while len(p.payload["concepts"]) > 1:
-            p.payload["concepts"] = p.payload["concepts"][: len(p.payload["concepts"]) // 2]
-            p.payload["concepts_truncated"] = True
-            try:
-                qdrant.upsert(collection, points=[p], wait=False)
-                stats["truncated"].append({"name": p.payload["concept_name"], "concepts_total": total,
-                                           "concepts_kept": len(p.payload["concepts"])})
-                log(f"  truncated '{p.payload['concept_name'][:60]}': {total} -> {len(p.payload['concepts'])} concepts")
+class QdrantWriter:
+    """Upserts plain-dict points as orjson over HTTP. The qdrant-client models are much
+    slower to serialise, and serialisation was the bottleneck of the build."""
+
+    def __init__(self, url: str):
+        self.url = url.rstrip("/")
+        self.local = threading.local()
+
+    def _put(self, collection, points):
+        session = self.local.__dict__.setdefault("session", requests.Session())
+        body = orjson.dumps({"points": points}, option=orjson.OPT_SERIALIZE_NUMPY)
+        r = session.put(f"{self.url}/collections/{collection}/points?wait=false", data=body,
+                        headers={"Content-Type": "application/json"}, timeout=600)
+        if r.status_code != 200:
+            raise RuntimeError(f"Qdrant {r.status_code}: {r.text[:300]}")
+
+    def upsert(self, collection, points, stats):
+        """Upsert, splitting on payload-too-large; a single oversized point gets its concepts halved."""
+        try:
+            self._put(collection, points)
+        except RuntimeError as e:
+            if not too_large(e):
+                raise
+            if len(points) > 1:
+                mid = len(points) // 2
+                self.upsert(collection, points[:mid], stats)
+                self.upsert(collection, points[mid:], stats)
                 return
-            except Exception as inner:
-                if "larger than allowed" not in str(inner) and "too large" not in str(inner).lower():
-                    raise
-        raise RuntimeError(f"Cannot upsert point even with 1 concept: {p.payload['concept_name']}")
+            p = points[0]
+            total = len(p["payload"]["concepts"])
+            while len(p["payload"]["concepts"]) > 1:
+                p["payload"]["concepts"] = p["payload"]["concepts"][: len(p["payload"]["concepts"]) // 2]
+                p["payload"]["concepts_truncated"] = True
+                try:
+                    self._put(collection, [p])
+                    kept = len(p["payload"]["concepts"])
+                    stats["truncated"].append({"name": p["payload"]["concept_name"], "concepts_total": total,
+                                               "concepts_kept": kept})
+                    log(f"  truncated '{p['payload']['concept_name'][:60]}': {total} -> {kept} concepts")
+                    return
+                except RuntimeError as inner:
+                    if not too_large(inner):
+                        raise
+            raise RuntimeError(f"Cannot upsert point even with 1 concept: {p['payload']['concept_name']}")
+
+
+def too_large(e) -> bool:
+    msg = str(e).lower()
+    return "larger than allowed" in msg or "too large" in msg or "413" in msg
 
 
 # ── Build ───────────────────────────────────────────────────────────────────────
 
-def build(collection, con, qdrant, embedder, limit, fresh, output_dir):
+def build(collection, con, qdrant, writer, embedder, limit, fresh, output_dir):
     checkpoint = output_dir / f".checkpoint_{collection}"
     stats_path = output_dir / f"build_stats_{collection}.json"
     resume_after = checkpoint.read_text() if (checkpoint.exists() and not fresh) else None
@@ -237,29 +279,19 @@ def build(collection, con, qdrant, embedder, limit, fresh, output_dir):
     groups = stream_groups(con.execute(name_rows_query(collection), [resume_after or ""]))
     req0, retry0, tok0 = embedder.requests, embedder.retries, embedder.tokens
     t_start = time.time()
-    while not stop["flag"]:
-        want = NAMES_PER_FLUSH
-        if limit:
-            want = min(want, limit - stats["names_embedded"])
-            if want <= 0:
-                break
-        rows = list(itertools.islice(groups, want))
-        if not rows:
-            break
-        names = [r[0] for r in rows]
-        vectors = embedder.embed(names)
-        points = [PointStruct(id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"{collection}/{name}")), vector=vec,
-                              payload={"concept_name": name, "concept_name_lower": name.lower(),
-                                       "concepts": concepts})
-                  for (name, concepts), vec in zip(rows, vectors)]
-        for i in range(0, len(points), UPSERT_CHUNK):
-            upsert(qdrant, collection, points[i:i + UPSERT_CHUNK], stats)
+    upsert_pool = ThreadPoolExecutor(max_workers=UPSERT_WORKERS)
+
+    def finish(batch):
+        """Wait for a batch's upserts, then count it and checkpoint after its last name."""
+        futures, rows = batch
+        for f in futures:
+            f.result()
         stats["names_embedded"] += len(rows)
         stats["concepts_in_payloads"] += sum(len(c) for _, c in rows)
         stats["flushes"] += 1
-        checkpoint.write_text(names[-1])
+        checkpoint.write_text(rows[-1][0])
         elapsed = time.time() - t_start
-        rate = (stats["names_embedded"] - 0) / max(elapsed + stats["seconds"], 1e-9)
+        rate = stats["names_embedded"] / max(elapsed + stats["seconds"], 1e-9)
         if stats["flushes"] % 10 == 0:
             left = (stats["names_expected"] - stats["names_embedded"]) / max(rate, 1e-9)
             log(f"  {collection}: {stats['names_embedded']:,}/{stats['names_expected']:,} names, "
@@ -268,6 +300,29 @@ def build(collection, con, qdrant, embedder, limit, fresh, output_dir):
                                           "requests": stats["requests"] + embedder.requests - req0,
                                           "retries": stats["retries"] + embedder.retries - retry0,
                                           "tokens": stats["tokens"] + embedder.tokens - tok0}, indent=1))
+
+    # Pipeline: embed batch N+1 while batch N is being upserted
+    pending = None
+    while not stop["flag"]:
+        want = NAMES_PER_FLUSH
+        if limit:
+            want = min(want, limit - stats["names_embedded"] - (len(pending[1]) if pending else 0))
+            if want <= 0:
+                break
+        rows = list(itertools.islice(groups, want))
+        if not rows:
+            break
+        vectors = embedder.embed([r[0] for r in rows])
+        points = [{"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{collection}/{name}")), "vector": vec,
+                   "payload": {"concept_name": name, "concept_name_lower": name.lower(), "concepts": concepts}}
+                  for (name, concepts), vec in zip(rows, vectors)]
+        if pending:
+            finish(pending)
+        pending = ([upsert_pool.submit(writer.upsert, collection, points[i:i + UPSERT_CHUNK], stats)
+                    for i in range(0, len(points), UPSERT_CHUNK)], rows)
+    if pending:
+        finish(pending)
+    upsert_pool.shutdown()
 
     stats["seconds"] += time.time() - t_start
     stats["requests"] += embedder.requests - req0
@@ -297,14 +352,15 @@ def main():
     args = ap.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    log(f"Model {EMB['model']} ({EMB['dimensions']}d), Vertex AI {CONFIG['gcp']['project']}/{CONFIG['gcp']['location']}")
+    log(f"Model {EMB['model']} ({EMB['dimensions']}d), Vertex AI project {CONFIG['gcp']['project']}, "
+        f"regions {', '.join(EMB.get('build_locations') or [CONFIG['gcp']['location']])}")
     log(f"Qdrant {args.qdrant_url}, work dir {args.work_dir}, workers {args.workers}")
     con = open_vocabulary(args.work_dir)
     qdrant = QdrantClient(url=args.qdrant_url, timeout=600)
     embedder = Embedder(args.workers)
     collections = ["meddra", "synonyms"] if args.collection == "all" else [args.collection]
     for c in collections:
-        build(c, con, qdrant, embedder, args.limit, args.fresh, args.output_dir)
+        build(c, con, qdrant, QdrantWriter(args.qdrant_url), embedder, args.limit, args.fresh, args.output_dir)
 
 
 if __name__ == "__main__":

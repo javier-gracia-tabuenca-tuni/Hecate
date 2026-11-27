@@ -1,5 +1,8 @@
 # Hecate API - Local Installation Guide
 
+> For the FinOMOP Docker setup (one image, precomputed data) see the root README and `DATA/README.md`.
+> This guide is for running the API outside Docker during development.
+
 This guide covers setting up the **hecate-api** component locally. Other components (UI, autocomplete, MCP) will be
 covered separately.
 
@@ -8,7 +11,7 @@ covered separately.
 - **Rust**
 - **PostgreSQL**
 - **Qdrant** vector database
-- **OpenAI API key** for generating embeddings for unknown search queries
+- **GCP service account with Vertex AI access** for embedding search queries (`gemini-embedding-001`, 768 dims)
 
 ## 1. PostgreSQL Setup
 
@@ -63,7 +66,7 @@ The API uses two Qdrant collections:
 Each point contains:
 
 - **id**: UUID
-- **vector**: 768-dimensional embedding (generated with Google `text-multilingual-embedding-002` via Vertex AI)
+- **vector**: 768-dimensional embedding (generated with Google `gemini-embedding-001` via Vertex AI; see `DATA/embeddings/`)
 - **payload**:
     - `concept_name` (string)
     - `concept_name_lower` (string) — lowercased, used for exact matching
@@ -132,7 +135,9 @@ VOCAB_SCHEMA=vocab_27_feb_2026
 CACHE_MAX_CAPACITY=64
 CACHE_TTL_DAYS=21
 
-# Google Vertex AI (for embedding unknown search queries)
+# Google Vertex AI (for embedding search queries; must match the collections)
+EMBEDDING_MODEL=gemini-embedding-001
+EMBEDDING_DIMENSIONS=768
 GOOGLE_CLOUD_PROJECT=your-gcp-project-id
 GOOGLE_CLOUD_LOCATION=europe-west1
 GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json

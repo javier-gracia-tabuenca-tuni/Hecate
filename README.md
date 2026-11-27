@@ -21,7 +21,27 @@ Hecate consists of three main components:
 - [Ariadne](https://ohdsi.github.io/Ariadne/) — uses the Hecate API for semantic search
 - [EMA Authorized Drug Mappings](https://github.com/mi-erasmusmc/ema-authorised-to-rxnorm-mappings) - uses the Hecate API for semantic search
 
-## Running locally
+## This fork: FinOMOP + Docker
+
+This fork runs Hecate on the [FinOMOP vocabularies](https://github.com/FinOMOP/FinOMOP_vocabularies) (Finnish custom
+concepts and Finnish synonyms) with Vertex AI `gemini-embedding-001` embeddings, as **one Docker image**
+(Postgres + Qdrant + API + UI). The data is precomputed separately in [`DATA/`](./DATA/README.md) and mounted at runtime.
+
+1. Generate the data (see each folder's README): `DATA/postgres_db` (vocabulary dump), `DATA/embeddings` (Qdrant
+   collections), `DATA/counts` (record counts).
+2. Run:
+
+   ```bash
+   export GCP_KEY_PATH=~/gcp-key.json        # service account with Vertex AI access (query embeddings)
+   docker compose up -d --build              # UI http://localhost:8000, API http://localhost:8080/api
+   ```
+
+   The first start restores the Postgres dump into the `hecate-pgdata` volume (~10 min); later starts are quick.
+
+`/api/search` (used by the UI and MCP) searches concept names and synonyms, so Finnish names such as
+`Lorlatinibi` find their concepts. Plans and notes are in [`PLAN/`](./PLAN/PLAN.md).
+
+## Running locally (development, without Docker)
 
 See the [API local installation guide](./api/LOCAL_INSTALL.md) for setting up PostgreSQL, Qdrant, and the required data files. Once that's done:
 
