@@ -1,14 +1,9 @@
-# PostgreSQL
-psycopg2-binary>=2.9.9
+# Reads the vocabulary CSVs (in-process)
+duckdb>=1.1
+pyyaml>=6.0
 
-# Vector database
-qdrant-client>=1.7.0
+# Vector database (match the server version in data.yaml)
+qdrant-client>=1.18,<1.19
 
-# Gemini embeddings
+# Vertex AI embeddings
 google-genai>=1.0.0
-
-# Progress bars
-tqdm>=4.66.0
-
-# Environment variable management
-python-dotenv>=1.0.0

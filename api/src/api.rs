@@ -7,7 +7,7 @@ use crate::utils::deserialize_string_or_vec;
 use crate::validation;
 use crate::{StateWrapper, db};
 use actix_web::web::{Data, Json, Query};
-use actix_web::{Error, HttpResponse, get, post, web};
+use actix_web::{Error, HttpRequest, HttpResponse, get, post, web};
 use log::info;
 use qdrant_client::qdrant::condition::ConditionOneOf;
 use qdrant_client::qdrant::point_id::PointIdOptions;
@@ -230,10 +230,47 @@ async fn search_standard(
 
 #[get("/api/search")]
 async fn search_api(
-    parameters: Query<Parameters>,
+    req: HttpRequest,
     state: Data<StateWrapper>,
 ) -> Result<Json<Vec<SearchResponse>>, Error> {
-    Ok(Json(search(parameters, state, CONCEPT_COLLECTION).await?))
+    // Search concept names and synonyms (e.g. Finnish names) with the same parameters
+    let parameters = Query::<Parameters>::from_query(req.query_string())?;
+    let limit = parameters.limit.unwrap_or(100) as usize;
+    let names = search(parameters, state.clone(), CONCEPT_COLLECTION).await?;
+    let synonyms = search(
+        Query::<Parameters>::from_query(req.query_string())?,
+        state,
+        SYNONYMS_COLLECTION,
+    )
+    .await?;
+    Ok(Json(merge_search_results(names, synonyms, limit)))
+}
+
+/// Merges name and synonym results by score. Each concept is kept once, under the
+/// best-scoring name; entries left without concepts are dropped.
+fn merge_search_results(
+    names: Vec<SearchResponse>,
+    synonyms: Vec<SearchResponse>,
+    limit: usize,
+) -> Vec<SearchResponse> {
+    let mut all: Vec<SearchResponse> = names.into_iter().chain(synonyms).collect();
+    all.sort_by(|a, b| {
+        b.score
+            .partial_cmp(&a.score)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    let mut seen = std::collections::HashSet::new();
+    let mut merged = Vec::new();
+    for mut response in all {
+        response.concepts.retain(|c| seen.insert(c.concept_id));
+        if !response.concepts.is_empty() {
+            merged.push(response);
+        }
+        if merged.len() >= limit {
+            break;
+        }
+    }
+    merged
 }
 
 async fn search(

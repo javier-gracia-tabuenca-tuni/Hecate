@@ -1,8 +1,21 @@
 use anyhow::{Context, Result, bail};
 use log::info;
+use moka::future::Cache;
 use serde::Deserialize;
+use std::sync::LazyLock;
+use std::time::Duration;
 
-const EMBEDDING_MODEL: &str = "text-multilingual-embedding-002";
+// Must match the model and dimensions used to build the Qdrant collections (DATA/data.yaml)
+const DEFAULT_EMBEDDING_MODEL: &str = "gemini-embedding-001";
+const DEFAULT_EMBEDDING_DIMENSIONS: u32 = 768;
+
+// /api/search embeds the same query for both collections; cache to call Vertex AI once
+static EMBEDDING_CACHE: LazyLock<Cache<String, Vec<f32>>> = LazyLock::new(|| {
+    Cache::builder()
+        .max_capacity(10_000)
+        .time_to_live(Duration::from_secs(24 * 3600))
+        .build()
+});
 
 #[derive(Deserialize)]
 struct EmbeddingValues {
@@ -20,6 +33,15 @@ struct PredictResponse {
 }
 
 pub async fn fetch_embeddings(input: &str) -> Result<Vec<f32>> {
+    if let Some(vector) = EMBEDDING_CACHE.get(input).await {
+        return Ok(vector);
+    }
+    let vector = fetch_embeddings_uncached(input).await?;
+    EMBEDDING_CACHE.insert(input.to_string(), vector.clone()).await;
+    Ok(vector)
+}
+
+async fn fetch_embeddings_uncached(input: &str) -> Result<Vec<f32>> {
     info!("Fetching embedding from Vertex AI for {:?}", input);
 
     let project = std::env::var("GOOGLE_CLOUD_PROJECT")
@@ -34,12 +56,20 @@ pub async fn fetch_embeddings(input: &str) -> Result<Vec<f32>> {
         .await
         .context("Failed to get GCP access token")?;
 
+    let model = std::env::var("EMBEDDING_MODEL")
+        .unwrap_or_else(|_| DEFAULT_EMBEDDING_MODEL.to_string());
+    let dimensions = std::env::var("EMBEDDING_DIMENSIONS")
+        .ok()
+        .and_then(|d| d.parse::<u32>().ok())
+        .unwrap_or(DEFAULT_EMBEDDING_DIMENSIONS);
+
     let url = format!(
-        "https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{EMBEDDING_MODEL}:predict"
+        "https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}:predict"
     );
 
     let body = serde_json::json!({
-        "instances": [{"content": input, "task_type": "RETRIEVAL_QUERY"}]
+        "instances": [{"content": input, "task_type": "RETRIEVAL_QUERY"}],
+        "parameters": {"outputDimensionality": dimensions}
     });
 
     let client = reqwest::Client::new();

@@ -1,0 +1,156 @@
+== generate_postgres_db started 2026-11-27T08:22:16Z
+schema=vocab_finomop_2026_11 db=hecate image=postgres:17
+zip=/home/javier/hecate/DATA/input_vocabulary/FinOMOP_vocabularies.zip
+== unzipped in 36s
+total 5684256
+drwxrwxr-x 2 javier javier       4096 Nov 27 08:22 .
+drwxr-xr-x 3 javier javier       4096 Nov 27 08:22 ..
+-rw-r--r-- 1 javier javier 1049861451 Nov 11 07:16 CONCEPT.csv
+-rw-r--r-- 1 javier javier 1848418870 Nov 11 07:16 CONCEPT_ANCESTOR.csv
+-rw-r--r-- 1 javier javier      20611 Nov 11 07:16 CONCEPT_CLASS.csv
+-rw-r--r-- 1 javier javier 2321291263 Nov 11 07:16 CONCEPT_RELATIONSHIP.csv
+-rw-r--r-- 1 javier javier  260117124 Nov 11 07:16 CONCEPT_SYNONYM.csv
+-rw-r--r-- 1 javier javier       1745 Nov 11 07:16 DOMAIN.csv
+-rw-r--r-- 1 javier javier  163011486 Nov 11 07:16 DRUG_STRENGTH.csv
+-rw-r--r-- 1 javier javier  177850548 Nov 27 08:22 PHOEBE.csv
+-rw-r--r-- 1 javier javier      53838 Nov 11 07:16 RELATIONSHIP.csv
+-rw-r--r-- 1 javier javier       8540 Nov 11 07:16 VOCABULARY.csv
+Unable to find image 'postgres:17' locally
+17: Pulling from library/postgres
+40748add9f4f: Pulling fs layer
+56af9fffdfa1: Pulling fs layer
+5560a5ec5caf: Pulling fs layer
+c5d30bae042e: Pulling fs layer
+2149995cda83: Pulling fs layer
+a7589d02dec6: Pulling fs layer
+cab0e189e71d: Pulling fs layer
+7bc04a78df3b: Pulling fs layer
+09a41098055b: Pulling fs layer
+41741ad8f18b: Pulling fs layer
+6c01c7b031f6: Pulling fs layer
+9c65968cf2ec: Pulling fs layer
+bc01b986a545: Pulling fs layer
+c5d30bae042e: Download complete
+56af9fffdfa1: Download complete
+7bc04a78df3b: Download complete
+41741ad8f18b: Download complete
+6c01c7b031f6: Download complete
+9c65968cf2ec: Download complete
+cab0e189e71d: Download complete
+a7589d02dec6: Download complete
+2149995cda83: Download complete
+5560a5ec5caf: Download complete
+09a41098055b: Download complete
+40748add9f4f: Download complete
+66b88252486e: Download complete
+817f3e423ed6: Download complete
+bc01b986a545: Download complete
+c5d30bae042e: Pull complete
+40748add9f4f: Pull complete
+cab0e189e71d: Pull complete
+09a41098055b: Pull complete
+2149995cda83: Pull complete
+5560a5ec5caf: Pull complete
+7bc04a78df3b: Pull complete
+9c65968cf2ec: Pull complete
+bc01b986a545: Pull complete
+56af9fffdfa1: Pull complete
+41741ad8f18b: Pull complete
+6c01c7b031f6: Pull complete
+a7589d02dec6: Pull complete
+Digest: sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+Status: Downloaded newer image for postgres:17
+== waiting for Postgres
+CREATE SCHEMA
+DO
+DO
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+Creating OHDSI vocabulary tables in schema:  vocab_finomop_2026_11
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+OHDSI vocabulary tables created successfully
+Loading VOCABULARY.csv -> vocab_finomop_2026_11.vocabulary
+Timing is on.
+COPY 94
+Time: 1.197 ms
+Loading DOMAIN.csv -> vocab_finomop_2026_11.domain
+Timing is on.
+COPY 50
+Time: 0.899 ms
+Loading CONCEPT_CLASS.csv -> vocab_finomop_2026_11.concept_class
+Timing is on.
+COPY 485
+Time: 3.403 ms
+Loading RELATIONSHIP.csv -> vocab_finomop_2026_11.relationship
+Timing is on.
+COPY 724
+Time: 4.086 ms
+Loading CONCEPT.csv -> vocab_finomop_2026_11.concept
+Timing is on.
+COPY 7651196
+Time: 29841.846 ms (00:29.842)
+Loading CONCEPT_RELATIONSHIP.csv -> vocab_finomop_2026_11.concept_relationship
+Timing is on.
+COPY 46936998
+Time: 188270.143 ms (03:08.270)
+Loading CONCEPT_SYNONYM.csv -> vocab_finomop_2026_11.concept_synonym
+Timing is on.
+COPY 3616560
+Time: 3910.210 ms (00:03.910)
+Loading CONCEPT_ANCESTOR.csv -> vocab_finomop_2026_11.concept_ancestor
+Timing is on.
+COPY 85830463
+Time: 301786.803 ms (05:01.787)
+Loading DRUG_STRENGTH.csv -> vocab_finomop_2026_11.drug_strength
+Timing is on.
+COPY 2966568
+Time: 4167.906 ms (00:04.168)
+Loading PHOEBE.csv -> vocab_finomop_2026_11.phoebe
+Timing is on.
+COPY 4967307
+Time: 3106.932 ms (00:03.107)
+Creating indexes
+Timing is on.
+SET
+Time: 0.169 ms
+CREATE INDEX
+Time: 20647.912 ms (00:20.648)
+CREATE INDEX
+Time: 24439.375 ms (00:24.439)
+CREATE INDEX
+Time: 2323.394 ms (00:02.323)
+CREATE INDEX
+Time: 43507.861 ms (00:43.508)
+CREATE INDEX
+Time: 2038.270 ms (00:02.038)
+ANALYZE
+Time: 4987.781 ms (00:04.988)
+== loaded and indexed in 643s
+== row counts (CSV vs database)
+vocabulary csv=94 db=94 ✅
+domain csv=50 db=50 ✅
+concept_class csv=485 db=485 ✅
+relationship csv=724 db=724 ✅
+concept csv=7651196 db=7651196 ✅
+concept_relationship csv=46936998 db=46936998 ✅
+concept_synonym csv=3616560 db=3616560 ✅
+concept_ancestor csv=85830463 db=85830463 ✅
+drug_strength csv=2966568 db=2966568 ✅
+phoebe csv=4967307 db=4967307 ✅
+== pg_dump -> /home/javier/hecate/DATA/postgres_db/output_postgres_db/hecate.pgdump
+== dumped in 213s, size 1.1G
+== done (✅ all row counts match). README: /home/javier/hecate/DATA/postgres_db/output_postgres_db/README.md

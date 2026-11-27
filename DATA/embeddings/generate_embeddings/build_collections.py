@@ -1,441 +1,310 @@
 #!/usr/bin/env python3
 """
-Build Qdrant collections for Hecate using Google Gemini embeddings.
+Build the Hecate Qdrant collections from the vocabulary CSVs.
 
-Creates 'meddra' (concept names) and 'synonyms' collections using
-text-multilingual-embedding-002 — 768 dimensions, multilingual.
+  meddra    one point per distinct concept_name          (CONCEPT.csv)
+  synonyms  one point per distinct concept_synonym_name  (CONCEPT_SYNONYM.csv joined to CONCEPT.csv)
 
-Supports pause/resume: kill the process anytime, restart to continue
-from last checkpoint. Checkpoints saved in .checkpoint_<collection>.
+Each point's payload lists every concept that has that name. Names are embedded with
+Vertex AI (model and dimensions from DATA/data.yaml). The CSVs are read directly with
+DuckDB (in-process), so no database server is needed.
+
+Point ids are uuid5(collection, name), so re-running or resuming overwrites instead of
+duplicating. Ctrl+C (or SIGTERM) saves a checkpoint; running again resumes after it.
+Build statistics and checkpoints are saved in output_embeddings/ (build_stats_<collection>.json) and used
+by validate_collections.py for the output README.
+
+Usage:
+  python build_collections.py --work-dir work [--collection meddra|synonyms|all] [--limit N]
 """
 
-import os
-import sys
-import time
-import signal
-import uuid
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import List, Optional
-from dataclasses import dataclass
+import itertools
+import json
+import math
+import os
+import signal
+import sys
+import threading
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
-import psycopg2
-from psycopg2.extras import RealDictCursor
+import duckdb
+import yaml
 from google import genai
 from google.genai import types
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, PointStruct
-from tqdm import tqdm
+from qdrant_client.models import (Distance, OptimizersConfigDiff, PayloadSchemaType,
+                                  PointStruct, VectorParams)
 
-try:
-    from dotenv import load_dotenv
-    dotenv_path = Path(__file__).parent / '.env'
-    if dotenv_path.exists():
-        load_dotenv(dotenv_path)
-        print(f"Loaded config from {dotenv_path}")
-except ImportError:
-    pass
+DATA_DIR = Path(__file__).resolve().parents[2]
+CONFIG = yaml.safe_load(open(DATA_DIR / "data.yaml"))
+EMB = CONFIG["embeddings"]
+DEFAULT_OUTPUT_DIR = DATA_DIR / Path(EMB["output_qdrant_storage"]).parent
 
-# Expand ~ in credentials path so Google auth can find the file
-_creds = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")
-if _creds:
-    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.expanduser(_creds)
+TEXTS_PER_REQUEST = 250      # Vertex AI limit per :predict call
+NAMES_PER_FLUSH = 5000       # names embedded + upserted between checkpoints
+UPSERT_CHUNK = 256           # points per Qdrant request
+MAX_RETRIES = 8
 
-CHECKPOINT_DIR = Path(__file__).parent
+CONCEPT_FIELDS = ["concept_id", "concept_name", "domain_id", "vocabulary_id",
+                  "concept_class_id", "concept_code", "standard_concept", "invalid_reason"]
 
 
-@dataclass
-class ConceptData:
-    concept_id: int
-    concept_name: str
-    domain_id: str
-    vocabulary_id: str
-    concept_class_id: str
-    concept_code: str
-    standard_concept: Optional[str]
-    invalid_reason: Optional[str]
+def log(msg):
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-class CollectionBuilder:
-    EMBEDDING_MODEL = "text-multilingual-embedding-002"
-    EMBEDDING_DIMENSIONS = 768
-    BATCH_SIZE = 512        # names to accumulate before embed+upload
-    EMBEDDING_API_BATCH = 50   # texts per API request (token limit ~20k)
-    EMBEDDING_API_WORKERS = 6  # parallel API calls
-    UPSERT_CHUNK_SIZE = 64  # points per Qdrant HTTP request
+# ── Source data (DuckDB over the CSVs) ──────────────────────────────────────────
 
-    def __init__(self, pg_host, pg_port, pg_user, pg_password, pg_dbname,
-                 vocab_schema, qdrant_url, gcp_project, gcp_location):
-        self.pg_config = {
-            "host": pg_host,
-            "port": pg_port,
-            "user": pg_user,
-            "password": pg_password,
-            "dbname": pg_dbname,
-        }
-        self.vocab_schema = vocab_schema
-        self.qdrant_client = QdrantClient(url=qdrant_url, timeout=300)
+def open_vocabulary(work_dir: Path) -> duckdb.DuckDBPyConnection:
+    con = duckdb.connect()
+    con.execute(f"SET temp_directory='{work_dir / 'duckdb_tmp'}'")
+    con.execute("SET memory_limit='6GB'")
+    con.execute("SET threads=4")
+    csv = "delim='\t', quote='', escape='', header=true"
+    con.execute(f"""
+        CREATE VIEW concept AS SELECT * FROM read_csv('{work_dir / 'CONCEPT.csv'}', {csv},
+            columns={{'concept_id':'INTEGER','concept_name':'VARCHAR','domain_id':'VARCHAR',
+                      'vocabulary_id':'VARCHAR','concept_class_id':'VARCHAR','standard_concept':'VARCHAR',
+                      'concept_code':'VARCHAR','valid_start_date':'VARCHAR','valid_end_date':'VARCHAR',
+                      'invalid_reason':'VARCHAR'}})""")
+    con.execute(f"""
+        CREATE VIEW concept_synonym AS SELECT * FROM read_csv('{work_dir / 'CONCEPT_SYNONYM.csv'}', {csv},
+            columns={{'concept_id':'INTEGER','concept_synonym_name':'VARCHAR','language_concept_id':'INTEGER'}})""")
+    return con
 
-        self.genai_client = genai.Client(vertexai=True, project=gcp_project, location=gcp_location)
-        print(f"Embedding model: {self.EMBEDDING_MODEL} ({self.EMBEDDING_DIMENSIONS}d, Vertex AI {gcp_location})")
 
-    def get_pg_connection(self):
-        return psycopg2.connect(**self.pg_config, cursor_factory=RealDictCursor)
+def name_rows_query(collection: str) -> str:
+    """Flat (name, concept fields...) rows ordered by name; `?` = resume-after name.
+    Sorting spills to disk; grouping by name happens in Python (stream_groups)."""
+    fields = ", ".join(f"c.{f}" for f in CONCEPT_FIELDS)
+    if collection == "meddra":
+        return f"""
+            SELECT c.concept_name AS name, {fields}
+            FROM concept c WHERE c.concept_name > ?
+            ORDER BY name, c.concept_id"""
+    return f"""
+        SELECT DISTINCT s.concept_synonym_name AS name, {fields}
+        FROM concept_synonym s JOIN concept c ON c.concept_id = s.concept_id
+        WHERE s.concept_synonym_name > ?
+        ORDER BY name, c.concept_id"""
 
-    # ── Checkpoint helpers ────────────────────────────────────────────────
 
-    def _checkpoint_path(self, collection_name: str) -> Path:
-        return CHECKPOINT_DIR / f".checkpoint_{collection_name}"
+def stream_groups(result, chunk=50000):
+    """Yields (name, [concept dicts]) from rows ordered by name."""
+    name, group = None, []
+    while rows := result.fetchmany(chunk):
+        for row in rows:
+            if row[0] != name:
+                if name is not None:
+                    yield name, group
+                name, group = row[0], []
+            group.append(dict(zip(CONCEPT_FIELDS, row[1:])))
+    if name is not None:
+        yield name, group
 
-    def _load_checkpoint(self, collection_name: str) -> Optional[str]:
-        path = self._checkpoint_path(collection_name)
-        if path.exists():
-            return path.read_text().strip() or None
-        return None
 
-    def _save_checkpoint(self, collection_name: str, last_name: str):
-        self._checkpoint_path(collection_name).write_text(last_name)
+def count_names(con, collection: str) -> int:
+    if collection == "meddra":
+        return con.sql("SELECT count(DISTINCT concept_name) FROM concept").fetchone()[0]
+    return con.sql("""SELECT count(DISTINCT s.concept_synonym_name) FROM concept_synonym s
+                      JOIN concept c ON c.concept_id = s.concept_id""").fetchone()[0]
 
-    def _clear_checkpoint(self, collection_name: str):
-        path = self._checkpoint_path(collection_name)
-        if path.exists():
-            path.unlink()
 
-    def _collection_exists(self, name: str) -> bool:
-        try:
-            self.qdrant_client.get_collection(name)
-            return True
-        except Exception:
-            return False
+# ── Embeddings ──────────────────────────────────────────────────────────────────
 
-    def _collection_count(self, name: str) -> int:
-        try:
-            return self.qdrant_client.get_collection(name).points_count
-        except Exception:
-            return 0
+class Embedder:
+    def __init__(self, workers: int):
+        self.client = genai.Client(vertexai=True, project=CONFIG["gcp"]["project"],
+                                   location=CONFIG["gcp"]["location"])
+        self.config = types.EmbedContentConfig(task_type=EMB["document_task_type"],
+                                               output_dimensionality=EMB["dimensions"])
+        self.pool = ThreadPoolExecutor(max_workers=workers)
+        self.lock = threading.Lock()
+        self.requests = 0
+        self.retries = 0
+        self.tokens = 0
 
-    # ── Core helpers ──────────────────────────────────────────────────────
-
-    def concept_to_payload(self, concept: ConceptData) -> dict:
-        return {
-            "concept_id": concept.concept_id,
-            "concept_name": concept.concept_name,
-            "domain_id": concept.domain_id,
-            "vocabulary_id": concept.vocabulary_id,
-            "concept_class_id": concept.concept_class_id,
-            "concept_code": concept.concept_code,
-            "standard_concept": concept.standard_concept,
-            "invalid_reason": concept.invalid_reason,
-        }
-
-    def _embed_batch(self, batch: List[str]) -> List[List[float]]:
-        if not batch:
-            return []
-        for attempt in range(5):
+    def _embed(self, texts):
+        for attempt in range(MAX_RETRIES):
             try:
-                result = self.genai_client.models.embed_content(
-                    model=self.EMBEDDING_MODEL,
-                    contents=batch,
-                    config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
-                )
-                return [e.values for e in result.embeddings]
+                r = self.client.models.embed_content(model=EMB["model"], contents=texts, config=self.config)
+                tokens = sum(int(e.statistics.token_count) for e in r.embeddings
+                             if e.statistics and e.statistics.token_count)
+                with self.lock:
+                    self.requests += 1
+                    self.tokens += tokens
+                return [normalize(e.values) for e in r.embeddings]
             except Exception as e:
-                if "input token count" in str(e) and len(batch) > 1:
-                    mid = len(batch) // 2
-                    return self._embed_batch(batch[:mid]) + self._embed_batch(batch[mid:])
-                if attempt == 4:
+                if attempt == MAX_RETRIES - 1:
                     raise
-                time.sleep(2 ** attempt)
+                with self.lock:
+                    self.retries += 1
+                wait = min(60, 2 ** attempt)
+                log(f"  embed retry {attempt + 1} in {wait}s: {str(e)[:200]}")
+                time.sleep(wait)
 
-    def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
-        if not texts:
-            return []
-        batches = [texts[i:i + self.EMBEDDING_API_BATCH]
-                   for i in range(0, len(texts), self.EMBEDDING_API_BATCH)]
-        results = [None] * len(batches)
-        with ThreadPoolExecutor(max_workers=self.EMBEDDING_API_WORKERS) as ex:
-            futures = {ex.submit(self._embed_batch, b): i for i, b in enumerate(batches)}
-            for future in as_completed(futures):
-                results[futures[future]] = future.result()
-        return [emb for batch in results for emb in batch]
+    def embed(self, texts):
+        chunks = [texts[i:i + TEXTS_PER_REQUEST] for i in range(0, len(texts), TEXTS_PER_REQUEST)]
+        return [v for vectors in self.pool.map(self._embed, chunks) for v in vectors]
 
-    def _stream_name_groups(self, query: str, params: tuple = ()):
-        """Server-side cursor stream — yields (name, [ConceptData]) groups."""
-        conn = self.get_pg_connection()
-        try:
-            with conn.cursor(name="stream_cur") as cur:
-                cur.itersize = 20000
-                cur.execute(query, params)
-                current_name = None
-                group: List[ConceptData] = []
-                for row in cur:
-                    name = row['name']
-                    concept = ConceptData(
-                        concept_id=row['concept_id'],
-                        concept_name=row['concept_name'],
-                        domain_id=row['domain_id'],
-                        vocabulary_id=row['vocabulary_id'],
-                        concept_class_id=row['concept_class_id'],
-                        concept_code=row['concept_code'],
-                        standard_concept=row['standard_concept'],
-                        invalid_reason=row['invalid_reason'],
-                    )
-                    if name != current_name:
-                        if current_name is not None:
-                            yield current_name, group
-                        current_name = name
-                        group = [concept]
-                    else:
-                        group.append(concept)
-                if current_name is not None:
-                    yield current_name, group
-        finally:
-            conn.close()
 
-    def _upsert_with_retry(self, collection_name: str, points: list):
-        """Upsert points, splitting on payload-too-large errors down to single points."""
-        if not points:
+def normalize(v):
+    # gemini-embedding-001 vectors below 3072 dims are not unit length
+    n = math.sqrt(sum(x * x for x in v)) or 1.0
+    return [x / n for x in v]
+
+
+# ── Qdrant ──────────────────────────────────────────────────────────────────────
+
+def ensure_collection(qdrant: QdrantClient, name: str, fresh: bool):
+    if fresh and qdrant.collection_exists(name):
+        qdrant.delete_collection(name)
+        log(f"Deleted existing collection '{name}'")
+    if not qdrant.collection_exists(name):
+        qdrant.create_collection(
+            name,
+            # vectors memory-mapped from disk: the VM / container has less RAM than the vectors need
+            vectors_config=VectorParams(size=EMB["dimensions"], distance=Distance.COSINE, on_disk=True),
+            on_disk_payload=True,
+            optimizers_config=OptimizersConfigDiff(indexing_threshold=20000),
+        )
+        # exact-name lookups in the API filter on this field
+        qdrant.create_payload_index(name, "concept_name_lower", PayloadSchemaType.KEYWORD)
+        log(f"Created collection '{name}'")
+
+
+def upsert(qdrant, collection, points, stats):
+    """Upsert, splitting on payload-too-large; a single oversized point gets its concepts halved."""
+    try:
+        qdrant.upsert(collection, points=points, wait=False)
+    except Exception as e:
+        if "larger than allowed" not in str(e) and "too large" not in str(e).lower():
+            raise
+        if len(points) > 1:
+            mid = len(points) // 2
+            upsert(qdrant, collection, points[:mid], stats)
+            upsert(qdrant, collection, points[mid:], stats)
             return
-        try:
-            self.qdrant_client.upsert(collection_name=collection_name, points=points)
-        except Exception as e:
-            if "larger than allowed" not in str(e):
-                raise
-            if len(points) > 1:
-                mid = len(points) // 2
-                self._upsert_with_retry(collection_name, points[:mid])
-                self._upsert_with_retry(collection_name, points[mid:])
-            else:
-                # Single point too large — halve concepts array until it fits
-                p = points[0]
-                concepts = p.payload.get("concepts", [])
-                while len(concepts) > 1:
-                    concepts = concepts[: len(concepts) // 2]
-                    p.payload["concepts"] = concepts
-                    p.payload["concepts_truncated"] = True
-                    try:
-                        self.qdrant_client.upsert(collection_name=collection_name, points=points)
-                        return
-                    except Exception as inner:
-                        if "larger than allowed" not in str(inner):
-                            raise
-                raise RuntimeError(f"Cannot upsert point even with 1 concept: {p.payload.get('concept_name')}")
-
-    def _flush(self, collection_name, batch_names, batch_groups, pbar):
-        embeddings = self.generate_embeddings(batch_names)
-        points = [
-            PointStruct(
-                id=str(uuid.uuid4()),
-                vector=emb,
-                payload={
-                    "concept_name": n,
-                    "concept_name_lower": n.lower(),
-                    "concepts": [self.concept_to_payload(c) for c in grp],
-                }
-            )
-            for n, emb, grp in zip(batch_names, embeddings, batch_groups)
-        ]
-        for i in range(0, len(points), self.UPSERT_CHUNK_SIZE):
-            self._upsert_with_retry(collection_name, points[i:i + self.UPSERT_CHUNK_SIZE])
-        pbar.update(len(points))
-
-    def _build_collection_streaming(
-        self,
-        collection_name: str,
-        query_fresh: str,
-        query_resume: str,
-        total_hint: int,
-    ):
-        checkpoint = self._load_checkpoint(collection_name)
-        resuming = checkpoint is not None and self._collection_exists(collection_name)
-
-        if resuming:
-            already_done = self._collection_count(collection_name)
-            print(f"Resuming '{collection_name}' from '{checkpoint}' ({already_done:,} points already uploaded)")
-            query = query_resume
-            params = (checkpoint,)
-        else:
-            if checkpoint:
-                print(f"Checkpoint found but collection missing — starting fresh")
-            print(f"Creating collection '{collection_name}'...")
+        p = points[0]
+        total = len(p.payload["concepts"])
+        while len(p.payload["concepts"]) > 1:
+            p.payload["concepts"] = p.payload["concepts"][: len(p.payload["concepts"]) // 2]
+            p.payload["concepts_truncated"] = True
             try:
-                self.qdrant_client.delete_collection(collection_name)
-                print(f"  Deleted existing '{collection_name}'")
-            except Exception:
-                pass
-            self.qdrant_client.create_collection(
-                collection_name=collection_name,
-                vectors_config=VectorParams(size=self.EMBEDDING_DIMENSIONS, distance=Distance.COSINE),
-            )
-            print(f"  Created '{collection_name}'")
-            already_done = 0
-            query = query_fresh
-            params = ()
-
-        print(f"Uploading to '{collection_name}' (streaming, Ctrl+C to pause)...")
-
-        batch_names: List[str] = []
-        batch_groups: List[List[ConceptData]] = []
-        uploaded = 0
-        last_name = checkpoint or ""
-
-        with tqdm(total=total_hint, initial=already_done, desc="Embed+upload", unit="names") as pbar:
-            def _pause(signum, frame):
-                if last_name:
-                    self._save_checkpoint(collection_name, last_name)
-                print(f"\nPaused. Checkpoint saved: '{last_name}'")
-                print("Restart the script to continue.")
-                sys.exit(0)
-
-            signal.signal(signal.SIGINT, _pause)
-            signal.signal(signal.SIGTERM, _pause)
-
-            for name, group in self._stream_name_groups(query, params):
-                batch_names.append(name)
-                batch_groups.append(group)
-                last_name = name
-
-                if len(batch_names) >= self.BATCH_SIZE:
-                    self._flush(collection_name, batch_names, batch_groups, pbar)
-                    self._save_checkpoint(collection_name, last_name)
-                    uploaded += len(batch_names)
-                    batch_names = []
-                    batch_groups = []
-
-            if batch_names:
-                self._flush(collection_name, batch_names, batch_groups, pbar)
-                uploaded += len(batch_names)
-
-            signal.signal(signal.SIGINT, signal.SIG_DFL)
-            signal.signal(signal.SIGTERM, signal.SIG_DFL)
-
-        self._clear_checkpoint(collection_name)
-        print(f"Uploaded {uploaded:,} new points to '{collection_name}' (total: {already_done + uploaded:,})")
-
-    # ── Public build methods ──────────────────────────────────────────────
-
-    def build_meddra_collection(self, limit: Optional[int] = None):
-        print("\n" + "="*60)
-        print("Building 'meddra' collection" + (f" (limit {limit})" if limit else ""))
-        print("="*60)
-        schema = self.vocab_schema
-        limit_sql = f"LIMIT {limit}" if limit else ""
-        fresh = f"""
-            SELECT concept_name AS name, concept_id, concept_name, domain_id,
-                   vocabulary_id, concept_class_id, concept_code,
-                   standard_concept, invalid_reason
-            FROM {schema}.concept
-            ORDER BY concept_name, concept_id
-            {limit_sql}
-        """
-        resume = f"""
-            SELECT concept_name AS name, concept_id, concept_name, domain_id,
-                   vocabulary_id, concept_class_id, concept_code,
-                   standard_concept, invalid_reason
-            FROM {schema}.concept
-            WHERE concept_name > %s
-            ORDER BY concept_name, concept_id
-            {limit_sql}
-        """
-        self._build_collection_streaming("meddra", fresh, resume, total_hint=limit or 7_600_000)
-
-    def build_synonyms_collection(self, limit: Optional[int] = None):
-        print("\n" + "="*60)
-        print("Building 'synonyms' collection" + (f" (limit {limit})" if limit else ""))
-        print("="*60)
-        schema = self.vocab_schema
-        limit_sql = f"LIMIT {limit}" if limit else ""
-        fresh = f"""
-            SELECT cs.concept_synonym_name AS name,
-                   c.concept_id, c.concept_name, c.domain_id,
-                   c.vocabulary_id, c.concept_class_id, c.concept_code,
-                   c.standard_concept, c.invalid_reason
-            FROM {schema}.concept_synonym cs
-            JOIN {schema}.concept c ON cs.concept_id = c.concept_id
-            ORDER BY cs.concept_synonym_name, c.concept_id
-            {limit_sql}
-        """
-        resume = f"""
-            SELECT cs.concept_synonym_name AS name,
-                   c.concept_id, c.concept_name, c.domain_id,
-                   c.vocabulary_id, c.concept_class_id, c.concept_code,
-                   c.standard_concept, c.invalid_reason
-            FROM {schema}.concept_synonym cs
-            JOIN {schema}.concept c ON cs.concept_id = c.concept_id
-            WHERE cs.concept_synonym_name > %s
-            ORDER BY cs.concept_synonym_name, c.concept_id
-            {limit_sql}
-        """
-        self._build_collection_streaming("synonyms", fresh, resume, total_hint=limit or 5_000_000)
-
-    def build_all(self, limit: Optional[int] = None):
-        self.build_meddra_collection(limit=limit)
-        self.build_synonyms_collection(limit=limit)
-        print("\n" + "="*60)
-        print("All collections built successfully!")
-        print("="*60)
+                qdrant.upsert(collection, points=[p], wait=False)
+                stats["truncated"].append({"name": p.payload["concept_name"], "concepts_total": total,
+                                           "concepts_kept": len(p.payload["concepts"])})
+                log(f"  truncated '{p.payload['concept_name'][:60]}': {total} -> {len(p.payload['concepts'])} concepts")
+                return
+            except Exception as inner:
+                if "larger than allowed" not in str(inner) and "too large" not in str(inner).lower():
+                    raise
+        raise RuntimeError(f"Cannot upsert point even with 1 concept: {p.payload['concept_name']}")
 
 
-FALLBACK_LOCATIONS = ["europe-west1", "europe-west4", "us-central1"]
+# ── Build ───────────────────────────────────────────────────────────────────────
 
+def build(collection, con, qdrant, embedder, limit, fresh, output_dir):
+    checkpoint = output_dir / f".checkpoint_{collection}"
+    stats_path = output_dir / f"build_stats_{collection}.json"
+    resume_after = checkpoint.read_text() if (checkpoint.exists() and not fresh) else None
+    if resume_after is not None and stats_path.exists():
+        stats = json.loads(stats_path.read_text())
+        stats["resumed"] = stats.get("resumed", 0) + 1
+        log(f"Resuming '{collection}' after {resume_after[:60]!r}")
+    else:
+        resume_after = None
+        stats = {"collection": collection, "model": EMB["model"], "dimensions": EMB["dimensions"],
+                 "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                 "names_expected": count_names(con, collection), "names_embedded": 0,
+                 "concepts_in_payloads": 0, "requests": 0, "retries": 0, "tokens": 0, "flushes": 0,
+                 "seconds": 0.0, "truncated": [], "limit": limit, "resumed": 0}
+    ensure_collection(qdrant, collection, fresh=resume_after is None)
+    log(f"'{collection}': {stats['names_expected']:,} distinct names expected")
 
-def _probe_location(project: str, configured: str) -> str:
-    """Try configured location first, then fallbacks. Returns working location or exits."""
-    probe_texts = ["Myocardial infarction"]
-    candidates = [configured] + [l for l in FALLBACK_LOCATIONS if l != configured]
-    print("Probing Vertex AI embedding connection...")
-    for location in candidates:
-        print(f"  {location} ...", end=" ", flush=True)
-        try:
-            client = genai.Client(vertexai=True, project=project, location=location)
-            client.models.embed_content(
-                model=CollectionBuilder.EMBEDDING_MODEL,
-                contents=probe_texts,
-                config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT"),
-            )
-            print("OK")
-            if location != configured:
-                print(f"  (configured '{configured}' failed — using '{location}')")
-            return location
-        except Exception as e:
-            print(f"FAIL ({e})")
-    print("ERROR: no working Vertex AI location found", file=sys.stderr)
-    sys.exit(1)
+    stop = {"flag": False}
+    def on_signal(signum, frame):
+        stop["flag"] = True
+        log("Stop requested: finishing current batch, then saving checkpoint")
+    signal.signal(signal.SIGINT, on_signal)
+    signal.signal(signal.SIGTERM, on_signal)
+
+    groups = stream_groups(con.execute(name_rows_query(collection), [resume_after or ""]))
+    req0, retry0, tok0 = embedder.requests, embedder.retries, embedder.tokens
+    t_start = time.time()
+    while not stop["flag"]:
+        want = NAMES_PER_FLUSH
+        if limit:
+            want = min(want, limit - stats["names_embedded"])
+            if want <= 0:
+                break
+        rows = list(itertools.islice(groups, want))
+        if not rows:
+            break
+        names = [r[0] for r in rows]
+        vectors = embedder.embed(names)
+        points = [PointStruct(id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"{collection}/{name}")), vector=vec,
+                              payload={"concept_name": name, "concept_name_lower": name.lower(),
+                                       "concepts": concepts})
+                  for (name, concepts), vec in zip(rows, vectors)]
+        for i in range(0, len(points), UPSERT_CHUNK):
+            upsert(qdrant, collection, points[i:i + UPSERT_CHUNK], stats)
+        stats["names_embedded"] += len(rows)
+        stats["concepts_in_payloads"] += sum(len(c) for _, c in rows)
+        stats["flushes"] += 1
+        checkpoint.write_text(names[-1])
+        elapsed = time.time() - t_start
+        rate = (stats["names_embedded"] - 0) / max(elapsed + stats["seconds"], 1e-9)
+        if stats["flushes"] % 10 == 0:
+            left = (stats["names_expected"] - stats["names_embedded"]) / max(rate, 1e-9)
+            log(f"  {collection}: {stats['names_embedded']:,}/{stats['names_expected']:,} names, "
+                f"{rate:,.0f} names/s, ~{left / 3600:.1f} h left, retries {embedder.retries}")
+        stats_path.write_text(json.dumps({**stats, "seconds": stats["seconds"] + elapsed,
+                                          "requests": stats["requests"] + embedder.requests - req0,
+                                          "retries": stats["retries"] + embedder.retries - retry0,
+                                          "tokens": stats["tokens"] + embedder.tokens - tok0}, indent=1))
+
+    stats["seconds"] += time.time() - t_start
+    stats["requests"] += embedder.requests - req0
+    stats["retries"] += embedder.retries - retry0
+    stats["tokens"] += embedder.tokens - tok0
+    complete = not stop["flag"] and (limit is None) and stats["names_embedded"] >= stats["names_expected"]
+    stats["complete"] = complete
+    stats["finished"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    stats_path.write_text(json.dumps(stats, indent=1))
+    if stop["flag"]:
+        log(f"Paused '{collection}' at {stats['names_embedded']:,} names. Run again to resume.")
+        sys.exit(0)
+    checkpoint.unlink(missing_ok=True)
+    log(f"Done '{collection}': {stats['names_embedded']:,} names, {stats['requests']:,} requests, "
+        f"{stats['retries']} retries, {stats['seconds'] / 3600:.2f} h, {len(stats['truncated'])} truncated points")
 
 
 def main():
-    config = {
-        "pg_host":        os.environ.get("PG_HOST", "localhost"),
-        "pg_port":        int(os.environ.get("PG_PORT", 5432)),
-        "pg_user":        os.environ.get("PG_USER", "postgres"),
-        "pg_password":    os.environ.get("PG_PASSWORD", ""),
-        "pg_dbname":      os.environ.get("PG_DBNAME", "hecate"),
-        "vocab_schema":   os.environ.get("VOCAB_SCHEMA", "vocab_27_feb_2026"),
-        "qdrant_url":     os.environ.get("QDRANT_URL", "http://localhost:6333"),
-        "gcp_project":  os.environ.get("GOOGLE_CLOUD_PROJECT", "atlas-development-270609"),
-        "gcp_location": os.environ.get("GOOGLE_CLOUD_LOCATION", "europe-north1"),
-    }
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work-dir", required=True, type=Path, help="folder with CONCEPT.csv and CONCEPT_SYNONYM.csv")
+    ap.add_argument("--collection", default="all", choices=["meddra", "synonyms", "all"])
+    ap.add_argument("--limit", type=int, help="embed only the first N names (test run)")
+    ap.add_argument("--fresh", action="store_true", help="ignore checkpoints and recreate the collection")
+    ap.add_argument("--qdrant-url", default=os.environ.get("QDRANT_URL", "http://localhost:6343"))
+    ap.add_argument("--workers", type=int, default=12, help="parallel embedding requests")
+    ap.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="build stats and checkpoints")
+    args = ap.parse_args()
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=None,
-                        help="Limit rows per collection (for testing)")
-    args = parser.parse_args()
-
-    if not config["pg_password"]:
-        print("Warning: PG_PASSWORD is empty", file=sys.stderr)
-
-    config["gcp_location"] = _probe_location(config["gcp_project"], config["gcp_location"])
-
-    print("Configuration:")
-    print(f"  PostgreSQL: {config['pg_user']}@{config['pg_host']}:{config['pg_port']}/{config['pg_dbname']}")
-    print(f"  Vocab Schema: {config['vocab_schema']}")
-    print(f"  Qdrant URL: {config['qdrant_url']}")
-    print(f"  Embedding Model: {CollectionBuilder.EMBEDDING_MODEL} (Vertex AI, {config['gcp_location']})")
-    print()
-
-    builder = CollectionBuilder(**config)
-    builder.build_all(limit=args.limit)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    log(f"Model {EMB['model']} ({EMB['dimensions']}d), Vertex AI {CONFIG['gcp']['project']}/{CONFIG['gcp']['location']}")
+    log(f"Qdrant {args.qdrant_url}, work dir {args.work_dir}, workers {args.workers}")
+    con = open_vocabulary(args.work_dir)
+    qdrant = QdrantClient(url=args.qdrant_url, timeout=600)
+    embedder = Embedder(args.workers)
+    collections = ["meddra", "synonyms"] if args.collection == "all" else [args.collection]
+    for c in collections:
+        build(c, con, qdrant, embedder, args.limit, args.fresh, args.output_dir)
 
 
 if __name__ == "__main__":

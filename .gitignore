@@ -78,11 +78,15 @@ DATA/embeddings/output_embeddings/*
 !DATA/embeddings/output_embeddings/README.md
 !DATA/embeddings/output_embeddings/log.txt
 !DATA/embeddings/output_embeddings/validation_report.txt
+!DATA/embeddings/output_embeddings/build_stats_*.json
 DATA/embeddings/generate_embeddings/venv/
-DATA/embeddings/generate_embeddings/.checkpoint_*
+DATA/embeddings/generate_embeddings/work/
 
 # Docker compose volumes (legacy)
 postgres_data/
 qdrant_storage/
 *.zip
 *.parquet
+
+# Python
+__pycache__/

@@ -43,6 +43,9 @@ embeddings:
     concepts: meddra         # one point per distinct concept_name
     synonyms: synonyms       # one point per distinct concept_synonym_name
   qdrant_image: qdrant/qdrant:v1.18.0
+  # For the cost estimate in output_embeddings/README.md (tokens are counted per request)
+  price_usd_per_million_tokens: 0.15   # Vertex AI gemini-embedding-001, online requests
+  usd_to_eur: 0.91                     # rate around 2026-11-17
   output_qdrant_storage: embeddings/output_embeddings/qdrant_storage
   output_concept_index: embeddings/output_embeddings/all_pairs.txt
 
