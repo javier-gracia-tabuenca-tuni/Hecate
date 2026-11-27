@@ -1,6 +1,7 @@
-# Qdrant Collections Builder
+# Generate embeddings
 
-This directory contains scripts to build the Qdrant vector collections for Hecate.
+Scripts to build the Qdrant vector collections for Hecate, and to set up and run them on the GCP VM
+(`VM_SETUP.md`, `run_api_on_vm.sh`). Settings live in `DATA/data.yaml`.
 
 ## Collections
 
@@ -14,14 +15,19 @@ Both collections use **Google Gemini `text-multilingual-embedding-002`** with 76
 ## Directory Structure
 
 ```
-qdrant/
-  build_collections/       # Scripts to build the collections
-    build_collections.py   # Main builder script
-    build.sh               # Setup + run script
-    requirements.txt
-    config.template        # Copy to .env and fill in credentials
-    collections/           # Qdrant storage output (copied here after build)
-  Dockerfile               # Packages collections/ into hecate-qdrant image
+DATA/
+  data.yaml                  # Settings: GCP project, VM, model, vocabulary, paths
+  input_vocabulary/          # FinOMOP_vocabularies.zip (gitignored)
+  embeddings/
+    generate_embeddings/     # This folder
+      build_collections.py   # Main builder script
+      build.sh               # Setup + run script
+      requirements.txt
+      config.template        # Copy to .env and fill in credentials
+      VM_SETUP.md            # Create/configure the GCP VM and run the build there
+    output_embeddings/       # Results (gitignored)
+      qdrant_storage/        # Qdrant storage, mounted into the Hecate container
+      all_pairs.txt          # Concept-name → point-id index for the API
 ```
 
 ## Prerequisites
@@ -34,7 +40,7 @@ qdrant/
 ## Quick Start
 
 ```bash
-cd qdrant/build_collections
+cd embeddings/generate_embeddings
 
 cp config.template .env
 # Edit .env — set PG_*, QDRANT_URL, GOOGLE_API_KEY
@@ -68,17 +74,13 @@ Press `Ctrl+C` at any time to pause. A checkpoint is saved. Restart `./build.sh`
 
 ## After Build
 
-Copy Qdrant storage into `collections/` for Docker packaging:
+Copy Qdrant storage into `../output_embeddings/qdrant_storage/` for Docker packaging:
 
 ```bash
-cp -r /path/to/qdrant/storage/* build_collections/collections/
+cp -r /path/to/qdrant/storage/* ../output_embeddings/qdrant_storage/
 ```
 
-Then build the Docker image from the project root:
-
-```bash
-./build.sh
-```
+Then start Hecate from the project root with `docker compose up -d --build`. It mounts `output_embeddings/`.
 
 ## Data Structure
 

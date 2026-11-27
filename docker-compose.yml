@@ -1,47 +1,33 @@
-version: '3.8'
+# Hecate: one container (Postgres + Qdrant + API + UI).
+# The precomputed data in DATA/ is mounted, not baked into the image.
+#
+#   docker compose up -d --build        # UI: http://localhost:8000  API: http://localhost:8080/api
+#
+# Environment (shell or .env next to this file):
+#   GCP_KEY_PATH          service-account key with Vertex AI access (query embeddings)
+#   GOOGLE_CLOUD_PROJECT  defaults to atlas-development-270609
+#   PG_PASSWORD           password of the container's internal Postgres
 
 services:
-  hecate-api:
+  hecate:
     build: .
-    image: hecate-api
-    container_name: hecate-api
+    image: hecate
+    container_name: hecate
     ports:
-      - "8080:8080"
+      - "8000:8000"   # UI (nginx), proxies /api
+      - "8080:8080"   # API
     environment:
-      - SERVER_ADDR=0.0.0.0:8080
-      - QDRANT_URI=http://qdrant:6334
-      - VECTORDB_DATA_PATH=/app/all_pairs.txt
-      - CORS_ORIGINS=http://localhost:5173
-      - PG__HOST=db
-      - PG__PORT=5432
-      - PG__USER=postgres
-      - PG__PASSWORD=postgres
-      - PG__DBNAME=hecate
-      - VOCAB_SCHEMA=vocab_27_feb_2026
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - UMLS_API_KEY=${UMLS_API_KEY}
-      - RUST_LOG=info
-    depends_on:
-      - qdrant
-      - db
-
-  qdrant:
-    image: qdrant/qdrant:latest
-    container_name: qdrant
-    ports:
-      - "6333:6333"
-      - "6334:6334"
+      - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT:-atlas-development-270609}
+      - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION:-europe-west1}
+      - PG__PASSWORD=${PG_PASSWORD:-password}
     volumes:
-      - ./qdrant_storage:/qdrant/storage
+      - ./DATA/postgres_db/output_postgres_db:/data/postgres_db:ro
+      - ./DATA/embeddings/output_embeddings:/data/embeddings
+      - ./DATA/counts/record_counts:/data/counts:ro
+      - ${GCP_KEY_PATH:?set GCP_KEY_PATH to the service-account key}:/run/secrets/gcp-sa-key.json:ro
+      # Restored Postgres database; delete this volume to restore the dump again
+      - hecate-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
 
-  db:
-    image: postgres:15
-    container_name: hecate-db
-    environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=hecate
-    ports:
-      - "5432:5432"
-    volumes:
-      - ./postgres_data:/var/lib/postgresql/data
+volumes:
+  hecate-pgdata:

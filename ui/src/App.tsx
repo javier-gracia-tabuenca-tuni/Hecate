@@ -64,7 +64,7 @@ function App() {
             onChange={doAutocomplete}
             onSelect={setSearchTerm}
             options={suggestions}
-            defaultActiveFirstOption={true}
+            defaultActiveFirstOption={false}
           >
             <Input.Search
               size="large"

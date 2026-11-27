@@ -1,0 +1,50 @@
+# Settings for generating the Hecate data (postgres_db, embeddings, counts)
+# and for running Hecate on the GCP VM. Paths are relative to this file.
+
+gcp:
+  project: atlas-development-270609
+  # Region for Vertex AI calls (embedding generation and API queries)
+  location: europe-west1
+  credentials: /Users/javier/keys/atlas-development-270609-410deaacc58b.json
+  artifact_registry: europe-west1-docker.pkg.dev/atlas-development-270609/hecate
+
+vm:
+  name: hecate-embedding
+  zone: europe-west1-b
+  machine_type: n2-standard-4
+  user: javier
+  # Key stored only in this instance's metadata. Use plain ssh/scp, not
+  # `gcloud compute ssh`, which would add it to the project-wide metadata.
+  ssh_key: ~/.ssh/gcp_hecate_nopass
+  known_hosts: ~/.ssh/google_compute_known_hosts
+  # Remote working directory (a copy of this DATA folder)
+  workdir: ~/hecate_DATA
+
+vocabulary:
+  zip: input_vocabulary/FinOMOP_vocabularies.zip
+  source: https://github.com/FinOMOP/FinOMOP_vocabularies/releases/tag/untagged-6290665f53fd23d1fef5
+  # PHOEBE.csv is not in the FinOMOP release; the OHDSI one is reused
+  phoebe_csv: input_vocabulary/PHOEBE.csv
+
+postgres_db:
+  # Schema the API reads (VOCAB_SCHEMA)
+  schema: vocab_finomop_2026_11
+  database: hecate
+  # Postgres major version used to load and dump; the Hecate image uses the same
+  postgres_image: postgres:17
+  output_dump: postgres_db/output_postgres_db/hecate.pgdump
+
+embeddings:
+  model: gemini-embedding-001
+  dimensions: 768            # outputDimensionality
+  document_task_type: RETRIEVAL_DOCUMENT
+  query_task_type: RETRIEVAL_QUERY
+  collections:
+    concepts: meddra         # one point per distinct concept_name
+    synonyms: synonyms       # one point per distinct concept_synonym_name
+  qdrant_image: qdrant/qdrant:v1.18.0
+  output_qdrant_storage: embeddings/output_embeddings/qdrant_storage
+  output_concept_index: embeddings/output_embeddings/all_pairs.txt
+
+counts:
+  output_record_counts: counts/record_counts/ConceptRecordCounts.json

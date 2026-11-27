@@ -1,6 +1,8 @@
 -- ================================================
 -- OHDSI Vocabulary Table Definitions
--- Creates the standard OHDSI CDM vocabulary tables
+-- Creates the standard OHDSI CDM vocabulary tables.
+-- Names and codes are TEXT: FinOMOP has concept_code values longer than the
+-- OHDSI limit of 50, and one failing row would make COPY skip the whole table.
 -- ================================================
 
 \set ON_ERROR_STOP on
@@ -13,12 +15,12 @@ SET search_path TO :VOCAB_SCHEMA;
 -- CONCEPT table
 CREATE TABLE IF NOT EXISTS concept (
     concept_id          INTEGER       NOT NULL,
-    concept_name        VARCHAR(255)  NOT NULL,
+    concept_name        TEXT          NOT NULL,
     domain_id           VARCHAR(20)   NOT NULL,
     vocabulary_id       VARCHAR(20)   NOT NULL,
     concept_class_id    VARCHAR(20)   NOT NULL,
     standard_concept    VARCHAR(1),
-    concept_code        VARCHAR(50)   NOT NULL,
+    concept_code        TEXT          NOT NULL,
     valid_start_date    DATE          NOT NULL,
     valid_end_date      DATE          NOT NULL,
     invalid_reason      VARCHAR(1),
@@ -76,7 +78,7 @@ CREATE TABLE IF NOT EXISTS relationship (
 -- CONCEPT_SYNONYM table
 CREATE TABLE IF NOT EXISTS concept_synonym (
     concept_id            INTEGER       NOT NULL,
-    concept_synonym_name  VARCHAR(1000) NOT NULL,
+    concept_synonym_name  TEXT          NOT NULL,
     language_concept_id   INTEGER       NOT NULL
 );
 

@@ -1,6 +1,6 @@
 # Deploy Hecate on GCP VM
 
-Runs `build_collections/build.sh` to build Qdrant collections, then deploys the API — all on one GCP VM. Embeddings via Vertex AI, no GPU needed.
+Runs `generate_embeddings/build.sh` (copied to `~/build_collections` on the VM) to build Qdrant collections, then deploys the API — all on one GCP VM. Embeddings via Vertex AI, no GPU needed.
 
 **Project:** `atlas-development-270609`  
 **Zone:** `europe-west1-b`  
@@ -108,7 +108,7 @@ gcloud compute scp \
 
 # Copy build_collections folder
 gcloud compute scp --recurse \
-  qdrant/build_collections \
+  embeddings/generate_embeddings \
   hecate-embedding:~/build_collections \
   --zone=europe-west1-b --project=atlas-development-270609 \
   --ssh-key-file=~/.ssh/gcp_hecate
@@ -224,7 +224,7 @@ Run on **local machine** (from repo root):
 ```bash
 scp -i ~/.ssh/gcp_hecate -r \
   $USER@$VM_IP:~/build_collections/collections/ \
-  qdrant/build_collections/collections/
+  embeddings/output_embeddings/qdrant_storage/
 ```
 
 ---

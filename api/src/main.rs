@@ -43,6 +43,9 @@ struct StateWrapper {
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .expect("Failed to install rustls crypto provider");
     dotenv().ok();
     env_logger::builder().filter_level(LevelFilter::Info).init();
     info!("Starting Hecate API!");

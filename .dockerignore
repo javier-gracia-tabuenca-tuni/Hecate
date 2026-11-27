@@ -1,0 +1,8 @@
+# The image is built from code only; DATA/ is mounted at runtime.
+.git
+**/node_modules
+**/target
+DATA/
+PLAN/
+*.zip
+*.parquet

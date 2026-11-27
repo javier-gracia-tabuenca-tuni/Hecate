@@ -67,15 +67,22 @@ temp/
 # Random stuff
 scripts
 
-# Docker build resources (user-provided data)
-postgres/data/*
-!postgres/data/.gitkeep
-!postgres/data/README.md
-qdrant/collections/*
-!qdrant/collections/.gitkeep
-!qdrant/collections/README.md
+# Precomputed data (large; kept out of git). READMEs and stats/logs are kept.
+DATA/input_vocabulary/*
+!DATA/input_vocabulary/README.md
+DATA/postgres_db/output_postgres_db/*
+!DATA/postgres_db/output_postgres_db/README.md
+!DATA/postgres_db/output_postgres_db/log.txt
+DATA/postgres_db/generate_postgres_db/work/
+DATA/embeddings/output_embeddings/*
+!DATA/embeddings/output_embeddings/README.md
+!DATA/embeddings/output_embeddings/log.txt
+!DATA/embeddings/output_embeddings/validation_report.txt
+DATA/embeddings/generate_embeddings/venv/
+DATA/embeddings/generate_embeddings/.checkpoint_*
 
 # Docker compose volumes (legacy)
 postgres_data/
 qdrant_storage/
-FinOMOP_vocabularies.zip
+*.zip
+*.parquet
