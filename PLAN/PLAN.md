@@ -85,15 +85,15 @@ I checked `FinOMOP_vocabularies.zip` directly:
    - Checks CSV rows = database rows for every table, then dumps to `output_postgres_db/hecate.pgdump`.
    - Writes `README.md` (stats: rows per table, custom concepts and Finnish synonyms per vocabulary, "Maps to" coverage, timing, sizes) and `log.txt`.
    - Can run locally or on the VM; the dump is platform-independent.
-5. ⏳ **Generate the embeddings on the VM. Full rebuild with `gemini-embedding-001`.** Running. Throughput notes: 250 names per request; Vertex AI quota is per region, so requests are spread over 9 EU regions (`embeddings.build_locations`); upserts are sent as orjson over HTTP (the Python client's serialisation was the bottleneck). ≈560 names/s.
+5. ✅ **Generate the embeddings on the VM** (4.3 h, est. €19.38; stats in `DATA/embeddings/output_embeddings/README.md`). Full rebuild with `gemini-embedding-001`.** Running. Throughput notes: 250 names per request; Vertex AI quota is per region, so requests are spread over 9 EU regions (`embeddings.build_locations`); upserts are sent as orjson over HTTP (the Python client's serialisation was the bottleneck). ≈560 names/s.
    - `build_collections.py` reads the CSV files from the zip **directly**, using the `duckdb` Python package as an in-process CSV reader to sort and group names. No database server needed, and no dependency on step 4. It writes to Qdrant as before.
    - Change `EMBEDDING_MODEL` in `build_collections.py` and in `api/src/embeddings.rs`, and pass `outputDimensionality=768` in both. Read the settings from `DATA/data.yaml`.
    - First, a small test on a few thousand names (Finnish synonyms included): check the maximum number of texts per request (5 already works, despite the docs saying 1), the throughput, the quota and the cost.
    - Then build the `concepts` collection from concept names (~7.5M) and the `synonyms` collection (~3.6M rows, Finnish ones included).
    - Build into a new Qdrant storage folder. Keep the old 26 GB collections and the running old Hecate until the new one is verified.
    - Export `all_pairs.txt`. Write `output_embeddings/README.md` (stats: points per collection, texts embedded, batches/requests, time, errors and retries, storage size) and `log.txt`.
-5b. **Rename the `meddra` collection to `concepts`** (the original Hecate name was misleading: it holds all concept names, not MedDRA). Code and docs already use `concepts`. The running build still writes `meddra`, so after it finishes: snapshot `meddra`, recover it as `concepts`, delete `meddra`, rename `build_stats_meddra.json`, then re-run the validation so the report and README use the new name.
-6. **Validate the embeddings against the input tables.** Write `generate_embeddings/validate_collections.py`, which saves `output_embeddings/validation_report.txt`. Each check must match exactly:
+5b. ✅ **Rename the `meddra` collection to `concepts`** (the original Hecate name was misleading: it holds all concept names, not MedDRA). Code and docs already use `concepts`. The running build still writes `meddra`, so after it finishes: snapshot `meddra`, recover it as `concepts`, delete `meddra`, rename `build_stats_meddra.json`, then re-run the validation so the report and README use the new name.
+6. ✅ **Validate the embeddings against the input tables** (all 13 checks pass; the only gap is 406,016 retired UK drug concepts under one truncated name). Write `generate_embeddings/validate_collections.py`, which saves `output_embeddings/validation_report.txt`. Each check must match exactly:
    - `concepts`: number of points = number of distinct `concept_name` in CONCEPT.csv.
    - `concepts`: distinct `concept_id`s across all point payloads = number of rows in CONCEPT.csv (same set of IDs).
    - `synonyms`: number of points = number of distinct `concept_synonym_name` (rows whose concept exists in CONCEPT.csv).
@@ -105,14 +105,20 @@ I checked `FinOMOP_vocabularies.zip` directly:
 8. ✅ **API changes:**
    - Switch the query model to `gemini-embedding-001` at 768 dims (`api/src/embeddings.rs`).
    - **Make `/api/search` also search the `synonyms` collection.** Right now only `/api/search_standard` does. The UI and MCP server call `/api/search`, which searches only `concepts`, so the Finnish synonyms would never show up in the UI. Merge the two result lists the way `search_standard` does, but without mapping to standard concepts.
-9. **Run on the VM and test:**
+9. ✅ **Run on the VM and test** (2026-11-27). The new `hecate` container serves ports 8000/8080; the old `hecate-api`, `qdrant`, `hecate-db` containers are stopped, not removed (`docker start` brings them back). Fix needed on the way: the API now reads both record-count formats (`{"id": n}` and `{"id": {"n", "n_patients"}}`). Results:
+   - `/api/search?q=Lorlatinibi` → FinOMOP REIMB 2001600256 first, then RxNorm lorlatinib.
+   - `päänsärky` → ICD10fi R51.80 / ICPC N01, then SNOMED Headache. `keuhkokuume`, `sydäninfarkti`, `Leishmaniatauti, Mucocutanea` → Finnish custom concepts first.
+   - `/api/search_standard?q=Lorlatinibi` → RxNorm lorlatinib (standard).
+   - ICD10fi R51.80 relationships: "Is a" / maps to SNOMED Headache. Custom concepts show record counts (e.g. FGVisitType PRIM_OUT-R10-T11: 10,728,667).
+   - UI on :8000 returns 200 and proxies `/api`.
+   Original list:
    - Copy the `DATA` outputs to the VM, build the image there (native amd64), `docker compose up -d`.
    - Search in Finnish: `Lorlatinibi`, `Leishmaniatauti`, `päänsärky`.
    - Look up custom IDs directly (e.g. `2001600256`).
    - Check `/api/search_standard` maps them to standard concepts.
    - Check the UI through the SSH tunnel.
    - Then stop the old Hecate containers on the VM.
-10. **Update the docs:** root `README.md` (how to run), `VM_SETUP.md`, `api/LOCAL_INSTALL.md`.
+10. ✅ **Update the docs:** root `README.md` (how to run), `VM_SETUP.md`, `api/LOCAL_INSTALL.md`.
 
 ## Access check (2026-11-27)
 

@@ -161,7 +161,20 @@ fn load_concept_record_counts() -> anyhow::Result<HashMap<i32, i64>> {
     let path = "ConceptRecordCounts.json";
     info!("Load concept record counts from file: {}", path);
     let bytes = fs::read_to_string(path)?;
-    let record_counts: HashMap<i32, i64> = serde_json::from_str(&bytes)?;
+    // Accepts {"id": n} and the format of DATA/counts ({"id": {"n": n, "n_patients": p}})
+    #[derive(serde::Deserialize)]
+    #[serde(untagged)]
+    enum RecordCount {
+        Plain(i64),
+        Detailed { n: i64 },
+    }
+    let parsed: HashMap<i32, RecordCount> = serde_json::from_str(&bytes)?;
+    let record_counts: HashMap<i32, i64> = parsed
+        .into_iter()
+        .map(|(id, count)| match count {
+            RecordCount::Plain(n) | RecordCount::Detailed { n } => (id, n),
+        })
+        .collect();
     info!("{} concept record counts loaded", record_counts.len());
     Ok(record_counts)
 }
