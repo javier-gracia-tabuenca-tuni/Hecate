@@ -3,14 +3,14 @@
 Check the Qdrant collections against the input vocabulary tables, and write the outputs
 that need a full pass over the points:
 
-  output_embeddings/all_pairs.txt          concept_name_lower -> [point ids] (meddra), loaded by the API
+  output_embeddings/all_pairs.txt          concept_name_lower -> [point ids] (concepts), loaded by the API
   output_embeddings/validation_report.txt  every check, PASS/FAIL
   output_embeddings/README.md              stats of the build + validation summary
 
 Checks (must match exactly; concepts dropped from truncated payloads are the only allowed gap):
-  meddra    points == distinct concept_name; concept ids == CONCEPT.csv ids
+  concepts    points == distinct concept_name; concept ids == CONCEPT.csv ids
   synonyms  points == distinct concept_synonym_name; (name, concept_id) pairs == CONCEPT_SYNONYM rows
-  custom    all concept_id > 2,000,000,000 in meddra; all Finnish synonyms in synonyms
+  custom    all concept_id > 2,000,000,000 in concepts; all Finnish synonyms in synonyms
   vectors   collection size == configured dimensions; sampled vectors have that length
 
 Usage: python validate_collections.py --work-dir work [--qdrant-url URL] [--output-dir DIR]
@@ -76,10 +76,10 @@ def main():
     custom_fi_pairs = set(con.sql(f"""SELECT DISTINCT concept_synonym_name, concept_id FROM concept_synonym
         WHERE language_concept_id = {FINNISH} AND concept_id > {CUSTOM_MIN}""").fetchall())
 
-    # ── meddra ───────────────────────────────────────────────────────────────
-    log("Scrolling 'meddra'")
+    # ── concepts ───────────────────────────────────────────────────────────────
+    log("Scrolling 'concepts'")
     seen_ids, truncated, pairs, n_points = set(), [], defaultdict(list), 0
-    for p in scroll(qdrant, "meddra", ["concept_name_lower", "concepts", "concepts_truncated", "concept_name"]):
+    for p in scroll(qdrant, "concepts", ["concept_name_lower", "concepts", "concepts_truncated", "concept_name"]):
         n_points += 1
         pairs[p.payload["concept_name_lower"]].append(str(p.id))
         seen_ids.update(c["concept_id"] for c in p.payload["concepts"])
@@ -90,17 +90,17 @@ def main():
     trunc_names = set(truncated)
     missing_names = {i: id_name[i] for i in missing}
     unexplained = [i for i, n in missing_names.items() if n not in trunc_names]
-    check("meddra points = distinct concept_name", n_concept_names, n_points)
-    check("meddra concept ids = CONCEPT.csv rows", len(concept_ids), len(seen_ids),
+    check("concepts points = distinct concept_name", n_concept_names, n_points)
+    check("concepts concept ids = CONCEPT.csv rows", len(concept_ids), len(seen_ids),
           f"(missing {len(missing):,}, all from {len(truncated)} truncated payloads)" if not unexplained else
           f"(missing {len(missing):,}, {len(unexplained):,} NOT explained by truncation)",
           ok=not unexplained and not (seen_ids - concept_ids))
-    check("custom concepts (id > 2B) in meddra", len(custom_ids), len(custom_ids & seen_ids))
+    check("custom concepts (id > 2B) in concepts", len(custom_ids), len(custom_ids & seen_ids))
 
     (out / "all_pairs.txt").write_text(json.dumps(pairs))
     n_pair_ids = sum(len(v) for v in pairs.values())
-    check("all_pairs.txt point ids = meddra points", n_points, n_pair_ids, f"({len(pairs):,} lowercase names)")
-    meddra_truncated = truncated
+    check("all_pairs.txt point ids = concepts points", n_points, n_pair_ids, f"({len(pairs):,} lowercase names)")
+    concepts_truncated = truncated
 
     # ── synonyms ─────────────────────────────────────────────────────────────
     log("Scrolling 'synonyms'")
@@ -125,7 +125,7 @@ def main():
 
     # ── vectors ──────────────────────────────────────────────────────────────
     info = {}
-    for c in ("meddra", "synonyms"):
+    for c in ("concepts", "synonyms"):
         ci = qdrant.get_collection(c)
         info[c] = ci
         size = ci.config.params.vectors.size
@@ -141,7 +141,7 @@ def main():
              f"Result: {'PASS' if passed else 'FAIL'}", ""]
     lines += [f"{'PASS' if ok else 'FAIL'}  {n}: expected {e:,}, actual {a:,} {note}" for n, e, a, ok, note in checks]
     lines += ["", "Truncated payloads (point kept, concepts list cut to fit Qdrant's request limit):"]
-    lines += [f"  meddra: {n}" for n in meddra_truncated] + [f"  synonyms: {n}" for n in syn_truncated]
+    lines += [f"  concepts: {n}" for n in concepts_truncated] + [f"  synonyms: {n}" for n in syn_truncated]
     (out / "validation_report.txt").write_text("\n".join(lines) + "\n")
 
     write_readme(out, checks, passed, info, now)
@@ -158,7 +158,7 @@ def dir_size(path: Path) -> str:
 
 def write_readme(out: Path, checks, passed, info, now):
     stats = {c: json.loads((out / f"build_stats_{c}.json").read_text())
-             for c in ("meddra", "synonyms") if (out / f"build_stats_{c}.json").exists()}
+             for c in ("concepts", "synonyms") if (out / f"build_stats_{c}.json").exists()}
     price = CONFIG["embeddings"]["price_usd_per_million_tokens"]
     eur = CONFIG["embeddings"]["usd_to_eur"]
     cost = {c: s.get("tokens", 0) / 1e6 * price * eur for c, s in stats.items()}
@@ -177,8 +177,8 @@ def write_readme(out: Path, checks, passed, info, now):
 Generated by `../generate_embeddings/build.sh` (`build_collections.py`, then `validate_collections.py`).
 The full run log is in `log.txt`.
 
-- `qdrant_storage/`: Qdrant {CONFIG['embeddings']['qdrant_image'].split(':')[-1]} storage with the `meddra` and `synonyms` collections ({dir_size(out / 'qdrant_storage')}). Mounted at `/data/embeddings` in the Hecate container.
-- `all_pairs.txt`: concept_name_lower → point ids for `meddra` ({dir_size(out / 'all_pairs.txt')}), loaded by the API at startup.
+- `qdrant_storage/`: Qdrant {CONFIG['embeddings']['qdrant_image'].split(':')[-1]} storage with the `concepts` and `synonyms` collections ({dir_size(out / 'qdrant_storage')}). Mounted at `/data/embeddings` in the Hecate container.
+- `all_pairs.txt`: concept_name_lower → point ids for `concepts` ({dir_size(out / 'all_pairs.txt')}), loaded by the API at startup.
 - `validation_report.txt`: every check against the input tables.
 - `build_stats_*.json`: raw build statistics.
 - `log.txt`: log of the run.

@@ -61,7 +61,7 @@ The API connects to Qdrant on `http://localhost:6334` (gRPC port) by default.
 
 The API uses two Qdrant collections:
 
-#### `meddra` — main concept collection
+#### `concepts` — main concept collection
 
 Each point contains:
 
@@ -75,7 +75,7 @@ Each point contains:
 
 #### `synonyms` — synonym collection
 
-Same structure as `meddra`, but built from concept synonyms rather than primary concept names.
+Same structure as `concepts`, but built from concept synonyms rather than primary concept names.
 
 > **Note:** Generating embeddings for the full vocabulary requires a GCP service account with Vertex AI access. For a minimal local setup you can load a subset.
 

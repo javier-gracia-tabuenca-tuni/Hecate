@@ -1,6 +1,6 @@
 //! Exports concept name → Qdrant UUID mappings to a JSON file.
 //!
-//! Scrolls all points in the `meddra` Qdrant collection and writes a
+//! Scrolls all points in the `concepts` Qdrant collection and writes a
 //! `HashMap<String, Vec<Uuid>>` mapping lowercased concept names to their
 //! Qdrant point UUIDs. The output file is used by the main API as the
 //! concept search index (configured via `VECTORDB_DATA_PATH` in `.env`).
@@ -27,7 +27,7 @@ use std::collections::HashMap;
 use std::fs;
 use uuid::Uuid;
 
-const CONCEPT_COLLECTION: &str = "meddra";
+const CONCEPT_COLLECTION: &str = "concepts";
 
 #[tokio::main]
 async fn main() {

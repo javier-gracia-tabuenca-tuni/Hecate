@@ -2,7 +2,7 @@
 """
 Build the Hecate Qdrant collections from the vocabulary CSVs.
 
-  meddra    one point per distinct concept_name          (CONCEPT.csv)
+  concepts    one point per distinct concept_name          (CONCEPT.csv)
   synonyms  one point per distinct concept_synonym_name  (CONCEPT_SYNONYM.csv joined to CONCEPT.csv)
 
 Each point's payload lists every concept that has that name. Names are embedded with
@@ -15,7 +15,7 @@ Build statistics and checkpoints are saved in output_embeddings/ (build_stats_<c
 by validate_collections.py for the output README.
 
 Usage:
-  python build_collections.py --work-dir work [--collection meddra|synonyms|all] [--limit N]
+  python build_collections.py --work-dir work [--collection concepts|synonyms|all] [--limit N]
 """
 
 import argparse
@@ -84,7 +84,7 @@ def name_rows_query(collection: str) -> str:
     """Flat (name, concept fields...) rows ordered by name; `?` = resume-after name.
     Sorting spills to disk; grouping by name happens in Python (stream_groups)."""
     fields = ", ".join(f"c.{f}" for f in CONCEPT_FIELDS)
-    if collection == "meddra":
+    if collection == "concepts":
         return f"""
             SELECT c.concept_name AS name, {fields}
             FROM concept c WHERE c.concept_name > ?
@@ -111,7 +111,7 @@ def stream_groups(result, chunk=50000):
 
 
 def count_names(con, collection: str) -> int:
-    if collection == "meddra":
+    if collection == "concepts":
         return con.sql("SELECT count(DISTINCT concept_name) FROM concept").fetchone()[0]
     return con.sql("""SELECT count(DISTINCT s.concept_synonym_name) FROM concept_synonym s
                       JOIN concept c ON c.concept_id = s.concept_id""").fetchone()[0]
@@ -343,7 +343,7 @@ def build(collection, con, qdrant, writer, embedder, limit, fresh, output_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work-dir", required=True, type=Path, help="folder with CONCEPT.csv and CONCEPT_SYNONYM.csv")
-    ap.add_argument("--collection", default="all", choices=["meddra", "synonyms", "all"])
+    ap.add_argument("--collection", default="all", choices=["concepts", "synonyms", "all"])
     ap.add_argument("--limit", type=int, help="embed only the first N names (test run)")
     ap.add_argument("--fresh", action="store_true", help="ignore checkpoints and recreate the collection")
     ap.add_argument("--qdrant-url", default=os.environ.get("QDRANT_URL", "http://localhost:6343"))
@@ -358,7 +358,7 @@ def main():
     con = open_vocabulary(args.work_dir)
     qdrant = QdrantClient(url=args.qdrant_url, timeout=600)
     embedder = Embedder(args.workers)
-    collections = ["meddra", "synonyms"] if args.collection == "all" else [args.collection]
+    collections = ["concepts", "synonyms"] if args.collection == "all" else [args.collection]
     for c in collections:
         build(c, con, qdrant, QdrantWriter(args.qdrant_url), embedder, args.limit, args.fresh, args.output_dir)
 

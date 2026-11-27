@@ -15,7 +15,7 @@ Builds the Qdrant collections Hecate searches, from the vocabulary CSVs. Setting
 
 | Collection | One point per | Payload |
 |---|---|---|
-| `meddra` | distinct `concept_name` in CONCEPT.csv | `concept_name`, `concept_name_lower` (keyword index), `concepts`: every concept with that name |
+| `concepts` | distinct `concept_name` in CONCEPT.csv | `concept_name`, `concept_name_lower` (keyword index), `concepts`: every concept with that name |
 | `synonyms` | distinct `concept_synonym_name` (joined to CONCEPT.csv) | same, `concepts` = concepts with that synonym (Finnish names included) |
 
 Point ids are `uuid5("<collection>/<name>")`, so re-runs overwrite instead of duplicating. Vectors are normalised and
@@ -28,5 +28,5 @@ stored on disk (memory-mapped). If a payload exceeds Qdrant's request limit (one
 export GOOGLE_APPLICATION_CREDENTIALS=~/gcp-key.json   # service account with Vertex AI access
 ./build.sh --workers 24 --fresh        # full rebuild (~8M names, a few hours)
 ./build.sh --workers 24                # resume after a stop (Ctrl+C / SIGTERM saves a checkpoint)
-./build.sh --limit 20000 --collection meddra --fresh   # quick test
+./build.sh --limit 20000 --collection concepts --fresh   # quick test
 ```

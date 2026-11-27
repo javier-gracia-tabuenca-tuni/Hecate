@@ -40,7 +40,7 @@ embeddings:
   document_task_type: RETRIEVAL_DOCUMENT
   query_task_type: RETRIEVAL_QUERY
   collections:
-    concepts: meddra         # one point per distinct concept_name
+    concepts: concepts       # one point per distinct concept_name (was "meddra" in the original Hecate)
     synonyms: synonyms       # one point per distinct concept_synonym_name
   qdrant_image: qdrant/qdrant:v1.18.0
   # Vertex AI quota is per region: the build spreads requests over these EU regions

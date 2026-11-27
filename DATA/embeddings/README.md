@@ -1,15 +1,15 @@
 # Embeddings
 
-**Step:** embed every distinct concept name and synonym with Vertex AI and store the vectors in Qdrant. Hecate's
-search compares a query's embedding against these.
+**Step:** embed every distinct concept name and synonym with Vertex AI (`gemini-embedding-001`, 768 dims) and store
+the vectors in Qdrant. Hecate's search compares a query's embedding against these.
 
 | Folder / file | Purpose |
 |---|---|
-| `generate_embeddings/build_collections.py` | Builds the Qdrant collections: `meddra` (one point per distinct concept_name) and `synonyms` (one point per distinct concept_synonym_name). Each point's payload lists the concepts with that name. |
-| `generate_embeddings/build.sh` | Sets up the Python venv and Qdrant, then runs the builder |
-| `generate_embeddings/config.template`, `requirements.txt`, `test_connection.py` | Builder configuration, dependencies, connection check |
-| `generate_embeddings/VM_SETUP.md` | How to create and use the GCP VM `hecate-embedding` that runs the build |
-| `output_embeddings/` | Output: `qdrant_storage/`, `all_pairs.txt`, `validation_report.txt`, `README.md` (stats), `log.txt` |
+| `generate_embeddings/build.sh` | Runs the whole step (inputs, Qdrant container, build, validation) |
+| `generate_embeddings/build_collections.py` | Builds the Qdrant collections: `concepts` (one point per distinct concept_name) and `synonyms` (one point per distinct concept_synonym_name). Each point's payload lists the concepts with that name. |
+| `generate_embeddings/validate_collections.py` | Checks the collections against the input tables; writes `all_pairs.txt`, the validation report and the output README |
+| `generate_embeddings/requirements.txt` | Python dependencies |
+| `generate_embeddings/VM_SETUP.md` | The GCP VM `hecate-embedding` that runs the build and Hecate |
+| `output_embeddings/` | Output: `qdrant_storage/`, `all_pairs.txt`, `validation_report.txt`, `build_stats_*.json`, `README.md` (stats, time, estimated cost), `log.txt` |
 
-⚠️ Being updated (PLAN steps 4–5): read the CSVs from the zip directly, switch to `gemini-embedding-001` at 768 dims,
-read settings from `DATA/data.yaml`, and write the stats README, log and validation report.
+The `concepts` collection was called `meddra` in the original Hecate.

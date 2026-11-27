@@ -515,7 +515,7 @@ async fn query_and_process_recommendations(
     concept_set_vocabularies: HashSet<String>,
     record_counts: Option<&HashMap<i32, i64>>,
 ) -> ConceptRecommendations {
-    const COLLECTION_NAME: &str = "meddra";
+    const COLLECTION_NAME: &str = "concepts";
     let mut all_recommendations = Vec::new();
 
     let query_points_builder = QueryPointsBuilder::new(COLLECTION_NAME)

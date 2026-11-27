@@ -89,21 +89,22 @@ I checked `FinOMOP_vocabularies.zip` directly:
    - `build_collections.py` reads the CSV files from the zip **directly**, using the `duckdb` Python package as an in-process CSV reader to sort and group names. No database server needed, and no dependency on step 4. It writes to Qdrant as before.
    - Change `EMBEDDING_MODEL` in `build_collections.py` and in `api/src/embeddings.rs`, and pass `outputDimensionality=768` in both. Read the settings from `DATA/data.yaml`.
    - First, a small test on a few thousand names (Finnish synonyms included): check the maximum number of texts per request (5 already works, despite the docs saying 1), the throughput, the quota and the cost.
-   - Then build the `meddra` collection from concept names (~7.5M) and the `synonyms` collection (~3.6M rows, Finnish ones included).
+   - Then build the `concepts` collection from concept names (~7.5M) and the `synonyms` collection (~3.6M rows, Finnish ones included).
    - Build into a new Qdrant storage folder. Keep the old 26 GB collections and the running old Hecate until the new one is verified.
    - Export `all_pairs.txt`. Write `output_embeddings/README.md` (stats: points per collection, texts embedded, batches/requests, time, errors and retries, storage size) and `log.txt`.
+5b. **Rename the `meddra` collection to `concepts`** (the original Hecate name was misleading: it holds all concept names, not MedDRA). Code and docs already use `concepts`. The running build still writes `meddra`, so after it finishes: snapshot `meddra`, recover it as `concepts`, delete `meddra`, rename `build_stats_meddra.json`, then re-run the validation so the report and README use the new name.
 6. **Validate the embeddings against the input tables.** Write `generate_embeddings/validate_collections.py`, which saves `output_embeddings/validation_report.txt`. Each check must match exactly:
-   - `meddra`: number of points = number of distinct `concept_name` in CONCEPT.csv.
-   - `meddra`: distinct `concept_id`s across all point payloads = number of rows in CONCEPT.csv (same set of IDs).
+   - `concepts`: number of points = number of distinct `concept_name` in CONCEPT.csv.
+   - `concepts`: distinct `concept_id`s across all point payloads = number of rows in CONCEPT.csv (same set of IDs).
    - `synonyms`: number of points = number of distinct `concept_synonym_name` (rows whose concept exists in CONCEPT.csv).
    - `synonyms`: number of (synonym name, concept_id) pairs in payloads = number of such rows in CONCEPT_SYNONYM.csv.
-   - Custom concepts: all 114,541 IDs > 2B are in `meddra`, and all 47,381 Finnish synonyms are in `synonyms`.
-   - Every vector has 768 dims, and `all_pairs.txt` has one line per distinct `meddra` name.
+   - Custom concepts: all 114,541 IDs > 2B are in `concepts`, and all 47,381 Finnish synonyms are in `synonyms`.
+   - Every vector has 768 dims, and `all_pairs.txt` has one line per distinct `concepts` name.
    - Points with `concepts_truncated` (payload too large) are listed in the report. They explain any ID-count gap and must be the only cause of one.
 7. ✅ **Record counts:** reuse the existing `DATA/counts/record_counts/ConceptRecordCounts.json` (35,327 concepts, 9,722 of them custom FinOMOP concepts; stats in its README). Rebuilding them is out of scope: they come from FinnGen patient data, not from the vocabulary zip.
 8. ✅ **API changes:**
    - Switch the query model to `gemini-embedding-001` at 768 dims (`api/src/embeddings.rs`).
-   - **Make `/api/search` also search the `synonyms` collection.** Right now only `/api/search_standard` does. The UI and MCP server call `/api/search`, which searches only `meddra`, so the Finnish synonyms would never show up in the UI. Merge the two result lists the way `search_standard` does, but without mapping to standard concepts.
+   - **Make `/api/search` also search the `synonyms` collection.** Right now only `/api/search_standard` does. The UI and MCP server call `/api/search`, which searches only `concepts`, so the Finnish synonyms would never show up in the UI. Merge the two result lists the way `search_standard` does, but without mapping to standard concepts.
 9. **Run on the VM and test:**
    - Copy the `DATA` outputs to the VM, build the image there (native amd64), `docker compose up -d`.
    - Search in Finnish: `Lorlatinibi`, `Leishmaniatauti`, `päänsärky`.

@@ -19,7 +19,7 @@ use qdrant_client::{Qdrant, qdrant};
 use serde::Deserialize;
 use std::collections::HashMap;
 
-pub const CONCEPT_COLLECTION: &str = "meddra";
+pub const CONCEPT_COLLECTION: &str = "concepts";
 pub const SYNONYMS_COLLECTION: &str = "synonyms";
 
 #[derive(Debug, Deserialize)]
