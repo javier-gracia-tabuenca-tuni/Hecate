@@ -246,28 +246,49 @@ async fn search_api(
     Ok(Json(merge_search_results(names, synonyms, limit)))
 }
 
-/// Merges name and synonym results by score. Each concept is kept once, under the
-/// best-scoring name; entries left without concepts are dropped.
+/// Merges name and synonym results. Synonyms only help find concepts: each synonym hit
+/// is regrouped under its concepts' own concept_name. Rows are then merged by name
+/// (case-insensitive), so every name appears in one row and every concept once, at
+/// the best score that found it.
 fn merge_search_results(
     names: Vec<SearchResponse>,
     synonyms: Vec<SearchResponse>,
     limit: usize,
 ) -> Vec<SearchResponse> {
-    let mut all: Vec<SearchResponse> = names.into_iter().chain(synonyms).collect();
-    all.sort_by(|a, b| {
-        b.score
-            .partial_cmp(&a.score)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
-    let mut seen = std::collections::HashSet::new();
-    let mut merged = Vec::new();
-    for mut response in all {
-        response.concepts.retain(|c| seen.insert(c.concept_id));
-        if !response.concepts.is_empty() {
-            merged.push(response);
+    let mut entries: Vec<(f64, String, Vec<Concept>)> = names
+        .into_iter()
+        .map(|r| (r.score.unwrap_or(0.0), r.concept_name, r.concepts))
+        .collect();
+    for r in synonyms {
+        let score = r.score.unwrap_or(0.0);
+        for concept in r.concepts {
+            entries.push((score, concept.concept_name.clone(), vec![concept]));
         }
-        if merged.len() >= limit {
-            break;
+    }
+    entries.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
+
+    let mut seen = std::collections::HashSet::new();
+    let mut row_by_name: HashMap<String, usize> = HashMap::new();
+    let mut merged: Vec<SearchResponse> = Vec::new();
+    for (score, name, concepts) in entries {
+        let concepts: Vec<Concept> = concepts
+            .into_iter()
+            .filter(|c| seen.insert(c.concept_id))
+            .collect();
+        if concepts.is_empty() {
+            continue;
+        }
+        let name_lower = name.to_lowercase();
+        if let Some(&i) = row_by_name.get(&name_lower) {
+            merged[i].concepts.extend(concepts);
+        } else if merged.len() < limit {
+            row_by_name.insert(name_lower.clone(), merged.len());
+            merged.push(SearchResponse {
+                concept_name: name,
+                concept_name_lower: name_lower,
+                score: Some(score),
+                concepts,
+            });
         }
     }
     merged
