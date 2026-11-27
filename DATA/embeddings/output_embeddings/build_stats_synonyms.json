@@ -1,0 +1,19 @@
+{
+ "collection": "synonyms",
+ "model": "gemini-embedding-001",
+ "dimensions": 768,
+ "started": "2026-11-27T11:25:16+00:00",
+ "names_expected": 3295783,
+ "names_embedded": 3295783,
+ "concepts_in_payloads": 3609467,
+ "requests": 13184,
+ "retries": 14,
+ "tokens": 55623645,
+ "flushes": 330,
+ "seconds": 5957.05864572525,
+ "truncated": [],
+ "limit": null,
+ "resumed": 0,
+ "complete": true,
+ "finished": "2026-11-27T13:04:45+00:00"
+}

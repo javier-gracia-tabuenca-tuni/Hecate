@@ -7,6 +7,7 @@
 #   GCP_KEY_PATH          service-account key with Vertex AI access (query embeddings)
 #   GOOGLE_CLOUD_PROJECT  defaults to atlas-development-270609
 #   PG_PASSWORD           password of the container's internal Postgres
+#   HECATE_UI_PORT / HECATE_API_PORT   host ports (default 8000 / 8080)
 
 services:
   hecate:
@@ -14,8 +15,8 @@ services:
     image: hecate
     container_name: hecate
     ports:
-      - "8000:8000"   # UI (nginx), proxies /api
-      - "8080:8080"   # API
+      - "${HECATE_UI_PORT:-8000}:8000"    # UI (nginx), proxies /api
+      - "${HECATE_API_PORT:-8080}:8080"   # API
     environment:
       - GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT:-atlas-development-270609}
       - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION:-europe-west1}

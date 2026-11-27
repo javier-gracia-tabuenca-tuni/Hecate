@@ -254,6 +254,10 @@ def too_large(e) -> bool:
 def build(collection, con, qdrant, writer, embedder, limit, fresh, output_dir):
     checkpoint = output_dir / f".checkpoint_{collection}"
     stats_path = output_dir / f"build_stats_{collection}.json"
+    if not fresh and not checkpoint.exists() and stats_path.exists() \
+            and json.loads(stats_path.read_text()).get("complete"):
+        log(f"'{collection}' is already complete (see {stats_path.name}); skipping. Use --fresh to rebuild.")
+        return
     resume_after = checkpoint.read_text() if (checkpoint.exists() and not fresh) else None
     if resume_after is not None and stats_path.exists():
         stats = json.loads(stats_path.read_text())
