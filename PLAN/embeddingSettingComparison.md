@@ -49,7 +49,7 @@ differences of a few hundredths (about one query) are noise.
 | Query → stored task type | A (all) | Abbrev. | Eponyms | Lay terms | Misspell. | C |
 |---|---|---|---|---|---|---|
 | `RETRIEVAL_QUERY` → `RETRIEVAL_DOCUMENT` (previous setup, asymmetric) | 0.625 (0.47) | 0.588 | 0.653 | 0.378 | 0.884 | 0.974 |
-| `RETRIEVAL_DOCUMENT` both (symmetric) | 0.702 (0.57) | 0.558 | 0.740 | **0.610** | **0.907** | 0.987 |
+| **`RETRIEVAL_DOCUMENT` both (symmetric) — selected** | 0.702 (0.57) | 0.558 | 0.740 | **0.610** | **0.907** | 0.987 |
 | `SEMANTIC_SIMILARITY` both | 0.682 (0.53) | 0.566 | 0.703 | 0.560 | 0.902 | **0.989** |
 | `CLASSIFICATION` both | **0.705 (0.57)** | 0.643 | 0.693 | 0.576 | 0.906 | 0.973 |
 | `CLUSTERING` both | 0.659 (0.53) | 0.490 | **0.778** | 0.502 | 0.881 | 0.930 |
@@ -70,7 +70,7 @@ differences of a few hundredths (about one query) are noise.
 
 | Task type | Dims | A (all) | Abbrev. | Eponyms | Lay terms | Misspell. | C |
 |---|---|---|---|---|---|---|---|
-| `RETRIEVAL_DOCUMENT` both | 768 | 0.702 (0.57) | 0.558 | **0.740** | 0.610 | **0.907** | 0.987 |
+| **`RETRIEVAL_DOCUMENT` both — selected** | **768** | 0.702 (0.57) | 0.558 | **0.740** | 0.610 | **0.907** | 0.987 |
 | `RETRIEVAL_DOCUMENT` both | 1024 | **0.704 (0.57)** | 0.564 | **0.740** | **0.612** | **0.907** | 0.987 |
 | `RETRIEVAL_DOCUMENT` both | 1536 | 0.700 (0.57) | 0.561 | **0.740** | 0.610 | 0.896 | 0.987 |
 | `RETRIEVAL_DOCUMENT` both | 3072 | 0.700 (0.57) | 0.561 | **0.740** | 0.608 | 0.895 | 0.987 |
