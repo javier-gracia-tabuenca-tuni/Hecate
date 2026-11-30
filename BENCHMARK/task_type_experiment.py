@@ -11,7 +11,9 @@ This re-ranks a fixed pool of hard negatives (what the systems actually confused
 not search the full 8M index. It shows which task types separate the right concept from
 near misses, cheaply (a few thousand embeddings).
 
-Usage: GOOGLE_APPLICATION_CREDENTIALS=key.json python task_type_experiment.py
+Usage: GOOGLE_APPLICATION_CREDENTIALS=key.json python task_type_experiment.py [--only TEXT ...]
+  --only: run just the configs whose label contains one of the texts; earlier results in
+  results/task_types.json are kept and the table is rebuilt from all of them.
 Needs google-genai, numpy, pyyaml. Writes results/task_types.md and results/task_types.json.
 """
 
@@ -42,6 +44,9 @@ CONFIGS = [  # (label, query task type, document task type, dims)
     ("FACT_VERIFICATION → RETRIEVAL_DOCUMENT", "FACT_VERIFICATION", "RETRIEVAL_DOCUMENT", 768),
     ("current pair at 3072 dims", "RETRIEVAL_QUERY", "RETRIEVAL_DOCUMENT", 3072),
     ("SEMANTIC_SIMILARITY both at 3072 dims", "SEMANTIC_SIMILARITY", "SEMANTIC_SIMILARITY", 3072),
+    ("RETRIEVAL_DOCUMENT both at 1024 dims", "RETRIEVAL_DOCUMENT", "RETRIEVAL_DOCUMENT", 1024),
+    ("RETRIEVAL_DOCUMENT both at 1536 dims", "RETRIEVAL_DOCUMENT", "RETRIEVAL_DOCUMENT", 1536),
+    ("RETRIEVAL_DOCUMENT both at 3072 dims", "RETRIEVAL_DOCUMENT", "RETRIEVAL_DOCUMENT", 3072),
 ]
 
 clients = [genai.Client(vertexai=True, project=CFG["gcp"]["project"], location=loc) for loc in LOCATIONS]
@@ -82,6 +87,11 @@ def candidates(qid):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", help="run only configs whose label contains one of these texts")
+    args = ap.parse_args()
+    configs = [c for c in CONFIGS if not args.only or any(o in c[0] for o in args.only)]
     queries = [q for q in csv.DictReader(open(HERE / "queries/benchmark_queries.csv")) if q["set"] in ("A", "C")]
     items = []
     for q in queries:
@@ -90,10 +100,11 @@ def main():
         items.append((q, {t.lower() for t in targets}, pool))
     doc_texts = sorted({n for _, _, pool in items for n in pool})
     query_texts = [q["query"] for q, _, _ in items]
-    print(f"{len(items)} queries, {len(doc_texts)} unique candidate names, {len(CONFIGS)} configs", flush=True)
+    print(f"{len(items)} queries, {len(doc_texts)} unique candidate names, {len(configs)} configs", flush=True)
 
-    results = {}
-    for label, qt, dt, dims in CONFIGS:
+    saved = HERE / "results/task_types.json"
+    results = json.loads(saved.read_text()) if saved.exists() else {}
+    for label, qt, dt, dims in configs:
         t = time.time()
         qv = embed(query_texts, qt, dims)
         dv = embed(doc_texts, dt, dims)
@@ -119,7 +130,7 @@ def main():
              f"(sets A and C, {len(items)} queries, {len(doc_texts)} candidate names). Re-ranked by cosine; "
              "this compares task types on near misses, not full-index search. MRR (Hit@1); best per column in bold.", "",
              "| Query → document task type | " + " | ".join(keys) + " |", "|---|" + "---|" * len(keys)]
-    for label in results:
+    for label in [c[0] for c in CONFIGS if c[0] in results]:
         cells = []
         for k in keys:
             m = results[label][k]

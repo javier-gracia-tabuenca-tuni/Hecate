@@ -138,7 +138,8 @@ systems) under every task-type combination; results in [`results/task_types.md`]
 - **`RETRIEVAL_DOCUMENT` for the query too** (symmetric, like OpenAI) gives A 0.702 (lay 0.610, eponyms 0.740) and
   C 0.987. It's API-only, because the stored names are already `RETRIEVAL_DOCUMENT`.
 - `CLASSIFICATION` (A 0.705) and `SEMANTIC_SIMILARITY` (C 0.989) on both sides are similar, but need a full rebuild.
-- 3072 dims gives no gain over 768.
+- More dimensions give no gain: `RETRIEVAL_DOCUMENT` both scores A 0.702 / 0.704 / 0.700 / 0.700 at 768 / 1024 / 1536 / 3072
+  dims (C 0.987 at every size). The current pair at 3072 is no better than at 768.
 - No task type fixes abbreviations (0.49–0.71): they need more vocabulary or synonyms and the concept-code fix.
 
 ## Notes
