@@ -1,8 +1,24 @@
-# Embedding Settings Comparison (gemini-embedding-001)
+# Embedding Settings Comparison (gemini-embedding-001 and gemini-embedding-2)
+
+## Summary: empirically best settings
+
+| Setting | Best | Evidence (set A MRR on the hard candidates, 411 queries) |
+|---|---|---|
+| Model | **gemini-embedding-001** (same quality as gemini-embedding-2 once a label is added; batched, EU regions, cheaper) | 0.750 vs 0.741 for gemini-embedding-2 with the same kind of label |
+| Task type | **`RETRIEVAL_DOCUMENT` on both sides** (symmetric) | 0.585 vs 0.531 for the asymmetric `RETRIEVAL_QUERY` → `RETRIEVAL_DOCUMENT` |
+| Dimensions | **768** (no gain from 1024, 1536 or 3072) | 0.585 / 0.580 / 0.580 / 0.579 |
+| Instruction label | **`Clinical term: {text}`** on both the query and the stored text (`Medical term:` equivalent) | 0.750 vs 0.585 without a label |
+| Label placement | **before the text, on both sides** | after the text 0.678; query only 0.689 (hurts misspellings) |
+
+Together: **gemini-embedding-001, `RETRIEVAL_DOCUMENT` for stored texts and queries, 768 dims, `Clinical term: `
+prepended to every text.** Set A goes from 0.585 to 0.750 (abbreviations 0.42 → 0.75); set C (perturbed names)
+stays about 0.99. These come from re-ranking each query's hard candidates, not from a search of the full index; the
+label needs a rebuild (~4 h, ~€20–25) and a full benchmark run to confirm. Currently deployed: the same without the
+label.
 
 ## Question
 
-Which `gemini-embedding-001` settings work best for Hecate's job: matching a short query (a lay term,
+Which embedding settings work best for Hecate's job: matching a short query (a lay term,
 abbreviation, eponym, misspelling, or concept name) to the right OMOP concept name or synonym?
 
 Hecate's search is unusual: **both sides are short medical labels** ("TIA" vs "Transient cerebral ischemia"), not
