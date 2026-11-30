@@ -1,0 +1,609 @@
+query_id,set,category,query,target_ids,target_names,exact_in_our_index
+A0001,A,lay,heart attack,4329847,Myocardial infarction,1
+A0002,A,lay,high blood pressure,316866,Hypertensive disorder,1
+A0003,A,lay,pink eye,379019,Conjunctivitis,1
+A0004,A,lay,shingles,443943,Herpes zoster,1
+A0005,A,lay,water on the brain,4043738,Hydrocephalus,0
+A0006,A,lay,lazy eye,376981,Amblyopia,1
+A0007,A,lay,collapsed lung,253796,Pneumothorax,0
+A0008,A,lay,brittle bones,80502,Osteoporosis,0
+A0009,A,lay,ringing in the ears,377575,Tinnitus,0
+A0010,A,lay,bed sores,45877525,Pressure ulcer,0
+A0011,A,lay,athlete's foot,133141,Tinea pedis,1
+A0012,A,lay,cold sore,4033227,Herpes labialis,1
+A0013,A,lay,whooping cough,257778,Pertussis,1
+A0014,A,lay,german measles,4273323,Rubella,1
+A0015,A,lay,sugar diabetes,201820,Diabetes mellitus,0
+A0016,A,eponym,Hashimoto's,135215,Hashimoto thyroiditis,0
+A0017,A,eponym,Graves,4232076,Graves' disease,0
+A0018,A,eponym,Parkinson's,381270,Parkinson's disease,0
+A0019,A,eponym,Alzheimer's,378419,Alzheimer's disease,0
+A0020,A,eponym,Crohn's,201606,Crohn's disease,0
+A0021,A,eponym,Lyme,440638,Lyme disease,1
+A0022,A,eponym,Bell's,374923,Bell's palsy,1
+A0023,A,eponym,Raynaud's,4143972,Raynaud's phenomenon,0
+A0024,A,eponym,Guillain Barre,4164770,Guillain-Barré syndrome,0
+A0025,A,eponym,Sjogren's,254443,Sjögren's syndrome,0
+A0026,A,eponym,Meniere's,79833,Ménière's disease,0
+A0027,A,eponym,Tourette's,379782,Gilles de la Tourette's syndrome,0
+A0028,A,eponym,Addison's,443394,Addison's disease,0
+A0029,A,abbreviation,MI,4329847,Myocardial infarction,1
+A0030,A,abbreviation,CHF,319835,Congestive heart failure,0
+A0031,A,abbreviation,COPD,255573,Chronic obstructive pulmonary disease,1
+A0032,A,abbreviation,DVT,4133004,Deep venous thrombosis,1
+A0033,A,abbreviation,UTI,81902,Urinary tract infectious disease,1
+A0034,A,abbreviation,GERD,318800,Gastroesophageal reflux disease,0
+A0035,A,abbreviation,AFib,313217,Atrial fibrillation,0
+A0036,A,abbreviation,CKD,46271022,Chronic kidney disease,0
+A0037,A,abbreviation,T2DM,201826,Type 2 diabetes mellitus,0
+A0038,A,abbreviation,TIA,373503,Transient cerebral ischemia,0
+A0039,A,abbreviation,ADHD,438409,Attention deficit hyperactivity disorder,0
+A0040,A,abbreviation,BPH,198803,Benign prostatic hyperplasia,0
+A0041,A,abbreviation,OSA,442588,Obstructive sleep apnea syndrome,0
+A0042,A,abbreviation,PCOS,40443308,Polycystic ovary syndrome,0
+A0043,A,abbreviation,IBS,75576,Irritable bowel syndrome,0
+A0044,A,misspelling,diabetis,201820,Diabetes mellitus,0
+A0045,A,misspelling,pnemonia,255848,Pneumonia,0
+A0046,A,misspelling,asthama,317009,Asthma,0
+A0047,A,misspelling,hipertension,316866,Hypertensive disorder,0
+A0048,A,misspelling,schizofrenia,435783,Schizophrenia,0
+A0049,A,misspelling,epilepsey,380378,Epilepsy,0
+A0050,A,misspelling,cirrosis of liver,4064161,Cirrhosis of liver,0
+A0051,A,misspelling,appendisitis,440448,Appendicitis,0
+A0052,A,misspelling,migrane,318736,Migraine,0
+A0053,A,misspelling,bronchitus,256451,Bronchitis,0
+A0054,A,misspelling,psoriasys,140168,Psoriasis,0
+A0055,A,misspelling,gastroentritis,4101468,Gastroenteritis,0
+A0056,A,misspelling,osteoporsis,80502,Osteoporosis,0
+A0057,A,misspelling,diverticulitus,4141224,Diverticulitis,0
+A0058,A,misspelling,artritis,4291025,Arthritis,1
+B0059,B,ICD10,"Viral meningitis, unspecified",433403,Viral meningitis,1
+B0060,B,ICD10,"Disorder of external ear, unspecified",381575,Disorder of external ear,1
+B0061,B,ICD10,Other specified abdominal hernia without obstruction or gangrene,199860,Hernia of abdominal cavity,1
+B0062,B,ICD10,Pneumoconiosis due to dust containing silica,442125,Pneumoconiosis caused by silica,1
+B0063,B,ICD10,Problems related to employment and unemployment,4326265,Employment problem,1
+B0064,B,ICD10,Degenerated conditions of globe,375807,Degenerative disorder of eye,1
+B0065,B,ICD10,Stupor,4229897,Stupor,1
+B0066,B,ICD10,Mechanical complication of other vascular grafts,43021245,Complication associated with vascular device,1
+B0067,B,ICD10,"Encephalitis, myelitis and encephalomyelitis in diseases classified elsewhere",4147498,"Encephalitis, myelitis and encephalomyelitis",1
+B0068,B,ICD10,Neoplasm of uncertain or unknown behaviour of meninges,438997,Neoplasm of uncertain behavior of meninges,1
+B0069,B,ICD10,Fracture of shafts of both ulna and radius,4136719,Fracture of shaft of radius and/or ulna,1
+B0070,B,ICD10,Influenza due to identified zoonotic or pandemic influenza virus,4266367,Influenza,1
+B0071,B,ICD10,Varicella without complication,434272,Varicella,1
+B0072,B,ICD10,Hypovolaemic shock,4192647,Hypovolemic shock,1
+B0073,B,ICD10,Family history of malignant neoplasm of urinary tract,4167217,Family history of clinical finding,1
+B0074,B,ICD10,"Other organic personality and behavioural disorders due to brain disease, damage and dysfunction",380375,Organic personality disorder,1
+B0075,B,ICD10,Spontaneous rupture of other tendons,439907,Non-traumatic tendon rupture,1
+B0076,B,ICD10,"Post-traumatic gonarthrosis, bilateral",4115521,"Post-traumatic gonarthrosis, bilateral",1
+B0077,B,ICD10,Issue of repeat prescription,4088034,Repeat prescription monitoring status,1
+B0078,B,ICD10,Other diseases of Bartholin gland,4103650,Disorder of Bartholin's gland,1
+B0079,B,ICD10,Sepsis due to other Gram-negative organisms,40493038,Sepsis caused by Gram negative bacteria,1
+B0080,B,ICD10,Malignant neoplasm: Lateral wall of bladder,40650072,Primary malignant neoplasm of lateral wall of urinary bladder,1
+B0081,B,ICD10,Other migraine,318736,Migraine,1
+B0082,B,ICD10,Melaena,4103703,Melena,1
+B0083,B,ICD10,Cerebral infarction due to embolism of cerebral arteries,4108356,Cerebral infarction due to embolism of cerebral arteries,1
+B0084,B,ICD10,"Bacterial meningitis, not elsewhere classified",436091,Bacterial meningitis,1
+B0085,B,ICD10,Obstructed labour due to incomplete rotation of fetal head,45772074,Obstructed labor due to incomplete rotation of fetal head,1
+B0086,B,ICD10,Spinal muscular atrophy and related syndromes,372605,Spinal muscular atrophy,1
+B0087,B,ICD10,Pneumoconiosis due to talc dust,4249010,Pneumoconiosis caused by talc,1
+B0088,B,ICD10,Pulmonary mycobacterial infection,256622,Pulmonary disease caused by Mycobacteria,1
+B0089,B,ICD10,Other histiocytosis syndromes,4130197,Histiocytic syndrome,1
+B0090,B,ICD10,Other antepartum haemorrhage,434089,Antepartum hemorrhage,1
+B0091,B,ICD10,Open wound of wrist and hand,4216185,Open wound of upper limb,1
+B0092,B,ICD10,"Orthopaedic follow-up care, unspecified",4172340,Orthopedic assessment,1
+B0093,B,ICD10,"Dermatophytosis, unspecified",135473,Dermatophytosis,1
+B0094,B,ICD10,Malignant neoplasm: Urethra,196049,Primary malignant neoplasm of urethra,1
+B0095,B,ICD10,Sequelae of other external causes,4201705,Sequela of disorder,1
+B0096,B,ICD10,Persistent atrial fibrillation,4232697,Persistent atrial fibrillation,1
+B0097,B,ICD10,Other diseases of pericardium,318772,Disorder of pericardium,1
+B0098,B,ICD10,"Bipolar affective disorder, current episode manic without psychotic symptoms",440078,"Bipolar affective disorder, current episode manic",1
+B0099,B,ICD10,Other specified pleural conditions,4052554,Disorder of pleura and pleural cavity,1
+B0100,B,ICD10,Viral conjunctivitis,380038,Viral conjunctivitis,1
+B0101,B,ICD10,Polyneuropathy in infectious and parasitic diseases classified elsewhere,376686,Polyneuropathy associated with another disorder,1
+B0102,B,ICD10,Systemic disorders of connective tissue in other diseases classified elsewhere,253549,Disorder of connective tissue,1
+B0103,B,ICD10,Pedestrian injured in collision with pedal cycle,442247,"Pedal cycle accident involving collision between pedal cycle and pedestrian, pedestrian injured",1
+B0104,B,ICD10,Rheumatic aortic valve diseases,315282,Rheumatic disease of aortic valve,1
+B0105,B,ICD10,Neoplasm of uncertain or unknown behaviour: Appendix,4314207,Neoplasm of uncertain behavior of appendix,1
+B0106,B,ICD10,"Preparatory care for subsequent treatment, not elsewhere classified",4022110,Developing a treatment plan,1
+B0107,B,ICD10,Other specified disorders of choroid,432620,Disorder of choroid of eye,1
+B0108,B,ICD10,Other diseases caused by chlamydiae,438066,Chlamydial infection,1
+B0109,B,ICD10,Foreign body in nostril,4141284,Foreign body in nostril,1
+B0110,B,ICD10,Other specified follicular disorders,4032878,Hair follicle disorder,1
+B0111,B,ICD10,"Postprocedural disorder of nervous system, unspecified",37110545,Disorder of nervous system following procedure,1
+B0112,B,ICD10,Labour and delivery complicated by fetal stress [distress],440795|4305304,Complication occurring during labor and delivery|Nonreassuring fetal status,1
+B0113,B,ICD10,Other specified injuries of hip and thigh,44783029,Injury of hip and thigh,1
+B0114,B,ICD10,Malignant neoplasm of bone and articular cartilage of limbs,76914|4180312,Primary malignant neoplasm of bone|Neoplasm of extremity,1
+B0115,B,ICD10,Carcinoma in situ of cervix uteri,194611,Carcinoma in situ of uterine cervix,1
+B0116,B,ICD10,Other symptoms and signs involving appearance and behaviour,4116798,Finding of general observation of appearance,1
+B0117,B,ICD10,Chronic crepitant synovitis of hand and wrist,4002155,Chronic crepitant synovitis of hand and wrist,1
+B0118,B,ICD10,"Myopathy, unspecified",137275,Disorder of muscle,1
+B0119,B,ICD10,"Postlaminectomy syndrome, not elsewhere classified",132412,Post-laminectomy syndrome,1
+B0120,B,ICD10,Vitamin D deficiency,436070,Vitamin D deficiency,1
+B0121,B,ICD10,Cardiomyopathy,321319,Cardiomyopathy,1
+B0122,B,ICD10,Generalized hyperhidrosis,4168217,Generalized hyperhidrosis,1
+B0123,B,ICD10,Cervical disc disorder with radiculopathy,4067313,Cervical disc disorder with radiculopathy,1
+B0124,B,ICD10,Other contraceptive management,4250598,Contraception care management,1
+B0125,B,ICD10,Congenital malformations of aortic and mitral valves,4322316,Congenital anomaly of heart valve,1
+B0126,B,ICD10,Plasma cell leukaemia,133154,Plasma cell leukemia,1
+B0127,B,ICD10,Pseudocyst of pancreas,4008556,Pseudocyst of pancreas,1
+B0128,B,ICD10,"Pleural condition, unspecified",4338843,Disorder of pleura,1
+B0129,B,ICD10,Sequelae of open wound of upper limb,4050690,Sequelae of open wound of upper limb,1
+B0130,B,ICD10,"Anogenital pruritus, unspecified",36685964,Pruritus of skin of anogenital region,1
+B0131,B,ICD10,"Burn of second degree, body region unspecified",4296205,Partial thickness burn,1
+B0132,B,ICD10,Contact with venomous snakes and lizards,4077127,Exposure to attack by reptile,1
+B0133,B,ICD10,Other disorders of central nervous system,376106,Disorder of the central nervous system,1
+B0134,B,ICD10,Other cystitis,195588,Cystitis,1
+B0135,B,ICD10,Other specified predominantly sexually transmitted diseases,440647,Sexually transmitted infectious disease,1
+B0136,B,ICD10,Benign neoplasm: Duodenum,436062,Benign neoplasm of duodenum,1
+B0137,B,ICD10,Retinoschisis and retinal cysts,378423,Retinoschisis and retinal cysts,1
+B0138,B,ICD10,Tinea inguinalis [Tinea cruris],4160328,Tinea cruris,1
+B0139,B,ICD10,Occupational health examination,4013570,"History and physical examination, occupation",1
+B0140,B,ICD10,Follow-up examination after other treatment for other conditions,4307024,Follow-up encounter,1
+B0141,B,ICD10,Other specified acute viral hepatitis,4211974,Acute viral hepatitis,1
+B0142,B,ICD10,"Hereditary disturbances in tooth structure, not elsewhere classified",606884,Hereditary disorder of tooth,1
+B0143,B,ICD10,Neoplasm of uncertain or unknown behaviour: Other parts of central nervous system,4315940,Neoplasm of uncertain behavior of central nervous system,1
+B0144,B,ICD10,Other chronic pain,436096,Chronic pain,1
+B0145,B,ICD10,Irritative hyperplasia of oral mucosa,4073921,Irritative hyperplasia of oral mucosa,1
+B0146,B,ICD10,Maternal care for known or suspected disproportion,73534|74104,Disproportion between fetus and pelvis|Fetal condition affecting obstetrical care of mother,1
+B0147,B,ICD10,Other congenital valgus deformities of feet,75652,Congenital valgus deformity of foot,1
+B0148,B,ICD10,Spontaneous tension pneumothorax,258787,Spontaneous tension pneumothorax,1
+B0149,B,ICD10,"Bacterial intestinal infection, unspecified",193402,Bacterial enteritis of intestine,1
+B0150,B,ICD10,"Obsessive-compulsive disorder, unspecified",440374,Obsessive-compulsive disorder,1
+B0151,B,ICD10,"Unilateral or unspecified inguinal hernia, with gangrene",4043382,Inguinal hernia with gangrene,1
+B0152,B,ICD10,"Chronic sinusitis, unspecified",257012,Chronic sinusitis,1
+B0153,B,ICD10,"Intentional self-poisoning by and exposure to antiepileptic, sedative-hypnotic, antiparkinsonism and psychotropic drugs, not elsewhere classified",4152376,Intentional self poisoning,1
+B0154,B,ICD10,"Chronic nephritic syndrome, diffuse membranous glomerulonephritis",46270347,Chronic nephritic syndrome with membranous glomerulonephritis,1
+B0155,B,ICD10,"Congenital absence, atresia and stenosis of anus with fistula",193807|4008737,Anorectal fistula|Congenital anomaly of anus,1
+B0156,B,ICD10,Other specified bacterial agents as the cause of diseases classified to other chapters,432545,Bacterial infectious disease,1
+B0157,B,ICD10,Disorders of vitreous body,317299,Disorder of vitreous body,1
+B0158,B,ICD10,"Disease of salivary gland, unspecified",25572,Disorder of salivary gland,1
+B0159,B,ICD10,Other hereditary haemolytic anaemias,28396,Hereditary hemolytic anemia,1
+B0160,B,ICD10,"Disorder of lacrimal system, unspecified",432910,Disorder of lacrimal system,1
+B0161,B,ICD10,Penetrating wound of eyeball with foreign body,3655841,Penetrating wound of eyeball with foreign body,1
+B0162,B,ICD10,Malignant neoplasm: Cheek mucosa,134579,Primary malignant neoplasm of buccal mucosa,1
+B0163,B,ICD10,Neoplasm of uncertain or unknown behaviour: Pluriglandular involvement,4316507,Neoplasm of uncertain behavior of multiple endocrine glands,1
+B0164,B,ICD10,Flaccid hemiplegia,372613,Flaccid hemiplegia,1
+B0165,B,ICD10,Mild to moderate pre-eclampsia,439393,Pre-eclampsia,1
+B0166,B,ICD10,Candidiasis of vulva and vagina,4217669,Candidal vulvovaginitis,1
+B0167,B,ICD10,"Malignant neoplasm: Malignant melanoma of lower limb, including hip",4151263,Malignant melanoma of lower limb,1
+B0168,B,ICD10,"Contact with lifting and transmission device(s), not elsewhere classified",432534,Accident caused by machinery,1
+B0169,B,ICD10,Intentional self-harm by crashing of motor vehicle,4219484,Suicide attempt,1
+B0170,B,ICD10,Neoplasm of uncertain or unknown behaviour: Ureter,442129,Neoplasm of uncertain behavior of ureter,1
+B0171,B,ICD10,"Pedestrian injured in collision with pedal cycle, Traffic accident",442247,"Pedal cycle accident involving collision between pedal cycle and pedestrian, pedestrian injured",1
+B0172,B,ICD10,Adhesive capsulitis of shoulder,77644,Adhesive capsulitis of shoulder,1
+B0173,B,ICD10,Superficial injuries involving multiple body regions,4058494,Superficial injuries involving multiple body regions,1
+B0174,B,ICD10,Medullary cystic kidney,197656,Medullary cystic disease of the kidney,1
+B0175,B,ICD10,Palpitations,315078,Palpitations,1
+B0176,B,ICD10,"Acute ischaemic heart disease, unspecified",319844,Acute ischemic heart disease,1
+B0177,B,ICD10,Other cholelithiasis,4145627,Biliary calculus,1
+B0178,B,ICD10,Actinic keratosis,138825,Actinic keratosis,1
+B0179,B,ICD10,Epistaxis,4096682,Bleeding from nose,1
+B0180,B,ICD10,Other superficial injuries of lower leg,4106355,Superficial injury of lower leg,1
+B0181,B,ICD10,Contact urticaria,4023944,Contact urticaria,1
+B0182,B,ICD10,Phlebitis and thrombophlebitis of other sites,320741,Thrombophlebitis,1
+B0183,B,ICD10,"Car occupant injured in collision with heavy transport vehicle or bus, driver injured in traffic accident",433930|444074,Motor vehicle on road in collision with another motor vehicle|Victim of vehicular AND/OR traffic accident,1
+B0184,B,ICD10,"Inflammatory disease of uterus, except cervix",196162,Inflammatory disease of the uterus,1
+B0185,B,ICD10,Carcinoma in situ: Endocervix,4243120,Carcinoma in situ of endocervix,1
+B0186,B,ICD10,Malignant neoplasm: Lower-outer quadrant of breast,4188545,Primary malignant neoplasm of lower outer quadrant of breast,1
+B0187,B,ICD10,Problems related to lifestyle,46286594,Problem related to lifestyle,1
+B0188,B,ICD10,Retained placenta without haemorrhage,200789,"Retained placenta, without hemorrhage",1
+B0189,B,ICD10,"Disorder of tympanic membrane, unspecified",375819,Disorder of tympanic membrane,1
+B0190,B,ICD10,"Excessive, frequent and irregular menstruation",4171394,Abnormal menstrual cycle,1
+B0191,B,ICD10,Hypertensive encephalopathy,312938,Hypertensive encephalopathy,1
+B0192,B,ICD10,Dislocation of wrist,3654438,Dislocation of wrist,1
+B0193,B,ICD10,"Spontaneous abortion, Incomplete, without complication",40318617,Incomplete miscarriage,1
+B0194,B,ICD10,"Pre-existing hypertension complicating pregnancy, childbirth and the puerperium",321074,"Pre-existing hypertension complicating pregnancy, childbirth and puerperium",1
+B0195,B,ICD10,Injury of unspecified muscle and tendon at ankle and foot level,4057177,Injury of muscle and tendon at ankle and foot level,1
+B0196,B,ICD10,"Other disorders of ear, not elsewhere classified",378161,Disorder of ear,1
+B0197,B,ICD10,"Superficial injury of hip and thigh, unspecified",4166909,Superficial injury of lower limb,1
+B0198,B,ICD10,Spontaneous breech delivery,4073422,Spontaneous breech delivery,1
+B0199,B,ICD10,Single live birth,4014295,Single live birth from singleton pregnancy,1
+B0200,B,ICD10,"Spontaneous abortion, Complete or unspecified, with other and unspecified complications",4067106,Miscarriage,1
+B0201,B,ICD10,Foreign body in bronchus,443287,Foreign body in bronchus,1
+B0202,B,ICD10,Other testicular dysfunction,26935,Disorder of endocrine testis,1
+B0203,B,ICD10,Chronic intractable pain,4168685,Chronic intractable pain,1
+B0204,B,ICD10,Sequelae of other fractures of lower limb,197150,Late effect of fracture of lower extremities,1
+B0205,B,ICD10,"Other injuries involving multiple body regions, not elsewhere classified",4096313,Multiple injuries,1
+B0206,B,ICD10,"Medical procedure, unspecified as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",442019,Complication of procedure,1
+B0207,B,ICD10,Acute and subacute iridocyclitis,434926,Iridocyclitis,1
+B0208,B,ICD10,"Schizoaffective disorder, manic type",4153292,"Schizoaffective disorder, manic type",1
+B0209,B,ICD10,Nonspecific low blood-pressure reading,317002,Low blood pressure,1
+B0210,B,ICD10,Nontraumatic extradural haemorrhage,436430,Nontraumatic extradural hemorrhage,1
+B0211,B,ICD10,"Unspecified complication following infusion, transfusion and therapeutic injection",444199,Iatrogenic disorder,1
+B0212,B,ICD10,"Mental and behavioural disorders due to use of opioids, harmful use",438130,Harmful pattern of use of opioid,1
+B0213,B,ICD10,Benign neoplasm: Skin of scalp and neck,4182185,Benign neoplasm of skin of head and neck,1
+B0214,B,ICD10,"Inflammatory myopathy, not elsewhere classified",73001,Myositis,1
+B0215,B,ICD10,"Hypotension, unspecified",317002,Low blood pressure,1
+B0216,B,ICD10,Rheumatic fever without mention of heart involvement,440735,Rheumatic fever without heart involvement,1
+B0217,B,ICD10,Benign neoplasm: Rectum,444457,Benign neoplasm of rectum,1
+B0218,B,ICD10,Depressive conduct disorder,4333687,Depressive conduct disorder,1
+B0219,B,ICD10,Cervical disc disorder with myelopathy,139906,Intervertebral disc disorder of cervical region with myelopathy,1
+B0220,B,ICD10,Constipation,75860,Constipation,1
+B0221,B,ICD10,Acute stress reaction,440083,Acute stress disorder,1
+B0222,B,ICD10,Unspecified nonorganic psychosis,4101149,Non-organic psychosis,1
+B0223,B,ICD10,Heat syncope,140586,Heat syncope,1
+B0224,B,ICD10,Open wound of lower back and pelvis,4022202,Open wound of trunk,1
+B0225,B,ICD10,Phlebitis and thrombophlebitis of femoral vein,439314,Thrombophlebitis of the femoral vein,1
+B0226,B,ICD10,Examination and observation following alleged rape and seduction,4062855,Examination for alleged rape,1
+B0227,B,ICD10,"Superficial injury of head, part unspecified",4086195,Superficial injury of head,1
+B0228,B,ICD10,Other specified congenital malformation syndromes affecting multiple systems,4220676,Multiple system malformation syndrome,1
+B0229,B,ICD10,"Polycystic kidney, autosomal dominant",35623051,Autosomal dominant polycystic kidney disease,1
+B0230,B,ICD10,Contact with other sharp object(s),4055051,Accident caused by sharp pointed object,1
+B0231,B,ICD10,Malignant neoplasm: Glottis,260336,Primary malignant neoplasm of glottis,1
+B0232,B,ICD10,Pleural plaque with presence of asbestos,4049971,Asbestos-induced pleural plaque,1
+B0233,B,ICD10,Other chronic nonsuppurative otitis media,376425,Chronic non-suppurative otitis media,1
+B0234,B,ICD10,"Heart disease, unspecified",321588,Heart disease,1
+B0235,B,ICD10,Diaper [napkin] dermatitis,200164,Diaper rash,1
+B0236,B,ICD10,"Suppurative otitis media, unspecified",376712,Purulent otitis media,1
+B0237,B,ICD10,Need for immunization against yellow fever,4016911,Requires a yellow fever vaccination,1
+B0238,B,ICD10,Enteropathogenic Escherichia coli infection,4345206,Enteropathogenic Escherichia coli gastrointestinal tract infection,1
+B0239,B,ICD10,Sprain and strain of other and unspecified parts of hand,4130851,Injury of upper extremity,1
+B0240,B,ICD10,Other ill-defined and unspecified causes of mortality,441413,Death of unknown cause,1
+B0241,B,ICD10,"Pregnancy-related condition, unspecified",439658,Disorder of pregnancy,1
+B0242,B,ICD10,Examination and observation following work accident,4064523,Examination for work accident,1
+B0243,B,ICD10,"Sequelae of burns, corrosions and frostbite",435119,Late effect of injury,1
+B0244,B,ICD10,Other specified general symptoms and signs,441840,Clinical finding,1
+B0245,B,ICD10,Refractory anaemia with excess of blasts [RAEB],136949,Myelodysplastic syndrome with excess blasts,1
+B0246,B,ICD10,"Gender identity disorder, unspecified",4338512,Gender identity disorder,1
+B0247,B,ICD10,Single spontaneous delivery,441641,Delivery normal,1
+B0248,B,ICD10,"Unspecified abdominal hernia with obstruction, without gangrene",197020,Obstructed internal hernia,1
+B0249,B,ICD10,"Early syphilis, unspecified",436033,Syphilis,1
+B0250,B,ICD10,Scrotal varices,4196960,Varicocele,1
+B0251,B,ICD10,Intracranial abscess and granuloma,4181187,Inflammatory disorder of head,1
+B0252,B,ICD10,"Mental and behavioural disorders due to use of opioids, unspecified mental and behavioural disorder",37162280,Disorder caused by psychoactive substance,1
+B0253,B,ICD10,Contraceptive management,4250598,Contraception care management,1
+B0254,B,ICD10,Polypoid sinus degeneration,440140,Polypoid sinus degeneration,1
+B0255,B,ICD10,Multiple injuries of wrist and hand,4096313|4130851,Multiple injuries|Injury of upper extremity,1
+B0256,B,ICD10,Burn and corrosion of wrist and hand,73925,Burn of upper limb,1
+B0257,B,ICD10,Subacute osteomyelitis,4284844,Subacute osteomyelitis,1
+B0258,B,ICD10,"Paget disease of other bones, other",75910,Osteitis deformans,1
+C0259,C,typo,Obsrtucted labor,193827,Obstructed labor,0
+C0260,C,typo,Benign neoplsm of mandible,373166,Benign neoplasm of mandible,0
+C0261,C,typo,Cytologic fnding,444118,Cytologic finding,0
+C0262,C,typo,Angle-closure glauoma,4191001,Angle-closure glaucoma,0
+C0263,C,typo,Aucte transient psychotic disorder,4335169,Acute transient psychotic disorder,0
+C0264,C,typo,Suture of lgiament,4195276,Suture of ligament,0
+C0265,C,typo,Chromosomal diosrder,4257441,Chromosomal disorder,0
+C0266,C,typo,Pitiutary mass,4129540,Pituitary mass,0
+C0267,C,typo,Oroantral fistla,4001492,Oroantral fistula,0
+C0268,C,typo,Decompression opertion,4261028,Decompression operation,0
+C0269,C,typo,Hyposecetion of salivary gland,4209887,Hyposecretion of salivary gland,0
+C0270,C,typo,Basal cell cracinoma of truncal skin,4297668,Basal cell carcinoma of truncal skin,0
+C0271,C,typo,Angiogrphy of abdominal blood vessel,4347783,Angiography of abdominal blood vessel,0
+C0272,C,typo,Primary adenocrcinoma of ascending colon,36713361,Primary adenocarcinoma of ascending colon,0
+C0273,C,typo,Neoplasm of soft tisses of head,4129865,Neoplasm of soft tissues of head,0
+C0274,C,typo,Multiple congential exostosis,4113600,Multiple congenital exostosis,0
+C0275,C,typo,Reconstruction of jiont,4321095,Reconstruction of joint,0
+C0276,C,typo,Mass of body reion,4113999,Mass of body region,0
+C0277,C,typo,Acute inflammation of lacrimal passaegs,4116209,Acute inflammation of lacrimal passages,0
+C0278,C,typo,Fixation of fratcure using pins,4343340,Fixation of fracture using pins,0
+C0279,C,typo,Opreation on external nose,4069383,Operation on external nose,0
+C0280,C,typo,Drug-induced dmentia,376095,Drug-induced dementia,0
+C0281,C,typo,"Squmaous cell carcinoma, NOS, of external lower lip",44502323,"Squamous cell carcinoma, NOS, of external lower lip",0
+C0282,C,typo,Spirocheatl infection,433967,Spirochetal infection,0
+C0283,C,typo,Primray malignant clear cell neoplasm of endometrium,37016124,Primary malignant clear cell neoplasm of endometrium,0
+C0284,C,typo,Palin X-ray of pelvis,37016875,Plain X-ray of pelvis,0
+C0285,C,typo,Surgical proedure,4301351,Surgical procedure,0
+C0286,C,typo,Plain X-ray of bilateral shouldres,37207208,Plain X-ray of bilateral shoulders,0
+C0287,C,typo,Fat pad syndorme,4029277,Fat pad syndrome,0
+C0288,C,typo,Multiple superficial injries of hand,37116506,Multiple superficial injuries of hand,0
+C0289,C,typo,Destruction of lesion of intarcranial vessel,4045954,Destruction of lesion of intracranial vessel,0
+C0290,C,typo,Excision of hydrcele,4171196,Excision of hydrocele,0
+C0291,C,typo,Neoplsm of body of pancreas,4130521,Neoplasm of body of pancreas,0
+C0292,C,typo,Injury of cervical nreve roots,138612,Injury of cervical nerve roots,0
+C0293,C,typo,Maignant neoplasm of bone of lower limb,4162138,Malignant neoplasm of bone of lower limb,0
+C0294,C,typo,Fall from ldder,432803,Fall from ladder,0
+C0295,C,typo,Memory impairment sceren,36684971,Memory impairment screen,0
+C0296,C,typo,Prostate finidng,4093344,Prostate finding,0
+C0297,C,typo,Malignnat melanoma of neck,4095593,Malignant melanoma of neck,0
+C0298,C,typo,Rpeair of inguinal hernia,4195307,Repair of inguinal hernia,0
+C0299,C,typo,Heterozygous hmoglobinopathy,4047524,Heterozygous hemoglobinopathy,0
+C0300,C,typo,Educatinal problem,4261613,Educational problem,0
+C0301,C,typo,Juvenile osteochondrsois of spine,433565,Juvenile osteochondrosis of spine,0
+C0302,C,typo,Finding related to ability to pass urne,4182138,Finding related to ability to pass urine,0
+C0303,C,typo,Neurondocrine neoplasm of lung,45769033,Neuroendocrine neoplasm of lung,0
+C0304,C,typo,Traumatic lesion during dlivery,439093,Traumatic lesion during delivery,0
+C0305,C,typo,Multiple superficial injries of lower leg,4052655,Multiple superficial injuries of lower leg,0
+C0306,C,typo,Total gastrectomy and anastomosis of esophagus to transposed jjeunum,4070373,Total gastrectomy and anastomosis of esophagus to transposed jejunum,0
+C0307,C,typo,Chronic gastric ulcer with heomrrhage,4211001,Chronic gastric ulcer with hemorrhage,0
+C0308,C,typo,Decreased lactaton,4062551,Decreased lactation,0
+C0309,C,typo,Alopecia ttoalis,4056343,Alopecia totalis,0
+C0310,C,typo,Actue cerebral ischemia,42535227,Acute cerebral ischemia,0
+C0311,C,typo,Myocrdial disease,4239975,Myocardial disease,0
+C0312,C,typo,Duodnal ulcer with perforation,4229614,Duodenal ulcer with perforation,0
+C0313,C,typo,Disorder of skin appnedage,4033853,Disorder of skin appendage,0
+C0314,C,typo,Family history of nerological disorder,4178537,Family history of neurological disorder,0
+C0315,C,typo,Dsiorder of vein,4234997,Disorder of vein,0
+C0316,C,typo,Malignant noeplasm of soft tissue of abdomen,4179094,Malignant neoplasm of soft tissue of abdomen,0
+C0317,C,typo,Computerized Tomography (CT Scan) of Colon using Other Contrsat,2787160,Computerized Tomography (CT Scan) of Colon using Other Contrast,0
+C0318,C,typo,Glandular tulareima,4071698,Glandular tularemia,0
+C0319,C,typo,Digoxin [Moles/volume] in Serum or Plsama,3027456,Digoxin [Moles/volume] in Serum or Plasma,0
+C0320,C,typo,Compliaction associated with dialysis catheter,43021247,Complication associated with dialysis catheter,0
+C0321,C,typo,Disorder of diahpragm,196724,Disorder of diaphragm,0
+C0322,C,typo,Shnut procedure into pleura,4090911,Shunt procedure into pleura,0
+C0323,C,typo,Globulin bleow reference range,4051216,Globulin below reference range,0
+C0324,C,typo,CT of pelvis for radiothrapy planning,4332503,CT of pelvis for radiotherapy planning,0
+C0325,C,typo,Complete axillary lymphadenetomy,4194967,Complete axillary lymphadenectomy,0
+C0326,C,typo,Abnormal chromosomal and genetic finding on antenatal screneing of mother,4064724,Abnormal chromosomal and genetic finding on antenatal screening of mother,0
+C0327,C,typo,Inefctious disorder of the peripheral nervous system,4107729,Infectious disorder of the peripheral nervous system,0
+C0328,C,typo,Behcet's synrdome,436642,Behcet's syndrome,0
+C0329,C,typo,Remoal of wart,4123445,Removal of wart,0
+C0330,C,typo,Disorer of pericardium,318772,Disorder of pericardium,0
+C0331,C,typo,Procedure on artrey,4042677,Procedure on artery,0
+C0332,C,typo,Fatigue druing pregnancy,4230221,Fatigue during pregnancy,0
+C0333,C,typo,Ceruloplasmin [Mass/volume] in Serum or Plamsa,3022756,Ceruloplasmin [Mass/volume] in Serum or Plasma,0
+C0334,C,typo,Scaning of sentinel lymph node,44514519,Scanning of sentinel lymph node,0
+C0335,C,typo,Rigid brnchoscopy,4262301,Rigid bronchoscopy,0
+C0336,C,typo,Delivery by emergency cesarean setion,4066112,Delivery by emergency cesarean section,0
+C0337,C,typo,Gint cell arteritis,314963,Giant cell arteritis,0
+C0338,C,typo,Late effetcs of assault,4054807,Late effects of assault,0
+C0339,C,typo,Malignant nepolasm of long bone of lower limb,42709755,Malignant neoplasm of long bone of lower limb,0
+C0340,C,typo,Procedure on bone of sklul,4042653,Procedure on bone of skull,0
+C0341,C,typo,Endoscopic ultrasonography of rertoperitoneum,40486699,Endoscopic ultrasonography of retroperitoneum,0
+C0342,C,typo,Disorder of left upper extreimty,764154,Disorder of left upper extremity,0
+C0343,C,typo,Coma due to diabtees mellitus,443735,Coma due to diabetes mellitus,0
+C0344,C,typo,Finding of anlke region,4023577,Finding of ankle region,0
+C0345,C,typo,Diosrder excluded,4199812,Disorder excluded,0
+C0346,C,typo,Procedure on carotid atrery using imaging guidance,4207285,Procedure on carotid artery using imaging guidance,0
+C0347,C,typo,Acute intravascular thrombotic microangiopthy,606421,Acute intravascular thrombotic microangiopathy,0
+C0348,C,typo,Measurement and Monitoring @ Physiological Systems @ Measurement @ Uirnary,2853938,Measurement and Monitoring @ Physiological Systems @ Measurement @ Urinary,0
+C0349,C,typo,Accidental physical contcat,440279,Accidental physical contact,0
+C0350,C,typo,Exision of vein,4246197,Excision of vein,0
+C0351,C,typo,Squamous cell cacinoma of lateral wall of oropharynx,37165426,Squamous cell carcinoma of lateral wall of oropharynx,0
+C0352,C,typo,Closure of fistula of cerebrospinal fulid,4127779,Closure of fistula of cerebrospinal fluid,0
+C0353,C,typo,Benign nepolasm of parotid gland,4242814,Benign neoplasm of parotid gland,0
+C0354,C,typo,Metbolic dysfunction-associated steatotic liver disease,37164766,Metabolic dysfunction-associated steatotic liver disease,0
+C0355,C,typo,Dilation of urthra,4147379,Dilation of urethra,0
+C0356,C,typo,Neoplasm of uncertain behavior of endcrine gland,140357,Neoplasm of uncertain behavior of endocrine gland,0
+C0357,C,typo,Self-administered poisning,4181216,Self-administered poisoning,0
+C0358,C,typo,Arthroplasty of hand with jiont prosthesis,4204385,Arthroplasty of hand with joint prosthesis,0
+C0359,C,word_order,column Vertebral excision,4027406,Vertebral column excision,0
+C0360,C,word_order,visceral Chronic pain,42537749,Chronic visceral pain,0
+C0361,C,word_order,test Laboratory,4034850,Laboratory test,0
+C0362,C,word_order,endometrium Carcinoma in situ,4241777,Carcinoma in situ of endometrium,0
+C0363,C,word_order,Gastrointestinal finding tract,4304916,Gastrointestinal tract finding,0
+C0364,C,word_order,pressure injury Excision,4198857,Excision of pressure injury,0
+C0365,C,word_order,external ear Injury,4110759,Injury of external ear,0
+C0366,C,word_order,endocrine disorder Osteoporosis,1245003,Osteoporosis due to endocrine disorder,0
+C0367,C,word_order,scapula Osteoplasty,4170362,Osteoplasty of scapula,0
+C0368,C,word_order,phlebectasia Congenital,4035494,Congenital phlebectasia,0
+C0369,C,word_order,on Procedure oral cavity,4043179,Procedure on oral cavity,0
+C0370,C,word_order,vulva Primary malignant neoplasm,195197,Primary malignant neoplasm of vulva,0
+C0371,C,word_order,rhinoplasty Open,4048313,Open rhinoplasty,0
+C0372,C,word_order,opioid Episodic dependence,440379,Episodic opioid dependence,0
+C0373,C,word_order,exposure Occupational to radiation,42535209,Occupational exposure to radiation,0
+C0374,C,word_order,hypogammaglobulinemia Congenital,433173,Congenital hypogammaglobulinemia,0
+C0375,C,word_order,Seen by physician specialist,45771480,Seen by specialist physician,0
+C0376,C,word_order,vagina Disorder,193254,Disorder of vagina,0
+C0377,C,word_order,ciliary body Neoplasm,4130663,Neoplasm of ciliary body,0
+C0378,C,word_order,genital tract laceration Repair,4156596,Repair of genital tract laceration,0
+C0379,C,word_order,procedure Neurological complication,4176959,Neurological complication of procedure,0
+C0380,C,word_order,obesity Morbid,434005,Morbid obesity,0
+C0381,C,word_order,upper limb Deformity,4186162,Deformity of upper limb,0
+C0382,C,word_order,Facial finding sinus,4158326,Facial sinus finding,0
+C0383,C,word_order,anal canal Neoplasm,4131618,Neoplasm of anal canal,0
+C0384,C,word_order,hypoplasia Enamel,4131814,Enamel hypoplasia,0
+C0385,C,word_order,skin Mammoplasty with full thickness graft,4211972,Mammoplasty with full thickness graft of skin,0
+C0386,C,word_order,"upper-outer quadrant of breast Intraductal carcinoma, noninfiltrating, NOS,",44502954,"Intraductal carcinoma, noninfiltrating, NOS, of upper-outer quadrant of breast",0
+C0387,C,word_order,diabetes mellitus Neuropathy,4044391,Neuropathy due to diabetes mellitus,0
+C0388,C,word_order,joint of spine Disorder,4157453,Disorder of joint of spine,0
+C0389,C,word_order,injury Ligament,4136694,Ligament injury,0
+C0390,C,word_order,gestationis Herpes,4311256,Herpes gestationis,0
+C0391,C,word_order,iridocorneal angle Disorder,42538660,Disorder of iridocorneal angle,0
+C0392,C,word_order,finding Nail,4083311,Nail finding,0
+C0393,C,word_order,carcinoma Neuroendocrine,4102373,Neuroendocrine carcinoma,0
+C0394,C,word_order,breast Phyllodes tumor,37016850,Phyllodes tumor of breast,0
+C0395,C,word_order,nerve sheath origin Neoplasm,4291594,Neoplasm of nerve sheath origin,0
+C0396,C,word_order,lesion Supraglottic,4103327,Supraglottic lesion,0
+C0397,C,word_order,skin Bacterial infection,4029803,Bacterial infection of skin,0
+C0398,C,word_order,contrast Fluoroscopic cholangiography,46273957,Fluoroscopic cholangiography with contrast,0
+C0399,C,word_order,orthosis Provision,4036582,Provision of orthosis,0
+C0400,C,word_order,procedure Precautionary,4305273,Precautionary procedure,0
+C0401,C,word_order,childhood Disturbed,4052774,Disturbed childhood,0
+C0402,C,word_order,Central system nervous complication,373087,Central nervous system complication,0
+C0403,C,word_order,lesion of urinary bladder Cystoscopic removal,4296683,Cystoscopic removal of lesion of urinary bladder,0
+C0404,C,word_order,conjunctiva Resection,4224713,Resection of conjunctiva,0
+C0405,C,word_order,skin of trunk Neoplasm,4054739,Neoplasm of skin of trunk,0
+C0406,C,word_order,body of penis Primary malignant neoplasm,79749,Primary malignant neoplasm of body of penis,0
+C0407,C,word_order,to Attention hearing aid,4129665,Attention to hearing aid,0
+C0408,C,word_order,abdomen Examination,4075966,Examination of abdomen,0
+C0409,C,word_order,limb regions CT,4124244,CT of limb regions,0
+C0410,C,word_order,Capillary blood Calcium [Moles/volume],3034988,Calcium [Moles/volume] in Capillary blood,0
+C0411,C,word_order,lens YAG laser capsulotomy,4067123,YAG laser capsulotomy of lens,0
+C0412,C,word_order,fracture of ankle Closed reduction,4077778,Closed reduction of fracture of ankle,0
+C0413,C,word_order,Drug-induced cholestasis intrahepatic,4327030,Drug-induced intrahepatic cholestasis,0
+C0414,C,word_order,high risk pregnancy for social problem Supervision,45765732,Supervision of high risk pregnancy for social problem,0
+C0415,C,word_order,Anal operation fistula,4166294,Anal fistula operation,0
+C0416,C,word_order,cecum Adenocarcinoma in villous adenoma,44501728,Adenocarcinoma in villous adenoma of cecum,0
+C0417,C,word_order,disorder Somatization,441545,Somatization disorder,0
+C0418,C,word_order,tooth pulp Exposure,4152596,Exposure of tooth pulp,0
+C0419,C,word_order,small intestine Bypass,4125173,Bypass of small intestine,0
+C0420,C,word_order,central nervous system Cyst,4082164,Cyst of central nervous system,0
+C0421,C,word_order,adductor muscle of thigh Injury,37111396,Injury of adductor muscle of thigh,0
+C0422,C,word_order,renal Chronic failure,198185,Chronic renal failure,0
+C0423,C,word_order,Ear Magnetic Resonance Imaging (MRI),2787640,Magnetic Resonance Imaging (MRI) of Ear,0
+C0424,C,word_order,Pulsed dye laser to therapy skin,45768779,Pulsed dye laser therapy to skin,0
+C0425,C,word_order,Medical unavailable care,4145781,Medical care unavailable,0
+C0426,C,word_order,supraventricular Paroxysmal tachycardia,317893,Paroxysmal supraventricular tachycardia,0
+C0427,C,word_order,coronary artery Intravascular ultrasound,4151632,Intravascular ultrasound of coronary artery,0
+C0428,C,word_order,History physical AND examination,4268628,History AND physical examination,0
+C0429,C,word_order,Abdominal operation cavity,4304932,Abdominal cavity operation,0
+C0430,C,word_order,Mechanical heart replacement valve,44783274,Mechanical heart valve replacement,0
+C0431,C,word_order,therapy Rehabilitation,4180248,Rehabilitation therapy,0
+C0432,C,word_order,carbon monoxide Toxic effect,440268,Toxic effect of carbon monoxide,0
+C0433,C,word_order,External canal auditory operation,4336143,External auditory canal operation,0
+C0434,C,word_order,standard) Mild protein-calorie malnutrition (weight for age 75-89 percent,4096196,Mild protein-calorie malnutrition (weight for age 75-89 percent of standard),0
+C0435,C,word_order,finding Hearing,4038501,Hearing finding,0
+C0436,C,word_order,muscle(s) and tendon(s) of anterior muscle group at lower leg level Injury,4062390,Injury of muscle(s) and tendon(s) of anterior muscle group at lower leg level,0
+C0437,C,word_order,soft tissue of head and/or neck Neoplasm,4110858,Neoplasm of soft tissue of head and/or neck,0
+C0438,C,word_order,Kidney procedure destructive,4030782,Kidney destructive procedure,0
+C0439,C,word_order,Magnetic cholangiopancreatography resonance,4194588,Magnetic resonance cholangiopancreatography,0
+C0440,C,word_order,uveal tract Disorder,4319474,Disorder of uveal tract,0
+C0441,C,word_order,affecting Disease entire cardiovascular system,4025194,Disease affecting entire cardiovascular system,0
+C0442,C,word_order,joint and internal fixation Fusion,1074094,Fusion of joint and internal fixation,0
+C0443,C,word_order,pelvic region Destructive procedure,4164450,Destructive procedure of pelvic region,0
+C0444,C,word_order,pancreatic duct Incision,4123589,Incision of pancreatic duct,0
+C0445,C,word_order,D Vitamin deficiency,436070,Vitamin D deficiency,0
+C0446,C,word_order,fallopian tube Endoscopic occlusion,605167,Endoscopic occlusion of fallopian tube,0
+C0447,C,word_order,spinal cord Schwannoma,4140155,Schwannoma of spinal cord,0
+C0448,C,word_order,to Metastasis cerebral meninges,35226099,Metastasis to cerebral meninges,0
+C0449,C,word_order,nervous Feeling,436817,Feeling nervous,0
+C0450,C,word_order,Accidental drowning submersion and,436593,Accidental drowning and submersion,0
+C0451,C,word_order,uncertain behavior of larynx Neoplasm,22274,Neoplasm of uncertain behavior of larynx,0
+C0452,C,word_order,tendon of upper limb Repair,4085089,Repair of tendon of upper limb,0
+C0453,C,word_order,interview Psychiatric and evaluation,4009095,Psychiatric interview and evaluation,0
+C0454,C,word_order,thyroid Differentiated carcinoma,37165558,Differentiated thyroid carcinoma,0
+C0455,C,word_order,upper limb Full thickness burn,75709,Full thickness burn of upper limb,0
+C0456,C,word_order,cardiac ventricle Congenital abnormality,36676316,Congenital abnormality of cardiac ventricle,0
+C0457,C,word_order,Heart finding valve,4116634,Heart valve finding,0
+C0458,C,word_order,"Ear, nose and finding throat",4178545,"Ear, nose and throat finding",0
+D0459,D,NCSPfi,Munasarjan osan poisto,4106090,Partial oophorectomy,1
+D0460,D,ICD10fi,Alkoholin aiheuttaman [toistuvan] haimatulehduksen jälkitila,40483827|4340964,Inflammation of pancreas caused by alcohol|Alcohol-induced chronic pancreatitis,1
+D0461,D,NCSPfi,"EKG, pitkäaikaisrekisteröinti, oirejohteinen",4091519,Diarrhea and vomiting,1
+D0462,D,NCSPfi,Muun sisäelimen kudosnäytteen otto UÄ-ohjauksessa,4082629,Ultrasound guided biopsy,1
+D0463,D,NCSPfi,Nenän väliseinän muovausleikkaus,4286023,Grafting of nasal septum,1
+D0464,D,NCSPfi,Välikarsinan tähystys,4128302,Mediastinoscopy,1
+D0465,D,ICD10fi,Akuutti stressireaktio vaikea-asteinen häiriö,440083,Acute stress disorder,1
+D0466,D,NCSPfi,Eturauhasen magneettitutkimus,4192638,MRI of prostate,1
+D0467,D,ICD10fi,Muu kombinoitu hyperlipidemia,438720,Mixed hyperlipidemia,1
+D0468,D,NCSPfi,Purennan ja hammaskaarten aseman määritys,4132497,Occlusion therapy,1
+D0469,D,NCSPfi,Laskimoon,4303434,Medication administration: intravenous,1
+D0470,D,NCSPfi,Pysyvän tahdistimen elektrodin vaihto laskimotietä,4046707,Replacement of permanent transvenous electrodes,1
+D0471,D,NCSPfi,"Thoraxin röntgen, yksi projektio",4163872,Plain X-ray of chest,1
+D0472,D,NCSPfi,Kohdun ja sivuelinten ultraäänitutkimus,4195895,Ultrasonography of uterus,1
+D0473,D,NCSPfi,Ileokekaalitypistys vatsaontelon tähystyksessä,4251314|4018022,Laparoscopy|Right hemicolectomy and end to end anastomosis of ileum to colon,1
+D0474,D,NCSPfi,Muun syylän poisto,4123445,Removal of wart,1
+D0475,D,NCSPfi,Koepalan otto eturauhasesta,4278515,Biopsy of prostate,1
+D0476,D,NCSPfi,"Suun kotihoidon opetus, suppea",4246074|4054945,Home care of patient|Oral health education,1
+D0477,D,NCSPfi,Keuhkoputkien tähystys jäykällä tähystimellä,4262301,Rigid bronchoscopy,1
+D0478,D,ICPC,"Pahanlaatuinen kasvain, eturauhasen",200962,Primary malignant neoplasm of prostate,1
+D0479,D,NCSPfi,"Muu perhekeskeinen hoito, selvittely ja seuranta",4030840,Electroconvulsive therapy,1
+D0480,D,FGVisitType,PRIM_OUT - Yhteystapa: Puhelinyhteys - Kaynti Palvelumuoto: Apuvälinepalvelu,722455,Telehealth,1
+D0481,D,ICD10fi,Vartalon (ihon) melanooma nodulaarinen,44499518,Nodular melanoma of skin of trunk,1
+D0482,D,ICD10fi,Tarkemmin määrittämätön kielikipu,441334,Glossodynia,1
+D0483,D,ICD10fi,Mikroskooppiseen polyangiittiin liittyvä munuaiskerässairaus,4059452|606328,Glomerular disease|Microscopic polyangiitis,1
+D0484,D,ICPC,Painon/puristuksen tunne sydänalassa,134159,Precordial pain,1
+D0485,D,NCSPfi,Puhjenneen mahahaavan ompelu,4069351,Closure of perforated gastric ulcer,1
+D0486,D,ICD10fi,Koolonin vasemman mutkan syöpä ei histologista varmistusta,437798,Primary malignant neoplasm of splenic flexure of colon,1
+D0487,D,NCSPfi,Alaleuan diagnostinen radiologia,4300757,Computed tomography,1
+D0488,D,NCSPfi,Olkanivelen nivelsiteen ompelu tai uudelleen kiinnitys tähystyksessä,40489899|4085220,Suturing of ligament of shoulder joint|Arthroscopy of shoulder,1
+D0489,D,ICPC,"Toiminnanvajaus, sukuelinten, naisen",4137049,Disability affecting daily living,1
+D0490,D,NCSPfi,Rintarangan tietokonetomografiatutkimus,4086262,CT of thoracic spine,1
+D0491,D,NCSPfi,Mahalaukkuavanneletkun vaihto,4266224,Change of gastrostomy tube,1
+D0492,D,NCSPfi,Neulakudosnäytteen otto maksasta,4123999,Percutaneous needle biopsy of liver,1
+D0493,D,ICD10fi,Päänsärky,378253,Headache,1
+D0494,D,ICPC,Eturauhastulehdus/siemenrakkulatulehdus,194997,Prostatitis,1
+D0495,D,NCSPfi,Muu peräaukon laajennus tai sulkijalihasleikkaus,4233214,Anal sphincterotomy,1
+D0496,D,NCSPfi,"Ensiapuluontoinen tai muu vastaava käynti, jolla tehdään toimenpiteitä",4303413,First aid,1
+D0497,D,NCSPfi,Yläraajan ihon tai ihonalaiskudoksen paikallisen muutoksen poisto koko ihon paksuudelta,4154120,Excision of lesion of skin of upper extremity,1
+D0498,D,NCSPfi,Paksusuolen seinämän läpi menevä paikallisen muutoksen poisto,4314569,Excision of lesion of colon,1
+D0499,D,ICD10fi,Yksittäinen munasarjan kehityskysta,4108900,Embryonic cyst of ovary,1
+D0500,D,ICD10fi,Juurenkärjen jäännöskysta,138181,Radicular cyst,1
+D0501,D,ICD10fi,Myelooma ja munuaiskerässairaus,437233|606937,Multiple myeloma|Glomerular disease due to hematological disease,1
+D0502,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Muu terveydenhoito,38004193,Case Management Agency,1
+D0503,D,NCSPfi,Ohutsuolen laaja tietokonetomografiatutkimus,40479585,CT of small intestine,1
+D0504,D,NCSPfi,Käden tai ranteen jännetupen aukaisu,4165696|4208901,Incision of tendon sheath|Incision of flexor tendon sheath of wrist,1
+D0505,D,NCSPfi,Keuhkoputket,4317407,Bronchial structure,1
+D0506,D,NCSPfi,Sylkirauhaskasvaimen tutkimus- tai poistoleikkaus,4012317,Operation on salivary gland,1
+D0507,D,ICD10fi,Peräsuolen syöpä invasiivinen karsinooma,4110575,Adenocarcinoma of rectum,1
+D0508,D,NCSPfi,Nenän sivuonteloiden tietokonetomografiatutkimus,4061008|4082875,CT of face|CT of paranasal sinuses,1
+D0509,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Toimintaterapia,38004193,Case Management Agency,1
+D0510,D,NCSPfi,Peräruiske,4265034,Giving patient an enema,1
+D0511,D,ICD10fi,Kalkkiutunut virtsarakko,4150498,Calcification of urinary bladder,1
+D0512,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Päiväsairaalatoiminta,38004193,Case Management Agency,1
+D0513,D,ICD9fi,"ATHEROSCLEROSIS ARTER CORON CORDIS,AHTAUTUNUT",40481919,Coronary atherosclerosis,1
+D0514,D,NCSPfi,Keuhkokudoksen HR-tietokonetomografiatutkimus,4083126,High resolution CT of lungs,1
+D0515,D,NCSPfi,Lannerangan 3 Teslan MT,4082841,MRI of lumbar spine,1
+D0516,D,ICPC,"Anemia, perinnöllinen hemolyyttinen",28396,Hereditary hemolytic anemia,1
+D0517,D,ICPC,Muu silmän oire/vaiva,373499,Disorder of eye region,1
+D0518,D,NCSPfi,Nilkkaluiden tai nilkka-jalkapöydänluiden välinen luudutusleikkaus,2005820,Arthrodesis and arthroereisis of foot and ankle,1
+D0519,D,NCSPfi,Vartalon pyyhkäisykuvaus-TT (Scout view),4082978,Digital slit-beam radiograph,1
+D0520,D,FGVisitType,PRIM_OUT - Yhteystapa: Muu asiointi - Kaynti Palvelumuoto: Kouluterveydenhuolto,38004193,Case Management Agency,1
+D0521,D,NCSPfi,Sellan laaja magneettitutkimus,2789364,Magnetic Resonance Imaging (MRI) of Sella Turcica/Pituitary Gland,1
+D0522,D,NCSPfi,Kohdun lihaskasvaimen poisto,4169931,Uterine myomectomy,1
+D0523,D,ICD10fi,Tuliläiskä,4219552,Port-wine stain of skin,1
+D0524,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilön käynti asiakkaan kotona - Kaynti Palvelumuoto: Päiväsairaalatoiminta,581476,Home Visit,1
+D0525,D,SPAT,Työhönsijoitustarkastus,4016386,"History and physical examination, pre-employment",1
+D0526,D,NCSPfi,Alavatsan laaja magneettitutkimus,4083230,MRI of abdomen,1
+D0527,D,ICPC,Reumakuume / reumaattinen sydäntauti,319825,Rheumatic heart disease,1
+D0528,D,NCSPfi,Kyynärnivelen röntgen,37019010,Plain X-ray of elbow,1
+D0529,D,NCSPfi,Ranteen kartiokeilatutkimus,4082695|37397382,CT of wrist|Cone beam CT of upper limb,1
+D0530,D,NCSPfi,Synteettinen implantti,37204304,Implantation procedure,1
+D0531,D,NCSPfi,Pään ja kaularangan tietokonetomografiatutkimus,4324344,CT of head and neck,1
+D0532,D,ICPC,Asentoon liittyvä matala verenpaine,319041,Orthostatic hypotension,1
+D0533,D,NCSPfi,Muun valokuvan ottaminen silmästä,4060639|4043334,Medical photography|Procedure on eye,1
+D0534,D,NCSPfi,Aivonesteavanteen tukkiminen kallon luiden lävitse,4127779,Closure of fistula of cerebrospinal fluid,1
+D0535,D,NCSPfi,Muu kanavointi radiologisessa ohjauksessa,4079701,Plain X-ray guidance,1
+D0536,D,NCSPfi,"Käden laaja magneettitutkimus (yli 1,5T)",4082714,MRI of hand,1
+D0537,D,ICD9fi,BRONCHITIS CHRONICA,255841,Chronic bronchitis,1
+D0538,D,ICD10fi,Aivokammion kolloidikysta,43530615,Colloid brain cyst,1
+D0539,D,NCSPfi,Kohdun ja sen kannatinsiteiden diagnostinen radiologia,4300757,Computed tomography,1
+D0540,D,NCSPfi,Leukanivelten tietokonetomografiatutkimus,36713227,CT of temporomandibular joint without contrast,1
+D0541,D,NCSPfi,Muu pohjukaissuolen kautta tehtävä sappitietoimenpide mahasuolikanavan tähystyksessä,46232596,Other therapeutic endoscopic retrograde operations on bile duct,1
+D0542,D,NCSPfi,Jalustimen poisto (stapedectomia),4289432,Stapedectomy,1
+D0543,D,NCSPfi,Leukakystan poisto,4070607,Enucleation of dental cyst of jaw,1
+D0544,D,ICD10fi,Raskauteen liittyvä väsymys ja uupumus,4230221,Fatigue during pregnancy,1
+D0545,D,NCSPfi,Arpityrän korjaus keinoaineella,4031972,Repair of incisional hernia using synthetic patch,1
+D0546,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Jalkaterapia,38004193,Case Management Agency,1
+D0547,D,ICD10fi,Muu hiussuoniluomi (ei kasvaintyyppinen),135287,Non-neoplastic nevus,1
+D0548,D,NCSPfi,"Jälkikaihin avaus laserilla, laserkapsulotomia",2111004,"Discission of secondary membranous cataract (opacified posterior lens capsule and/or anterior hyaloid); laser surgery (eg, YAG laser) (1 or more stages)",1
+D0549,D,NCSPfi,Sikiön sydämen ultraäänitutkimus,2211763,"Doppler echocardiography, fetal, pulsed wave and/or continuous wave with spectral display; complete",1
+D0550,D,SPAT,Psykiatrinen/psykologinen tutkimus,4061974,Psychologic test,1
+D0551,D,NCSPfi,Hammasillan 1. tai 2. välihammas,4121949,Bridge preparation of tooth or teeth,1
+D0552,D,ICPC,Työttömyyteen liittyvä ongelma,4251171,Unemployed,1
+D0553,D,ICD9fi,"ATHEROSCLEROSIS ARTER CORON CORDIS,MÄÄRITTELEMÄT",40481919,Coronary atherosclerosis,1
+D0554,D,ICPC,Kohtauksittainen tiheälyöntisyys,313792,Paroxysmal tachycardia,1
+D0555,D,NCSPfi,Leuanalussylkirauhasen poisto,4187383,Excision of submandibular gland,1
+D0556,D,NCSPfi,Muu silmän alueen pientoimenpide,4160360,Procedure on eye region,1
+D0557,D,NCSPfi,Lannerangan ja ristiluun tietokonetomografiatutkimus,46272794,CT of lumbosacral spine,1
+D0558,D,ICD10fi,Alaraajan pitkien luiden syöpä ei histologista vahvistusta,42709755,Malignant neoplasm of long bone of lower limb,1
+D0559,D,NCSPfi,Polven nivelkalvon poisto tähystyksessä,4076188,Arthroscopic synovectomy knee joint,1
+D0560,D,ICD10fi,Elimellisoireinen toimintahäiriö muu elin tai elinjärjestelmä,4333680,Somatoform autonomic dysfunction,1
+D0561,D,NCSPfi,Ultraäänitutkimus virtsaputken kautta,44809811,Ultrasonography of urethra,1
+D0562,D,ICPC,Huoli/Pelko AIDSista/HIV:stä,4216670,Worried well,1
+D0563,D,ICD10fi,Poskiontelon kasvutaipumukseltaan epäselvä tai tuntematon,4316505,Neoplasm of uncertain behavior of maxillary sinus,1
+D0564,D,NCSPfi,Rintarauhasen kudosnäytteen otto stereotaktisessa ohjauksessa,4022932,Stereotactically guided percutaneous core needle biopsy of breast,1
+D0565,D,ICPC,"Lihavuus, merkittävä/vaikea",433736,Obesity,1
+D0566,D,ICPC,"Hermoston vamma, muu",381732,Nerve injury,1
+D0567,D,ICPC,"Alkoholin väärinkäyttö, pitkäaikainen",435243,Alcohol dependence,1
+D0568,D,ICD10fi,Hankinnaiseen kilpirauhasen vajaatoimintaan liittyvä dementia,138384|374888,Acquired hypothyroidism|Dementia associated with another disease,1
+D0569,D,ICD10fi,Isoaivojen päälakilohkon syöpä ei histologista vahvistusta,4181481,Malignant neoplasm of parietal lobe,1
+D0570,D,NCSPfi,Yleisarvio kuntoutustarpeesta,4149241,Assessment for rehabilitation,1
+D0571,D,ICPC,"Huoli/pelko seksuaalisesta toimintahäiriöstä, miehen",4216670,Worried well,1
+D0572,D,ICPC,Huoli/pelko verenkiertoelimistön muusta sairaudesta,4216670,Worried well,1
+D0573,D,NCSPfi,Ortotooppinen sydämensiirto,4337309,Orthotopic allotransplant of heart,1
+D0574,D,NCSPfi,Henkitorven diagnostinen radiologia,4300757,Computed tomography,1
+D0575,D,NCSPfi,Kilpirauhasen ultraäänitutkimus,4083110,US scan of thyroid,1
+D0576,D,NCSPfi,Epimyokardiaalisen tahdistimen ja eteis- ja kammioelektrodien asettaminen,4050574,Insertion of permanent epicardial cardiac pacemaker system,1
+D0577,D,NCSPfi,Kiinteän oikomiskojeen purkaminen,4125336,Complete removal of fixed orthodontic appliance,1
+D0578,D,NCSPfi,Mikrokirurginen välilevytyrän poisto kaularangasta,4072263,Primary microdiscectomy of cervical intervertebral disc,1
+D0579,D,ICD10fi,Vartalon tyvisolusyöpä,44500288,"Basal cell carcinoma, NOS, of skin of trunk",1
+D0580,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Päihdetyö,38004193,Case Management Agency,1
+D0581,D,NCSPfi,Yöllinen CO2-seuranta,4155646,Respired carbon dioxide monitoring,1
+D0582,D,ICPC,"Ruokailun ongelma, aikuisen",434750,Feeding difficulties and mismanagement,1
+D0583,D,NCSPfi,Reisityrän korjaus,4080015,Repair of femoral hernia,1
+D0584,D,ICD10fi,Erilaistumaton skitsofrenia täydellinen toipuminen,4213979,Undifferentiated schizophrenia in remission,1
+D0585,D,NCSPfi,Muu silmäluomien leikkaus,4249123,Operation on eyelid,1
+D0586,D,ICD10fi,Aivokammion hyvänlaatuinen meningeooma,37110097,Benign meningioma,1
+D0587,D,ICD10fi,Fibroottinen epulis,4126912,Gingival fibroepithelial polyp,1
+D0588,D,ICPC,Sydän- ja verisuonisairauden riskitekijä,1340204,History of event,1
+D0589,D,NCSPfi,Peräsuolen ripustus vatsaontelon tähystyksessä,4209077,Laparoscopic fixation of prolapse of rectum,1
+D0590,D,ICD10fi,Alahuulen limakalvon hyvänlaatuinen kasvain,4114351,Benign neoplasm of mucous membrane of lower lip,1
+D0591,D,NCSPfi,Radikaali mastoidektomia,4269233,Radical mastoidectomy,1
+D0592,D,NCSPfi,Sylkikiven poisto,4142625,Sialolithotomy,1
+D0593,D,NCSPfi,"Tahdistimen asennus, eteis- ja kammiojohdin, DDD(R)",4150419,Implantation of intravenous dual chamber permanent cardiac pacemaker,1
+D0594,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilön käynti asiakkaan kotona - Kaynti Palvelumuoto: Kotipalvelu,38004206,In Home Supportive Care Agency,1
+D0595,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Muut neuvolapalvelut,38004193,Case Management Agency,1
+D0596,D,NCSPfi,Vartalon TT erityisvalmisteluin,4117770,Special CT studies,1
+D0597,D,NCSPfi,Paikallisen uusiutuneen kasvaimen yksinkertainen solusalpaajahoito,4273629,Chemotherapy,1
+D0598,D,ICD10fi,Elimellisoireinen toimintahäiriö ylempi ruuansulatuskanava,437536,Somatoform autonomic dysfunction of gastrointestinal tract,1
+D0599,D,ICPC,Unihäiriö,435524,Sleep disorder,1
+D0600,D,ICD10fi,Kohdun runko-osan limakalvon seroosi papillaarinen karsinooma,36565124,"Papillary carcinoma, NOS, of corpus uteri",1
+D0601,D,NCSPfi,Munuaisen poisto tähystyksessä iholta,40487349,Laparoscopic total nephrectomy,1
+D0602,D,ICD10fi,Muualla luokittamaton lyhytkasvuisuus,440076,Short stature disorder,1
+D0603,D,NCSPfi,Muu kammionesteen ulosvirtausta muuttava toimenpide,4159882,Filtering operation on eye,1
+D0604,D,NCSPfi,Koko kehon aineenvaihdunnan PET-tietokonetomografiatutkimus,4346956|37109428,Radionuclide metabolic studies|PET CT of whole body,1
+D0605,D,ICD10fi,"Alaseinän ST-nousuinfarkti, sepelvaltimon muu tukos",45766116|316995,Acute ST segment elevation myocardial infarction of inferior wall|Coronary occlusion,1
+D0606,D,NCSPfi,Varpaan kynsiaiheen osittainen poisto,2751342|4049522,"Extraction of Toe Nail, External Approach|Partial excision of nail and nail matrix",1
+D0607,D,ICD10fi,Alkoholin käytön aiheuttamat jäännöstila muu pysyvä älyllisten toimintojen heikkeneminen,37164793,Organic mental disorder caused by ethanol,1
+D0608,D,NCSPfi,Hammaslääkärin tai lääkärin lähetteeseen perustuva laaja erikoisalakohtainen kirjallinen konsultaatio,44813849,Specialist assessment,1

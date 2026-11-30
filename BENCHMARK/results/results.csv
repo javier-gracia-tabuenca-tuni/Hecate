@@ -1,0 +1,1217 @@
+query_id,set,category,query,exact_in_our_index,system,status,rank,target_present,top1_id,top_score,n_concepts,latency_s
+A0001,A,lay,heart attack,1,ours,200,1,1,45881971,1.0000,100,1.499
+A0001,A,lay,heart attack,1,pantheon,200,1,1,40761359,1.0000,100,0.556
+A0002,A,lay,high blood pressure,1,ours,200,1,1,45883495,1.0000,100,2.920
+A0002,A,lay,high blood pressure,1,pantheon,200,1,1,35819549,1.0000,100,0.502
+A0003,A,lay,pink eye,1,ours,200,1,1,379019,0.9592,93,2.649
+A0003,A,lay,pink eye,1,pantheon,200,1,1,379019,0.8067,100,0.266
+A0004,A,lay,shingles,1,ours,200,1,1,443943,1.0000,55,2.517
+A0004,A,lay,shingles,1,pantheon,200,1,1,443943,1.0000,100,0.308
+A0005,A,lay,water on the brain,0,ours,200,6,1,376690,0.7511,100,1.749
+A0005,A,lay,water on the brain,0,pantheon,200,2,1,376690,0.7077,100,0.309
+A0006,A,lay,lazy eye,1,ours,200,2,1,4081301,1.0000,100,1.639
+A0006,A,lay,lazy eye,1,pantheon,200,16,1,4081301,1.0000,100,0.293
+A0007,A,lay,collapsed lung,0,ours,200,21,1,45884401,0.7921,100,1.426
+A0007,A,lay,collapsed lung,0,pantheon,200,3,1,35825775,1.0000,100,0.299
+A0008,A,lay,brittle bones,0,ours,200,22,1,78257,0.8046,100,1.663
+A0008,A,lay,brittle bones,0,pantheon,200,4,1,78257,0.8331,100,0.365
+A0009,A,lay,ringing in the ears,0,ours,200,1,1,377575,0.7832,85,1.735
+A0009,A,lay,ringing in the ears,0,pantheon,200,1,1,35810538,0.8910,100,0.292
+A0010,A,lay,bed sores,0,ours,200,9,1,37159532,0.8056,100,2.501
+A0010,A,lay,bed sores,0,pantheon,200,6,1,37159532,0.8515,100,0.327
+A0011,A,lay,athlete's foot,1,ours,200,1,1,133141,1.0000,65,2.632
+A0011,A,lay,athlete's foot,1,pantheon,200,1,1,133141,1.0000,100,0.361
+A0012,A,lay,cold sore,1,ours,200,1,1,4033227,1.0000,87,2.806
+A0012,A,lay,cold sore,1,pantheon,200,1,1,4033227,1.0000,100,0.325
+A0013,A,lay,whooping cough,1,ours,200,1,1,45879713,1.0000,61,2.671
+A0013,A,lay,whooping cough,1,pantheon,200,1,1,257778,1.0000,100,0.281
+A0014,A,lay,german measles,1,ours,200,1,1,45878024,1.0000,76,2.420
+A0014,A,lay,german measles,1,pantheon,200,1,1,4273323,1.0000,100,0.359
+A0015,A,lay,sugar diabetes,0,ours,200,2,1,45879799,0.7235,100,1.661
+A0015,A,lay,sugar diabetes,0,pantheon,200,1,1,201820,0.7740,100,0.306
+A0016,A,eponym,Hashimoto's,0,ours,200,2,1,42000134,0.8108,100,1.786
+A0016,A,eponym,Hashimoto's,0,pantheon,200,1,1,45882998,0.8571,100,0.281
+A0017,A,eponym,Graves,0,ours,200,,1,42044099,0.7746,100,1.987
+A0017,A,eponym,Graves,0,pantheon,200,1,1,4232076,0.7819,100,0.295
+A0018,A,eponym,Parkinson's,0,ours,200,1,1,381270,0.7667,90,2.120
+A0018,A,eponym,Parkinson's,0,pantheon,200,1,1,381270,0.8559,100,0.296
+A0019,A,eponym,Alzheimer's,0,ours,200,1,1,36311271,0.7660,90,1.590
+A0019,A,eponym,Alzheimer's,0,pantheon,200,1,1,36311271,0.8516,100,0.363
+A0020,A,eponym,Crohn's,0,ours,200,1,1,201606,0.7618,98,1.573
+A0020,A,eponym,Crohn's,0,pantheon,200,1,1,45879000,1.0000,100,0.267
+A0021,A,eponym,Lyme,1,ours,200,2,1,42071528,1.0000,100,2.754
+A0021,A,eponym,Lyme,1,pantheon,200,2,1,42071528,1.0000,100,0.301
+A0022,A,eponym,Bell's,1,ours,200,,1,41973131,0.8940,100,2.477
+A0022,A,eponym,Bell's,1,pantheon,200,1,1,374923,0.7305,100,0.353
+A0023,A,eponym,Raynaud's,0,ours,200,2,1,314962,0.7846,95,1.519
+A0023,A,eponym,Raynaud's,0,pantheon,200,1,1,4143972,0.9606,100,0.244
+A0024,A,eponym,Guillain Barre,0,ours,200,1,1,374925,0.7683,100,1.788
+A0024,A,eponym,Guillain Barre,0,pantheon,200,1,1,4164770,0.9252,100,0.267
+A0025,A,eponym,Sjogren's,0,ours,200,1,1,45884698,0.7833,100,1.762
+A0025,A,eponym,Sjogren's,0,pantheon,200,1,1,45884698,1.0000,100,0.291
+A0026,A,eponym,Meniere's,0,ours,200,1,1,79833,0.7548,95,1.250
+A0026,A,eponym,Meniere's,0,pantheon,200,1,1,79833,0.9098,100,0.322
+A0027,A,eponym,Tourette's,0,ours,200,2,1,41964127,0.7727,92,1.531
+A0027,A,eponym,Tourette's,0,pantheon,200,1,1,379782,0.9009,100,0.313
+A0028,A,eponym,Addison's,0,ours,200,11,1,42059687,0.8035,100,1.842
+A0028,A,eponym,Addison's,0,pantheon,200,8,1,42056719,0.8139,100,0.275
+A0029,A,abbreviation,MI,1,ours,200,,1,46237512,1.0000,100,2.517
+A0029,A,abbreviation,MI,1,pantheon,200,54,1,46237512,1.0000,100,0.332
+A0030,A,abbreviation,CHF,0,ours,200,,1,44818549,1.0000,96,1.601
+A0030,A,abbreviation,CHF,0,pantheon,200,10,1,653175,0.7808,54,2.397
+A0031,A,abbreviation,COPD,1,ours,200,3,1,35959654,1.0000,90,2.571
+A0031,A,abbreviation,COPD,1,pantheon,200,1,1,36308250,1.0000,100,0.241
+A0032,A,abbreviation,DVT,1,ours,200,2,1,40761376,1.0000,100,2.305
+A0032,A,abbreviation,DVT,1,pantheon,200,1,1,4133004,1.0000,100,0.291
+A0033,A,abbreviation,UTI,1,ours,200,2,1,4149127,1.0000,100,2.766
+A0033,A,abbreviation,UTI,1,pantheon,200,1,1,81902,1.0000,100,0.282
+A0034,A,abbreviation,GERD,0,ours,200,1,1,318800,0.7834,88,2.196
+A0034,A,abbreviation,GERD,0,pantheon,200,1,1,318800,1.0000,100,0.313
+A0035,A,abbreviation,AFib,0,ours,200,1,1,45883018,0.7603,100,1.369
+A0035,A,abbreviation,AFib,0,pantheon,200,1,1,313217,1.0000,100,0.284
+A0036,A,abbreviation,CKD,0,ours,200,,1,44508494,0.9856,52,1.706
+A0036,A,abbreviation,CKD,0,pantheon,200,1,1,1990140,0.8623,100,0.281
+A0037,A,abbreviation,T2DM,0,ours,200,2,1,45877606,0.7753,100,1.431
+A0037,A,abbreviation,T2DM,0,pantheon,200,1,1,201826,0.8574,100,0.307
+A0038,A,abbreviation,TIA,0,ours,200,3,1,35954673,0.8143,100,2.284
+A0038,A,abbreviation,TIA,0,pantheon,200,1,1,373503,1.0000,100,0.511
+A0039,A,abbreviation,ADHD,0,ours,200,2,1,45877387,0.7751,100,1.484
+A0039,A,abbreviation,ADHD,0,pantheon,200,1,1,438409,1.0000,100,0.274
+A0040,A,abbreviation,BPH,0,ours,200,2,1,35953995,0.7888,100,1.780
+A0040,A,abbreviation,BPH,0,pantheon,200,1,1,198803,1.0000,100,0.288
+A0041,A,abbreviation,OSA,0,ours,200,1,1,442588,0.7949,100,2.180
+A0041,A,abbreviation,OSA,0,pantheon,200,1,1,442588,0.8201,100,0.274
+A0042,A,abbreviation,PCOS,0,ours,200,1,1,36683296,0.7714,100,1.592
+A0042,A,abbreviation,PCOS,0,pantheon,200,1,1,40443308,0.8442,100,0.272
+A0043,A,abbreviation,IBS,0,ours,200,2,1,36307960,0.7637,100,1.999
+A0043,A,abbreviation,IBS,0,pantheon,200,1,1,45879001,0.8377,100,0.252
+A0044,A,misspelling,diabetis,0,ours,200,2,1,19030579,0.7460,100,1.173
+A0044,A,misspelling,diabetis,0,pantheon,200,1,1,45879799,0.7987,100,0.312
+A0045,A,misspelling,pnemonia,0,ours,200,2,1,4297014,0.7893,90,1.237
+A0045,A,misspelling,pnemonia,0,pantheon,200,1,1,255848,0.8721,100,0.315
+A0046,A,misspelling,asthama,0,ours,200,1,1,45877009,0.7621,83,1.947
+A0046,A,misspelling,asthama,0,pantheon,200,1,1,317009,0.8533,100,0.324
+A0047,A,misspelling,hipertension,0,ours,200,1,1,316866,0.7732,100,1.597
+A0047,A,misspelling,hipertension,0,pantheon,200,1,1,316866,0.7899,100,0.317
+A0048,A,misspelling,schizofrenia,0,ours,200,1,1,435783,0.8077,81,2.127
+A0048,A,misspelling,schizofrenia,0,pantheon,200,1,1,45877385,0.7725,100,0.296
+A0049,A,misspelling,epilepsey,0,ours,200,1,1,706355,0.7701,99,2.185
+A0049,A,misspelling,epilepsey,0,pantheon,200,1,1,380378,0.9058,100,0.292
+A0050,A,misspelling,cirrosis of liver,0,ours,200,7,1,201612,0.8144,100,1.604
+A0050,A,misspelling,cirrosis of liver,0,pantheon,200,1,1,4064161,0.9133,100,0.279
+A0051,A,misspelling,appendisitis,0,ours,200,1,1,36768669,0.7916,81,1.389
+A0051,A,misspelling,appendisitis,0,pantheon,200,1,1,36768669,0.8416,100,0.301
+A0052,A,misspelling,migrane,0,ours,200,1,1,318736,0.7660,75,1.372
+A0052,A,misspelling,migrane,0,pantheon,200,1,1,318736,0.9294,100,0.294
+A0053,A,misspelling,bronchitus,0,ours,200,1,1,256451,0.7787,83,1.432
+A0053,A,misspelling,bronchitus,0,pantheon,200,1,1,45882678,0.8922,100,0.263
+A0054,A,misspelling,psoriasys,0,ours,200,1,1,140168,0.7684,85,1.956
+A0054,A,misspelling,psoriasys,0,pantheon,200,1,1,45881711,0.7854,100,0.342
+A0055,A,misspelling,gastroentritis,0,ours,200,1,1,4101468,0.7993,98,1.554
+A0055,A,misspelling,gastroentritis,0,pantheon,200,1,1,4101468,0.8896,100,0.300
+A0056,A,misspelling,osteoporsis,0,ours,200,1,1,80502,0.7710,82,1.786
+A0056,A,misspelling,osteoporsis,0,pantheon,200,1,1,45882790,0.8834,100,0.651
+A0057,A,misspelling,diverticulitus,0,ours,200,1,1,4141224,0.7834,89,1.351
+A0057,A,misspelling,diverticulitus,0,pantheon,200,1,1,4141224,0.8891,100,0.307
+A0058,A,misspelling,artritis,1,ours,200,1,1,45884702,1.0000,100,2.421
+A0058,A,misspelling,artritis,1,pantheon,200,1,1,35825501,0.7240,100,0.281
+B0059,B,ICD10,"Viral meningitis, unspecified",1,ours,200,1,1,433403,1.0000,60,2.217
+B0059,B,ICD10,"Viral meningitis, unspecified",1,pantheon,200,1,1,433403,1.0000,100,0.295
+B0060,B,ICD10,"Disorder of external ear, unspecified",1,ours,200,1,1,381575,1.0000,56,2.220
+B0060,B,ICD10,"Disorder of external ear, unspecified",1,pantheon,200,1,1,381575,1.0000,100,0.279
+B0061,B,ICD10,Other specified abdominal hernia without obstruction or gangrene,1,ours,200,1,1,199860,1.0000,54,2.409
+B0061,B,ICD10,Other specified abdominal hernia without obstruction or gangrene,1,pantheon,200,1,1,199860,1.0000,100,0.270
+B0062,B,ICD10,Pneumoconiosis due to dust containing silica,1,ours,200,1,1,442125,1.0000,76,1.656
+B0062,B,ICD10,Pneumoconiosis due to dust containing silica,1,pantheon,200,1,1,442125,1.0000,100,0.245
+B0063,B,ICD10,Problems related to employment and unemployment,1,ours,200,1,1,4326265,1.0000,100,2.314
+B0063,B,ICD10,Problems related to employment and unemployment,1,pantheon,200,1,1,4326265,1.0000,100,0.317
+B0064,B,ICD10,Degenerated conditions of globe,1,ours,200,1,1,375807,1.0000,100,1.913
+B0064,B,ICD10,Degenerated conditions of globe,1,pantheon,200,1,1,375807,1.0000,100,0.315
+B0065,B,ICD10,Stupor,1,ours,200,1,1,4229897,1.0000,100,1.891
+B0065,B,ICD10,Stupor,1,pantheon,200,1,1,45879434,1.0000,100,0.287
+B0066,B,ICD10,Mechanical complication of other vascular grafts,1,ours,200,1,1,43021245,1.0000,84,2.156
+B0066,B,ICD10,Mechanical complication of other vascular grafts,1,pantheon,200,1,1,43021245,1.0000,100,0.333
+B0067,B,ICD10,"Encephalitis, myelitis and encephalomyelitis in diseases classified elsewhere",1,ours,200,1,1,4147498,1.0000,54,1.648
+B0067,B,ICD10,"Encephalitis, myelitis and encephalomyelitis in diseases classified elsewhere",1,pantheon,200,1,1,4147498,1.0000,100,0.283
+B0068,B,ICD10,Neoplasm of uncertain or unknown behaviour of meninges,1,ours,200,1,1,438997,1.0000,86,2.105
+B0068,B,ICD10,Neoplasm of uncertain or unknown behaviour of meninges,1,pantheon,200,1,1,438997,1.0000,100,0.289
+B0069,B,ICD10,Fracture of shafts of both ulna and radius,1,ours,200,1,1,4136719,1.0000,90,2.452
+B0069,B,ICD10,Fracture of shafts of both ulna and radius,1,pantheon,200,1,1,4136719,1.0000,100,0.287
+B0070,B,ICD10,Influenza due to identified zoonotic or pandemic influenza virus,1,ours,200,1,1,4266367,1.0000,100,2.263
+B0070,B,ICD10,Influenza due to identified zoonotic or pandemic influenza virus,1,pantheon,200,1,1,4266367,1.0000,100,0.320
+B0071,B,ICD10,Varicella without complication,1,ours,200,1,1,434272,1.0000,69,1.937
+B0071,B,ICD10,Varicella without complication,1,pantheon,200,1,1,434272,1.0000,100,0.272
+B0072,B,ICD10,Hypovolaemic shock,1,ours,200,1,1,4192647,1.0000,93,2.006
+B0072,B,ICD10,Hypovolaemic shock,1,pantheon,200,1,1,4192647,1.0000,100,0.289
+B0073,B,ICD10,Family history of malignant neoplasm of urinary tract,1,ours,200,1,1,37311977,1.0000,64,2.416
+B0073,B,ICD10,Family history of malignant neoplasm of urinary tract,1,pantheon,200,1,1,4167217,1.0000,100,0.327
+B0074,B,ICD10,"Other organic personality and behavioural disorders due to brain disease, damage and dysfunction",1,ours,200,1,1,380375,1.0000,49,1.494
+B0074,B,ICD10,"Other organic personality and behavioural disorders due to brain disease, damage and dysfunction",1,pantheon,200,1,1,380375,1.0000,100,0.248
+B0075,B,ICD10,Spontaneous rupture of other tendons,1,ours,200,1,1,439907,1.0000,93,2.398
+B0075,B,ICD10,Spontaneous rupture of other tendons,1,pantheon,200,1,1,439907,1.0000,100,0.356
+B0076,B,ICD10,"Post-traumatic gonarthrosis, bilateral",1,ours,200,1,1,4115521,1.0000,100,1.579
+B0076,B,ICD10,"Post-traumatic gonarthrosis, bilateral",1,pantheon,200,1,1,4115521,1.0000,100,0.267
+B0077,B,ICD10,Issue of repeat prescription,1,ours,200,1,1,4088034,1.0000,100,2.343
+B0077,B,ICD10,Issue of repeat prescription,1,pantheon,200,1,1,4088034,1.0000,100,0.272
+B0078,B,ICD10,Other diseases of Bartholin gland,1,ours,200,1,1,4103650,1.0000,83,2.061
+B0078,B,ICD10,Other diseases of Bartholin gland,1,pantheon,200,1,1,4103650,1.0000,100,0.325
+B0079,B,ICD10,Sepsis due to other Gram-negative organisms,1,ours,200,1,1,40493038,1.0000,57,2.169
+B0079,B,ICD10,Sepsis due to other Gram-negative organisms,1,pantheon,200,1,1,40493038,1.0000,100,0.434
+B0080,B,ICD10,Malignant neoplasm: Lateral wall of bladder,1,ours,200,1,1,40650072,1.0000,100,1.614
+B0080,B,ICD10,Malignant neoplasm: Lateral wall of bladder,1,pantheon,200,1,1,40650072,1.0000,100,0.291
+B0081,B,ICD10,Other migraine,1,ours,200,1,1,318736,1.0000,85,1.118
+B0081,B,ICD10,Other migraine,1,pantheon,200,1,1,318736,1.0000,100,0.314
+B0082,B,ICD10,Melaena,1,ours,200,1,1,443530,1.0000,100,2.709
+B0082,B,ICD10,Melaena,1,pantheon,200,1,1,4103703,1.0000,100,0.307
+B0083,B,ICD10,Cerebral infarction due to embolism of cerebral arteries,1,ours,200,1,1,4108356,1.0000,100,1.808
+B0083,B,ICD10,Cerebral infarction due to embolism of cerebral arteries,1,pantheon,200,1,1,4108356,1.0000,100,0.265
+B0084,B,ICD10,"Bacterial meningitis, not elsewhere classified",1,ours,200,1,1,436091,1.0000,88,1.431
+B0084,B,ICD10,"Bacterial meningitis, not elsewhere classified",1,pantheon,200,1,1,436091,1.0000,100,0.273
+B0085,B,ICD10,Obstructed labour due to incomplete rotation of fetal head,1,ours,200,1,1,45772074,1.0000,62,2.707
+B0085,B,ICD10,Obstructed labour due to incomplete rotation of fetal head,1,pantheon,200,1,1,45772074,1.0000,100,0.263
+B0086,B,ICD10,Spinal muscular atrophy and related syndromes,1,ours,200,1,1,372605,1.0000,100,2.089
+B0086,B,ICD10,Spinal muscular atrophy and related syndromes,1,pantheon,200,1,1,1034998,1.0000,100,0.313
+B0087,B,ICD10,Pneumoconiosis due to talc dust,1,ours,200,1,1,4249010,1.0000,82,1.174
+B0087,B,ICD10,Pneumoconiosis due to talc dust,1,pantheon,200,1,1,4249010,1.0000,100,0.264
+B0088,B,ICD10,Pulmonary mycobacterial infection,1,ours,200,1,1,256622,1.0000,90,2.073
+B0088,B,ICD10,Pulmonary mycobacterial infection,1,pantheon,200,1,1,256622,1.0000,100,0.310
+B0089,B,ICD10,Other histiocytosis syndromes,1,ours,200,1,1,4130197,1.0000,95,2.373
+B0089,B,ICD10,Other histiocytosis syndromes,1,pantheon,200,1,1,4130197,1.0000,100,0.343
+B0090,B,ICD10,Other antepartum haemorrhage,1,ours,200,1,1,434089,1.0000,43,2.248
+B0090,B,ICD10,Other antepartum haemorrhage,1,pantheon,200,1,1,434089,1.0000,100,0.277
+B0091,B,ICD10,Open wound of wrist and hand,1,ours,200,1,1,4216185,1.0000,100,2.319
+B0091,B,ICD10,Open wound of wrist and hand,1,pantheon,200,1,1,4216185,1.0000,100,0.332
+B0092,B,ICD10,"Orthopaedic follow-up care, unspecified",1,ours,200,1,1,4172340,1.0000,80,2.115
+B0092,B,ICD10,"Orthopaedic follow-up care, unspecified",1,pantheon,200,1,1,4172340,1.0000,100,0.631
+B0093,B,ICD10,"Dermatophytosis, unspecified",1,ours,200,1,1,135473,1.0000,58,1.920
+B0093,B,ICD10,"Dermatophytosis, unspecified",1,pantheon,200,1,1,135473,1.0000,100,0.284
+B0094,B,ICD10,Malignant neoplasm: Urethra,1,ours,200,1,1,196049,1.0000,100,1.278
+B0094,B,ICD10,Malignant neoplasm: Urethra,1,pantheon,200,1,1,196049,1.0000,100,0.245
+B0095,B,ICD10,Sequelae of other external causes,1,ours,200,1,1,4201705,1.0000,40,2.047
+B0095,B,ICD10,Sequelae of other external causes,1,pantheon,200,1,1,4201705,1.0000,100,0.590
+B0096,B,ICD10,Persistent atrial fibrillation,1,ours,200,1,1,4232697,1.0000,100,1.242
+B0096,B,ICD10,Persistent atrial fibrillation,1,pantheon,200,1,1,4232697,1.0000,100,0.286
+B0097,B,ICD10,Other diseases of pericardium,1,ours,200,1,1,318772,1.0000,88,2.167
+B0097,B,ICD10,Other diseases of pericardium,1,pantheon,200,1,1,318772,1.0000,100,0.304
+B0098,B,ICD10,"Bipolar affective disorder, current episode manic without psychotic symptoms",1,ours,200,1,1,440078,1.0000,72,2.024
+B0098,B,ICD10,"Bipolar affective disorder, current episode manic without psychotic symptoms",1,pantheon,200,1,1,440078,1.0000,100,0.295
+B0099,B,ICD10,Other specified pleural conditions,1,ours,200,1,1,4052554,1.0000,86,1.818
+B0099,B,ICD10,Other specified pleural conditions,1,pantheon,200,1,1,4052554,1.0000,100,0.333
+B0100,B,ICD10,Viral conjunctivitis,1,ours,200,1,1,380038,1.0000,82,1.986
+B0100,B,ICD10,Viral conjunctivitis,1,pantheon,200,1,1,380038,1.0000,100,0.308
+B0101,B,ICD10,Polyneuropathy in infectious and parasitic diseases classified elsewhere,1,ours,200,1,1,376686,1.0000,83,1.524
+B0101,B,ICD10,Polyneuropathy in infectious and parasitic diseases classified elsewhere,1,pantheon,200,1,1,376686,1.0000,100,0.276
+B0102,B,ICD10,Systemic disorders of connective tissue in other diseases classified elsewhere,1,ours,200,1,1,253549,1.0000,56,1.767
+B0102,B,ICD10,Systemic disorders of connective tissue in other diseases classified elsewhere,1,pantheon,200,1,1,253549,1.0000,100,0.280
+B0103,B,ICD10,Pedestrian injured in collision with pedal cycle,1,ours,200,1,1,442247,1.0000,45,2.563
+B0103,B,ICD10,Pedestrian injured in collision with pedal cycle,1,pantheon,200,1,1,441188,1.0000,100,0.294
+B0104,B,ICD10,Rheumatic aortic valve diseases,1,ours,200,1,1,315282,1.0000,75,2.236
+B0104,B,ICD10,Rheumatic aortic valve diseases,1,pantheon,200,1,1,315282,1.0000,100,0.285
+B0105,B,ICD10,Neoplasm of uncertain or unknown behaviour: Appendix,1,ours,200,1,1,4314207,1.0000,80,2.288
+B0105,B,ICD10,Neoplasm of uncertain or unknown behaviour: Appendix,1,pantheon,200,1,1,4314207,1.0000,100,0.271
+B0106,B,ICD10,"Preparatory care for subsequent treatment, not elsewhere classified",1,ours,200,1,1,4022110,1.0000,91,2.461
+B0106,B,ICD10,"Preparatory care for subsequent treatment, not elsewhere classified",1,pantheon,200,1,1,4022110,1.0000,100,0.268
+B0107,B,ICD10,Other specified disorders of choroid,1,ours,200,1,1,432620,1.0000,67,1.842
+B0107,B,ICD10,Other specified disorders of choroid,1,pantheon,200,1,1,432620,1.0000,100,0.319
+B0108,B,ICD10,Other diseases caused by chlamydiae,1,ours,200,1,1,438066,1.0000,100,2.191
+B0108,B,ICD10,Other diseases caused by chlamydiae,1,pantheon,200,1,1,438066,1.0000,100,0.277
+B0109,B,ICD10,Foreign body in nostril,1,ours,200,1,1,4141284,1.0000,100,2.131
+B0109,B,ICD10,Foreign body in nostril,1,pantheon,200,1,1,4141284,1.0000,100,0.305
+B0110,B,ICD10,Other specified follicular disorders,1,ours,200,1,1,4032878,1.0000,77,1.824
+B0110,B,ICD10,Other specified follicular disorders,1,pantheon,200,1,1,4032878,1.0000,100,0.313
+B0111,B,ICD10,"Postprocedural disorder of nervous system, unspecified",1,ours,200,1,1,37110545,1.0000,65,1.374
+B0111,B,ICD10,"Postprocedural disorder of nervous system, unspecified",1,pantheon,200,1,1,37110545,1.0000,100,0.314
+B0112,B,ICD10,Labour and delivery complicated by fetal stress [distress],1,ours,200,1,1,440795,1.0000,38,1.366
+B0112,B,ICD10,Labour and delivery complicated by fetal stress [distress],1,pantheon,200,1,1,440795,1.0000,100,0.293
+B0113,B,ICD10,Other specified injuries of hip and thigh,1,ours,200,1,1,44783029,1.0000,76,1.703
+B0113,B,ICD10,Other specified injuries of hip and thigh,1,pantheon,200,1,1,44783029,1.0000,100,0.271
+B0114,B,ICD10,Malignant neoplasm of bone and articular cartilage of limbs,1,ours,200,1,1,4180312,1.0000,99,1.973
+B0114,B,ICD10,Malignant neoplasm of bone and articular cartilage of limbs,1,pantheon,200,1,1,444203,1.0000,100,0.272
+B0115,B,ICD10,Carcinoma in situ of cervix uteri,1,ours,200,1,1,198572,1.0000,89,2.480
+B0115,B,ICD10,Carcinoma in situ of cervix uteri,1,pantheon,200,1,1,194611,1.0000,100,0.332
+B0116,B,ICD10,Other symptoms and signs involving appearance and behaviour,1,ours,200,1,1,4116798,1.0000,72,1.741
+B0116,B,ICD10,Other symptoms and signs involving appearance and behaviour,1,pantheon,200,1,1,4116798,1.0000,100,0.281
+B0117,B,ICD10,Chronic crepitant synovitis of hand and wrist,1,ours,200,1,1,4002155,1.0000,100,2.066
+B0117,B,ICD10,Chronic crepitant synovitis of hand and wrist,1,pantheon,200,1,1,4002155,1.0000,100,0.299
+B0118,B,ICD10,"Myopathy, unspecified",1,ours,200,1,1,137275,1.0000,92,1.556
+B0118,B,ICD10,"Myopathy, unspecified",1,pantheon,200,1,1,72618,1.0000,100,0.263
+B0119,B,ICD10,"Postlaminectomy syndrome, not elsewhere classified",1,ours,200,1,1,132412,1.0000,95,1.996
+B0119,B,ICD10,"Postlaminectomy syndrome, not elsewhere classified",1,pantheon,200,1,1,132412,1.0000,100,0.327
+B0120,B,ICD10,Vitamin D deficiency,1,ours,200,1,1,436070,1.0000,82,2.277
+B0120,B,ICD10,Vitamin D deficiency,1,pantheon,200,1,1,436070,1.0000,100,0.274
+B0121,B,ICD10,Cardiomyopathy,1,ours,200,1,1,4124692,1.0000,95,2.106
+B0121,B,ICD10,Cardiomyopathy,1,pantheon,200,1,1,321319,1.0000,100,0.284
+B0122,B,ICD10,Generalized hyperhidrosis,1,ours,200,1,1,4168217,1.0000,91,1.435
+B0122,B,ICD10,Generalized hyperhidrosis,1,pantheon,200,1,1,4168217,1.0000,100,0.306
+B0123,B,ICD10,Cervical disc disorder with radiculopathy,1,ours,200,1,1,4067313,1.0000,100,1.246
+B0123,B,ICD10,Cervical disc disorder with radiculopathy,1,pantheon,200,1,1,4067313,1.0000,100,0.309
+B0124,B,ICD10,Other contraceptive management,1,ours,200,1,1,4250598,1.0000,80,2.280
+B0124,B,ICD10,Other contraceptive management,1,pantheon,200,1,1,4250598,1.0000,100,0.289
+B0125,B,ICD10,Congenital malformations of aortic and mitral valves,1,ours,200,1,1,4322316,1.0000,100,1.410
+B0125,B,ICD10,Congenital malformations of aortic and mitral valves,1,pantheon,200,1,1,4322316,1.0000,100,0.244
+B0126,B,ICD10,Plasma cell leukaemia,1,ours,200,1,1,4028859,1.0000,91,2.723
+B0126,B,ICD10,Plasma cell leukaemia,1,pantheon,200,1,1,4130200,1.0000,100,0.277
+B0127,B,ICD10,Pseudocyst of pancreas,1,ours,200,1,1,4151134,1.0000,93,2.817
+B0127,B,ICD10,Pseudocyst of pancreas,1,pantheon,200,1,1,192963,1.0000,100,0.253
+B0128,B,ICD10,"Pleural condition, unspecified",1,ours,200,1,1,4338843,1.0000,89,1.405
+B0128,B,ICD10,"Pleural condition, unspecified",1,pantheon,200,1,1,78786,1.0000,100,0.313
+B0129,B,ICD10,Sequelae of open wound of upper limb,1,ours,200,1,1,4050690,1.0000,48,1.793
+B0129,B,ICD10,Sequelae of open wound of upper limb,1,pantheon,200,1,1,4050690,1.0000,100,0.311
+B0130,B,ICD10,"Anogenital pruritus, unspecified",1,ours,200,1,1,36685964,1.0000,79,1.962
+B0130,B,ICD10,"Anogenital pruritus, unspecified",1,pantheon,200,1,1,36685964,1.0000,100,0.285
+B0131,B,ICD10,"Burn of second degree, body region unspecified",1,ours,200,1,1,4296205,1.0000,100,2.044
+B0131,B,ICD10,"Burn of second degree, body region unspecified",1,pantheon,200,1,1,4296205,1.0000,100,0.279
+B0132,B,ICD10,Contact with venomous snakes and lizards,1,ours,200,1,1,4077127,1.0000,41,2.521
+B0132,B,ICD10,Contact with venomous snakes and lizards,1,pantheon,200,1,1,4077127,1.0000,100,0.264
+B0133,B,ICD10,Other disorders of central nervous system,1,ours,200,1,1,376106,1.0000,55,1.770
+B0133,B,ICD10,Other disorders of central nervous system,1,pantheon,200,1,1,376106,1.0000,100,0.266
+B0134,B,ICD10,Other cystitis,1,ours,200,1,1,195588,1.0000,65,2.018
+B0134,B,ICD10,Other cystitis,1,pantheon,200,1,1,195588,1.0000,100,0.285
+B0135,B,ICD10,Other specified predominantly sexually transmitted diseases,1,ours,200,1,1,440647,1.0000,57,1.639
+B0135,B,ICD10,Other specified predominantly sexually transmitted diseases,1,pantheon,200,1,1,440647,1.0000,100,0.264
+B0136,B,ICD10,Benign neoplasm: Duodenum,1,ours,200,1,1,436062,1.0000,94,2.005
+B0136,B,ICD10,Benign neoplasm: Duodenum,1,pantheon,200,1,1,436062,1.0000,100,0.228
+B0137,B,ICD10,Retinoschisis and retinal cysts,1,ours,200,1,1,378423,1.0000,100,1.812
+B0137,B,ICD10,Retinoschisis and retinal cysts,1,pantheon,200,1,1,378423,1.0000,100,0.262
+B0138,B,ICD10,Tinea inguinalis [Tinea cruris],1,ours,200,1,1,4160328,1.0000,87,1.987
+B0138,B,ICD10,Tinea inguinalis [Tinea cruris],1,pantheon,200,1,1,4160328,1.0000,100,0.434
+B0139,B,ICD10,Occupational health examination,1,ours,200,1,1,4013570,1.0000,84,2.646
+B0139,B,ICD10,Occupational health examination,1,pantheon,200,1,1,4013570,1.0000,100,0.276
+B0140,B,ICD10,Follow-up examination after other treatment for other conditions,1,ours,200,1,1,4307024,1.0000,76,1.724
+B0140,B,ICD10,Follow-up examination after other treatment for other conditions,1,pantheon,200,1,1,4307024,1.0000,100,0.246
+B0141,B,ICD10,Other specified acute viral hepatitis,1,ours,200,1,1,4211974,1.0000,69,1.933
+B0141,B,ICD10,Other specified acute viral hepatitis,1,pantheon,200,1,1,4211974,1.0000,100,0.266
+B0142,B,ICD10,"Hereditary disturbances in tooth structure, not elsewhere classified",1,ours,200,1,1,606884,1.0000,68,1.858
+B0142,B,ICD10,"Hereditary disturbances in tooth structure, not elsewhere classified",1,pantheon,200,1,1,606884,1.0000,100,0.271
+B0143,B,ICD10,Neoplasm of uncertain or unknown behaviour: Other parts of central nervous system,1,ours,200,1,1,4315940,1.0000,63,1.892
+B0143,B,ICD10,Neoplasm of uncertain or unknown behaviour: Other parts of central nervous system,1,pantheon,200,1,1,4315940,1.0000,100,0.388
+B0144,B,ICD10,Other chronic pain,1,ours,200,1,1,36308534,1.0000,100,1.884
+B0144,B,ICD10,Other chronic pain,1,pantheon,200,1,1,436096,1.0000,100,0.308
+B0145,B,ICD10,Irritative hyperplasia of oral mucosa,1,ours,200,1,1,4073921,1.0000,100,1.255
+B0145,B,ICD10,Irritative hyperplasia of oral mucosa,1,pantheon,200,1,1,4073921,1.0000,100,0.281
+B0146,B,ICD10,Maternal care for known or suspected disproportion,1,ours,200,1,1,74104,1.0000,71,2.066
+B0146,B,ICD10,Maternal care for known or suspected disproportion,1,pantheon,200,1,1,74104,1.0000,100,0.340
+B0147,B,ICD10,Other congenital valgus deformities of feet,1,ours,200,1,1,75652,1.0000,84,2.325
+B0147,B,ICD10,Other congenital valgus deformities of feet,1,pantheon,200,1,1,75652,1.0000,100,0.399
+B0148,B,ICD10,Spontaneous tension pneumothorax,1,ours,200,1,1,4050881,1.0000,92,2.309
+B0148,B,ICD10,Spontaneous tension pneumothorax,1,pantheon,200,1,1,258787,1.0000,100,0.261
+B0149,B,ICD10,"Bacterial intestinal infection, unspecified",1,ours,200,1,1,193402,1.0000,51,1.792
+B0149,B,ICD10,"Bacterial intestinal infection, unspecified",1,pantheon,200,1,1,193402,1.0000,100,0.287
+B0150,B,ICD10,"Obsessive-compulsive disorder, unspecified",1,ours,200,1,1,440374,1.0000,61,1.964
+B0150,B,ICD10,"Obsessive-compulsive disorder, unspecified",1,pantheon,200,1,1,440374,1.0000,100,0.299
+B0151,B,ICD10,"Unilateral or unspecified inguinal hernia, with gangrene",1,ours,200,1,1,4043382,1.0000,63,1.918
+B0151,B,ICD10,"Unilateral or unspecified inguinal hernia, with gangrene",1,pantheon,200,1,1,4043382,1.0000,100,0.257
+B0152,B,ICD10,"Chronic sinusitis, unspecified",1,ours,200,1,1,257012,1.0000,71,1.538
+B0152,B,ICD10,"Chronic sinusitis, unspecified",1,pantheon,200,1,1,257012,1.0000,100,0.299
+B0153,B,ICD10,"Intentional self-poisoning by and exposure to antiepileptic, sedative-hypnotic, antiparkinsonism and psychotropic drugs, not elsewhere classified",1,ours,200,1,1,4152376,1.0000,24,2.532
+B0153,B,ICD10,"Intentional self-poisoning by and exposure to antiepileptic, sedative-hypnotic, antiparkinsonism and psychotropic drugs, not elsewhere classified",1,pantheon,200,1,1,4152376,1.0000,100,0.313
+B0154,B,ICD10,"Chronic nephritic syndrome, diffuse membranous glomerulonephritis",1,ours,200,1,1,252365,1.0000,82,1.829
+B0154,B,ICD10,"Chronic nephritic syndrome, diffuse membranous glomerulonephritis",1,pantheon,200,1,1,252365,1.0000,100,0.297
+B0155,B,ICD10,"Congenital absence, atresia and stenosis of anus with fistula",1,ours,200,1,1,4008737,1.0000,95,1.922
+B0155,B,ICD10,"Congenital absence, atresia and stenosis of anus with fistula",1,pantheon,200,1,1,4008737,1.0000,100,0.310
+B0156,B,ICD10,Other specified bacterial agents as the cause of diseases classified to other chapters,1,ours,200,1,1,432545,1.0000,55,1.282
+B0156,B,ICD10,Other specified bacterial agents as the cause of diseases classified to other chapters,1,pantheon,200,1,1,432545,1.0000,100,0.286
+B0157,B,ICD10,Disorders of vitreous body,1,ours,200,1,1,317299,1.0000,100,2.092
+B0157,B,ICD10,Disorders of vitreous body,1,pantheon,200,1,1,317299,1.0000,100,0.312
+B0158,B,ICD10,"Disease of salivary gland, unspecified",1,ours,200,1,1,25572,1.0000,76,1.640
+B0158,B,ICD10,"Disease of salivary gland, unspecified",1,pantheon,200,1,1,25572,1.0000,100,0.297
+B0159,B,ICD10,Other hereditary haemolytic anaemias,1,ours,200,1,1,28396,1.0000,65,2.315
+B0159,B,ICD10,Other hereditary haemolytic anaemias,1,pantheon,200,1,1,28396,1.0000,100,0.348
+B0160,B,ICD10,"Disorder of lacrimal system, unspecified",1,ours,200,1,1,432910,1.0000,61,1.837
+B0160,B,ICD10,"Disorder of lacrimal system, unspecified",1,pantheon,200,1,1,432910,1.0000,100,0.293
+B0161,B,ICD10,Penetrating wound of eyeball with foreign body,1,ours,200,1,1,3655841,1.0000,100,2.228
+B0161,B,ICD10,Penetrating wound of eyeball with foreign body,1,pantheon,200,1,1,3655841,1.0000,100,0.287
+B0162,B,ICD10,Malignant neoplasm: Cheek mucosa,1,ours,200,1,1,134579,1.0000,100,2.267
+B0162,B,ICD10,Malignant neoplasm: Cheek mucosa,1,pantheon,200,1,1,134579,1.0000,100,0.325
+B0163,B,ICD10,Neoplasm of uncertain or unknown behaviour: Pluriglandular involvement,1,ours,200,1,1,4316507,1.0000,85,2.051
+B0163,B,ICD10,Neoplasm of uncertain or unknown behaviour: Pluriglandular involvement,1,pantheon,200,1,1,4316507,1.0000,100,0.290
+B0164,B,ICD10,Flaccid hemiplegia,1,ours,200,1,1,372613,1.0000,100,1.236
+B0164,B,ICD10,Flaccid hemiplegia,1,pantheon,200,1,1,372613,1.0000,100,0.327
+B0165,B,ICD10,Mild to moderate pre-eclampsia,1,ours,200,1,1,439393,1.0000,85,1.677
+B0165,B,ICD10,Mild to moderate pre-eclampsia,1,pantheon,200,1,1,439393,1.0000,100,0.251
+B0166,B,ICD10,Candidiasis of vulva and vagina,1,ours,200,1,1,4217669,1.0000,100,1.782
+B0166,B,ICD10,Candidiasis of vulva and vagina,1,pantheon,200,1,1,4217669,1.0000,100,0.272
+B0167,B,ICD10,"Malignant neoplasm: Malignant melanoma of lower limb, including hip",1,ours,200,1,1,4151263,1.0000,91,2.206
+B0167,B,ICD10,"Malignant neoplasm: Malignant melanoma of lower limb, including hip",1,pantheon,200,1,1,4151263,1.0000,100,0.292
+B0168,B,ICD10,"Contact with lifting and transmission device(s), not elsewhere classified",1,ours,200,1,1,432534,1.0000,49,2.350
+B0168,B,ICD10,"Contact with lifting and transmission device(s), not elsewhere classified",1,pantheon,200,1,1,432534,1.0000,100,0.253
+B0169,B,ICD10,Intentional self-harm by crashing of motor vehicle,1,ours,200,1,1,4219484,1.0000,46,1.899
+B0169,B,ICD10,Intentional self-harm by crashing of motor vehicle,1,pantheon,200,1,1,4219484,1.0000,100,0.269
+B0170,B,ICD10,Neoplasm of uncertain or unknown behaviour: Ureter,1,ours,200,1,1,442129,1.0000,90,1.733
+B0170,B,ICD10,Neoplasm of uncertain or unknown behaviour: Ureter,1,pantheon,200,1,1,442129,1.0000,100,0.245
+B0171,B,ICD10,"Pedestrian injured in collision with pedal cycle, Traffic accident",1,ours,200,1,1,442247,1.0000,46,1.793
+B0171,B,ICD10,"Pedestrian injured in collision with pedal cycle, Traffic accident",1,pantheon,200,1,1,442247,1.0000,100,0.275
+B0172,B,ICD10,Adhesive capsulitis of shoulder,1,ours,200,1,1,77644,1.0000,100,2.090
+B0172,B,ICD10,Adhesive capsulitis of shoulder,1,pantheon,200,1,1,77644,1.0000,100,0.264
+B0173,B,ICD10,Superficial injuries involving multiple body regions,1,ours,200,1,1,4058494,1.0000,95,1.933
+B0173,B,ICD10,Superficial injuries involving multiple body regions,1,pantheon,200,1,1,4058494,1.0000,100,0.301
+B0174,B,ICD10,Medullary cystic kidney,1,ours,200,1,1,197656,1.0000,75,1.940
+B0174,B,ICD10,Medullary cystic kidney,1,pantheon,200,1,1,197656,1.0000,100,0.292
+B0175,B,ICD10,Palpitations,1,ours,200,1,1,315078,1.0000,84,1.839
+B0175,B,ICD10,Palpitations,1,pantheon,200,1,1,45884707,1.0000,100,0.271
+B0176,B,ICD10,"Acute ischaemic heart disease, unspecified",1,ours,200,1,1,319844,1.0000,53,1.576
+B0176,B,ICD10,"Acute ischaemic heart disease, unspecified",1,pantheon,200,1,1,319844,1.0000,100,0.261
+B0177,B,ICD10,Other cholelithiasis,1,ours,200,1,1,4145627,1.0000,70,2.066
+B0177,B,ICD10,Other cholelithiasis,1,pantheon,200,1,1,4145627,1.0000,100,0.289
+B0178,B,ICD10,Actinic keratosis,1,ours,200,1,1,200174,1.0000,93,1.894
+B0178,B,ICD10,Actinic keratosis,1,pantheon,200,1,1,4309965,1.0000,100,0.287
+B0179,B,ICD10,Epistaxis,1,ours,200,1,1,4096682,1.0000,66,1.775
+B0179,B,ICD10,Epistaxis,1,pantheon,200,1,1,4096682,1.0000,100,0.282
+B0180,B,ICD10,Other superficial injuries of lower leg,1,ours,200,1,1,4106355,1.0000,96,1.891
+B0180,B,ICD10,Other superficial injuries of lower leg,1,pantheon,200,1,1,4106355,1.0000,100,0.294
+B0181,B,ICD10,Contact urticaria,1,ours,200,1,1,4023944,1.0000,100,2.232
+B0181,B,ICD10,Contact urticaria,1,pantheon,200,1,1,4023944,1.0000,100,0.307
+B0182,B,ICD10,Phlebitis and thrombophlebitis of other sites,1,ours,200,1,1,45882380,1.0000,91,2.187
+B0182,B,ICD10,Phlebitis and thrombophlebitis of other sites,1,pantheon,200,1,1,320741,1.0000,100,0.298
+B0183,B,ICD10,"Car occupant injured in collision with heavy transport vehicle or bus, driver injured in traffic accident",1,ours,200,1,1,433930,1.0000,27,1.442
+B0183,B,ICD10,"Car occupant injured in collision with heavy transport vehicle or bus, driver injured in traffic accident",1,pantheon,200,1,1,433930,1.0000,100,0.358
+B0184,B,ICD10,"Inflammatory disease of uterus, except cervix",1,ours,200,1,1,196162,1.0000,56,1.765
+B0184,B,ICD10,"Inflammatory disease of uterus, except cervix",1,pantheon,200,1,1,196162,1.0000,100,0.259
+B0185,B,ICD10,Carcinoma in situ: Endocervix,1,ours,200,1,1,4243120,1.0000,100,1.882
+B0185,B,ICD10,Carcinoma in situ: Endocervix,1,pantheon,200,1,1,4243120,1.0000,100,0.275
+B0186,B,ICD10,Malignant neoplasm: Lower-outer quadrant of breast,1,ours,200,1,1,4188545,1.0000,80,1.650
+B0186,B,ICD10,Malignant neoplasm: Lower-outer quadrant of breast,1,pantheon,200,1,1,4188545,1.0000,100,0.260
+B0187,B,ICD10,Problems related to lifestyle,1,ours,200,1,1,46286594,1.0000,86,1.460
+B0187,B,ICD10,Problems related to lifestyle,1,pantheon,200,1,1,46286594,1.0000,100,0.473
+B0188,B,ICD10,Retained placenta without haemorrhage,1,ours,200,1,1,200789,1.0000,44,2.396
+B0188,B,ICD10,Retained placenta without haemorrhage,1,pantheon,200,1,1,200789,1.0000,100,0.584
+B0189,B,ICD10,"Disorder of tympanic membrane, unspecified",1,ours,200,1,1,375819,1.0000,69,1.575
+B0189,B,ICD10,"Disorder of tympanic membrane, unspecified",1,pantheon,200,1,1,375819,1.0000,100,0.294
+B0190,B,ICD10,"Excessive, frequent and irregular menstruation",1,ours,200,1,1,4171394,1.0000,73,1.171
+B0190,B,ICD10,"Excessive, frequent and irregular menstruation",1,pantheon,200,1,1,4171394,1.0000,100,0.458
+B0191,B,ICD10,Hypertensive encephalopathy,1,ours,200,1,1,312938,1.0000,92,2.139
+B0191,B,ICD10,Hypertensive encephalopathy,1,pantheon,200,1,1,312938,1.0000,100,0.281
+B0192,B,ICD10,Dislocation of wrist,1,ours,200,1,1,3654438,1.0000,100,2.254
+B0192,B,ICD10,Dislocation of wrist,1,pantheon,200,1,1,3654438,1.0000,100,0.278
+B0193,B,ICD10,"Spontaneous abortion, Incomplete, without complication",1,ours,200,1,1,40318617,1.0000,45,1.473
+B0193,B,ICD10,"Spontaneous abortion, Incomplete, without complication",1,pantheon,200,1,1,40318617,1.0000,100,0.265
+B0194,B,ICD10,"Pre-existing hypertension complicating pregnancy, childbirth and the puerperium",1,ours,200,1,1,321074,1.0000,59,1.234
+B0194,B,ICD10,"Pre-existing hypertension complicating pregnancy, childbirth and the puerperium",1,pantheon,200,1,1,321074,1.0000,100,0.321
+B0195,B,ICD10,Injury of unspecified muscle and tendon at ankle and foot level,1,ours,200,1,1,4057177,1.0000,100,1.648
+B0195,B,ICD10,Injury of unspecified muscle and tendon at ankle and foot level,1,pantheon,200,1,1,4057177,1.0000,100,0.315
+B0196,B,ICD10,"Other disorders of ear, not elsewhere classified",1,ours,200,1,1,378161,1.0000,51,1.347
+B0196,B,ICD10,"Other disorders of ear, not elsewhere classified",1,pantheon,200,1,1,378161,1.0000,100,0.302
+B0197,B,ICD10,"Superficial injury of hip and thigh, unspecified",1,ours,200,1,1,4166909,1.0000,78,1.301
+B0197,B,ICD10,"Superficial injury of hip and thigh, unspecified",1,pantheon,200,1,1,4166909,1.0000,100,0.274
+B0198,B,ICD10,Spontaneous breech delivery,1,ours,200,1,1,4073422,1.0000,83,1.600
+B0198,B,ICD10,Spontaneous breech delivery,1,pantheon,200,1,1,74698,1.0000,100,0.247
+B0199,B,ICD10,Single live birth,1,ours,200,1,1,4014295,1.0000,81,1.449
+B0199,B,ICD10,Single live birth,1,pantheon,200,1,1,4014295,1.0000,100,0.303
+B0200,B,ICD10,"Spontaneous abortion, Complete or unspecified, with other and unspecified complications",1,ours,200,1,1,4067106,1.0000,37,0.937
+B0200,B,ICD10,"Spontaneous abortion, Complete or unspecified, with other and unspecified complications",1,pantheon,200,1,1,4067106,1.0000,100,0.258
+B0201,B,ICD10,Foreign body in bronchus,1,ours,200,1,1,256576,1.0000,97,2.098
+B0201,B,ICD10,Foreign body in bronchus,1,pantheon,200,1,1,256576,1.0000,100,0.253
+B0202,B,ICD10,Other testicular dysfunction,1,ours,200,1,1,26935,1.0000,78,2.885
+B0202,B,ICD10,Other testicular dysfunction,1,pantheon,200,1,1,26935,1.0000,100,0.295
+B0203,B,ICD10,Chronic intractable pain,1,ours,200,1,1,4168685,1.0000,100,1.924
+B0203,B,ICD10,Chronic intractable pain,1,pantheon,200,1,1,4168685,1.0000,100,0.272
+B0204,B,ICD10,Sequelae of other fractures of lower limb,1,ours,200,1,1,4052226,1.0000,84,1.989
+B0204,B,ICD10,Sequelae of other fractures of lower limb,1,pantheon,200,1,1,197150,1.0000,100,0.303
+B0205,B,ICD10,"Other injuries involving multiple body regions, not elsewhere classified",1,ours,200,1,1,4134267,1.0000,69,1.221
+B0205,B,ICD10,"Other injuries involving multiple body regions, not elsewhere classified",1,pantheon,200,1,1,4134267,1.0000,100,0.311
+B0206,B,ICD10,"Medical procedure, unspecified as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",1,ours,200,1,1,442019,1.0000,26,1.488
+B0206,B,ICD10,"Medical procedure, unspecified as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure",1,pantheon,200,1,1,442019,1.0000,100,0.285
+B0207,B,ICD10,Acute and subacute iridocyclitis,1,ours,200,1,1,434926,1.0000,86,2.598
+B0207,B,ICD10,Acute and subacute iridocyclitis,1,pantheon,200,1,1,434926,1.0000,100,0.281
+B0208,B,ICD10,"Schizoaffective disorder, manic type",1,ours,200,1,1,4153292,1.0000,78,2.164
+B0208,B,ICD10,"Schizoaffective disorder, manic type",1,pantheon,200,1,1,4153292,1.0000,100,0.286
+B0209,B,ICD10,Nonspecific low blood-pressure reading,1,ours,200,1,1,45877010,1.0000,70,1.194
+B0209,B,ICD10,Nonspecific low blood-pressure reading,1,pantheon,200,1,1,45877010,1.0000,100,0.265
+B0210,B,ICD10,Nontraumatic extradural haemorrhage,1,ours,200,1,1,4085234,1.0000,57,2.061
+B0210,B,ICD10,Nontraumatic extradural haemorrhage,1,pantheon,200,1,1,4085234,1.0000,100,0.296
+B0211,B,ICD10,"Unspecified complication following infusion, transfusion and therapeutic injection",1,ours,200,1,1,444199,1.0000,69,1.707
+B0211,B,ICD10,"Unspecified complication following infusion, transfusion and therapeutic injection",1,pantheon,200,1,1,444199,1.0000,100,0.277
+B0212,B,ICD10,"Mental and behavioural disorders due to use of opioids, harmful use",1,ours,200,1,1,438130,1.0000,51,2.068
+B0212,B,ICD10,"Mental and behavioural disorders due to use of opioids, harmful use",1,pantheon,200,1,1,438130,1.0000,100,0.283
+B0213,B,ICD10,Benign neoplasm: Skin of scalp and neck,1,ours,200,1,1,4182185,1.0000,94,2.043
+B0213,B,ICD10,Benign neoplasm: Skin of scalp and neck,1,pantheon,200,1,1,4182185,1.0000,100,0.280
+B0214,B,ICD10,"Inflammatory myopathy, not elsewhere classified",1,ours,200,1,1,73001,1.0000,86,1.832
+B0214,B,ICD10,"Inflammatory myopathy, not elsewhere classified",1,pantheon,200,1,1,73001,1.0000,100,0.272
+B0215,B,ICD10,"Hypotension, unspecified",1,ours,200,1,1,317002,1.0000,75,1.139
+B0215,B,ICD10,"Hypotension, unspecified",1,pantheon,200,1,1,317002,1.0000,100,0.290
+B0216,B,ICD10,Rheumatic fever without mention of heart involvement,1,ours,200,1,1,440735,1.0000,55,1.701
+B0216,B,ICD10,Rheumatic fever without mention of heart involvement,1,pantheon,200,1,1,440735,1.0000,100,0.331
+B0217,B,ICD10,Benign neoplasm: Rectum,1,ours,200,1,1,444457,1.0000,87,2.165
+B0217,B,ICD10,Benign neoplasm: Rectum,1,pantheon,200,1,1,444457,1.0000,100,0.310
+B0218,B,ICD10,Depressive conduct disorder,1,ours,200,1,1,4333687,1.0000,90,1.086
+B0218,B,ICD10,Depressive conduct disorder,1,pantheon,200,1,1,4333687,1.0000,100,0.298
+B0219,B,ICD10,Cervical disc disorder with myelopathy,1,ours,200,1,1,139906,1.0000,92,1.297
+B0219,B,ICD10,Cervical disc disorder with myelopathy,1,pantheon,200,1,1,139906,1.0000,100,0.293
+B0220,B,ICD10,Constipation,1,ours,200,1,1,75860,1.0000,96,2.619
+B0220,B,ICD10,Constipation,1,pantheon,200,1,1,1340204,1.0000,100,0.112
+B0221,B,ICD10,Acute stress reaction,1,ours,200,1,1,440083,1.0000,82,2.122
+B0221,B,ICD10,Acute stress reaction,1,pantheon,200,1,1,440083,1.0000,100,0.332
+B0222,B,ICD10,Unspecified nonorganic psychosis,1,ours,200,1,1,4101149,1.0000,52,1.457
+B0222,B,ICD10,Unspecified nonorganic psychosis,1,pantheon,200,1,1,4101149,1.0000,100,0.304
+B0223,B,ICD10,Heat syncope,1,ours,200,1,1,140586,1.0000,77,1.803
+B0223,B,ICD10,Heat syncope,1,pantheon,200,1,1,4181404,1.0000,100,0.306
+B0224,B,ICD10,Open wound of lower back and pelvis,1,ours,200,1,1,4022202,1.0000,88,1.851
+B0224,B,ICD10,Open wound of lower back and pelvis,1,pantheon,200,1,1,4022202,1.0000,100,0.275
+B0225,B,ICD10,Phlebitis and thrombophlebitis of femoral vein,1,ours,200,1,1,439314,1.0000,100,1.462
+B0225,B,ICD10,Phlebitis and thrombophlebitis of femoral vein,1,pantheon,200,1,1,439314,1.0000,100,0.263
+B0226,B,ICD10,Examination and observation following alleged rape and seduction,1,ours,200,1,1,4062855,1.0000,86,2.025
+B0226,B,ICD10,Examination and observation following alleged rape and seduction,1,pantheon,200,1,1,4062855,1.0000,100,0.459
+B0227,B,ICD10,"Superficial injury of head, part unspecified",1,ours,200,1,1,4086195,1.0000,90,1.823
+B0227,B,ICD10,"Superficial injury of head, part unspecified",1,pantheon,200,1,1,4086195,1.0000,100,0.347
+B0228,B,ICD10,Other specified congenital malformation syndromes affecting multiple systems,1,ours,200,1,1,4220676,1.0000,63,1.930
+B0228,B,ICD10,Other specified congenital malformation syndromes affecting multiple systems,1,pantheon,200,1,1,4220676,1.0000,100,0.311
+B0229,B,ICD10,"Polycystic kidney, autosomal dominant",1,ours,200,1,1,35623051,1.0000,86,1.896
+B0229,B,ICD10,"Polycystic kidney, autosomal dominant",1,pantheon,200,1,1,35623051,1.0000,100,0.277
+B0230,B,ICD10,Contact with other sharp object(s),1,ours,200,1,1,4055051,1.0000,61,1.827
+B0230,B,ICD10,Contact with other sharp object(s),1,pantheon,200,1,1,4055051,1.0000,100,0.250
+B0231,B,ICD10,Malignant neoplasm: Glottis,1,ours,200,1,1,260336,1.0000,100,2.009
+B0231,B,ICD10,Malignant neoplasm: Glottis,1,pantheon,200,1,1,260336,1.0000,100,0.261
+B0232,B,ICD10,Pleural plaque with presence of asbestos,1,ours,200,1,1,4049971,1.0000,100,1.784
+B0232,B,ICD10,Pleural plaque with presence of asbestos,1,pantheon,200,1,1,44783302,1.0000,100,0.294
+B0233,B,ICD10,Other chronic nonsuppurative otitis media,1,ours,200,1,1,376425,1.0000,73,1.369
+B0233,B,ICD10,Other chronic nonsuppurative otitis media,1,pantheon,200,1,1,376425,1.0000,100,0.298
+B0234,B,ICD10,"Heart disease, unspecified",1,ours,200,1,1,321588,1.0000,100,1.685
+B0234,B,ICD10,"Heart disease, unspecified",1,pantheon,200,1,1,45883362,1.0000,100,0.286
+B0235,B,ICD10,Diaper [napkin] dermatitis,1,ours,200,1,1,200164,1.0000,100,1.928
+B0235,B,ICD10,Diaper [napkin] dermatitis,1,pantheon,200,1,1,200164,1.0000,100,0.317
+B0236,B,ICD10,"Suppurative otitis media, unspecified",1,ours,200,1,1,376712,1.0000,76,0.889
+B0236,B,ICD10,"Suppurative otitis media, unspecified",1,pantheon,200,1,1,376712,1.0000,100,0.309
+B0237,B,ICD10,Need for immunization against yellow fever,1,ours,200,1,1,4016911,1.0000,78,2.023
+B0237,B,ICD10,Need for immunization against yellow fever,1,pantheon,200,1,1,4016911,1.0000,100,0.313
+B0238,B,ICD10,Enteropathogenic Escherichia coli infection,1,ours,200,1,1,4345206,1.0000,93,2.495
+B0238,B,ICD10,Enteropathogenic Escherichia coli infection,1,pantheon,200,1,1,4345206,1.0000,100,0.292
+B0239,B,ICD10,Sprain and strain of other and unspecified parts of hand,1,ours,200,1,1,4130851,1.0000,90,1.880
+B0239,B,ICD10,Sprain and strain of other and unspecified parts of hand,1,pantheon,200,1,1,4130851,1.0000,100,0.271
+B0240,B,ICD10,Other ill-defined and unspecified causes of mortality,1,ours,200,1,1,441413,1.0000,69,1.472
+B0240,B,ICD10,Other ill-defined and unspecified causes of mortality,1,pantheon,200,1,1,441413,1.0000,100,0.310
+B0241,B,ICD10,"Pregnancy-related condition, unspecified",1,ours,200,1,1,439658,1.0000,58,1.587
+B0241,B,ICD10,"Pregnancy-related condition, unspecified",1,pantheon,200,1,1,439658,1.0000,100,0.258
+B0242,B,ICD10,Examination and observation following work accident,1,ours,200,1,1,4064523,1.0000,99,1.687
+B0242,B,ICD10,Examination and observation following work accident,1,pantheon,200,1,1,4064523,1.0000,100,0.333
+B0243,B,ICD10,"Sequelae of burns, corrosions and frostbite",1,ours,200,1,1,435119,1.0000,72,1.665
+B0243,B,ICD10,"Sequelae of burns, corrosions and frostbite",1,pantheon,200,1,1,435119,1.0000,100,0.258
+B0244,B,ICD10,Other specified general symptoms and signs,1,ours,200,1,1,441840,1.0000,49,1.363
+B0244,B,ICD10,Other specified general symptoms and signs,1,pantheon,200,1,1,441840,1.0000,100,0.248
+B0245,B,ICD10,Refractory anaemia with excess of blasts [RAEB],1,ours,200,1,1,136949,1.0000,72,1.988
+B0245,B,ICD10,Refractory anaemia with excess of blasts [RAEB],1,pantheon,200,1,1,136949,1.0000,100,0.308
+B0246,B,ICD10,"Gender identity disorder, unspecified",1,ours,200,1,1,4338512,1.0000,80,1.100
+B0246,B,ICD10,"Gender identity disorder, unspecified",1,pantheon,200,1,1,4338512,1.0000,100,0.274
+B0247,B,ICD10,Single spontaneous delivery,1,ours,200,1,1,441641,1.0000,95,1.787
+B0247,B,ICD10,Single spontaneous delivery,1,pantheon,200,1,1,4200201,1.0000,100,0.275
+B0248,B,ICD10,"Unspecified abdominal hernia with obstruction, without gangrene",1,ours,200,1,1,197020,1.0000,59,1.642
+B0248,B,ICD10,"Unspecified abdominal hernia with obstruction, without gangrene",1,pantheon,200,1,1,197020,1.0000,100,0.264
+B0249,B,ICD10,"Early syphilis, unspecified",1,ours,200,1,1,436033,1.0000,57,1.951
+B0249,B,ICD10,"Early syphilis, unspecified",1,pantheon,200,1,1,436033,1.0000,100,0.264
+B0250,B,ICD10,Scrotal varices,1,ours,200,1,1,45876961,1.0000,96,2.091
+B0250,B,ICD10,Scrotal varices,1,pantheon,200,1,1,4196960,1.0000,100,0.265
+B0251,B,ICD10,Intracranial abscess and granuloma,1,ours,200,1,1,4181187,1.0000,100,1.652
+B0251,B,ICD10,Intracranial abscess and granuloma,1,pantheon,200,1,1,4181187,1.0000,100,0.667
+B0252,B,ICD10,"Mental and behavioural disorders due to use of opioids, unspecified mental and behavioural disorder",1,ours,200,1,1,37162280,1.0000,44,0.838
+B0252,B,ICD10,"Mental and behavioural disorders due to use of opioids, unspecified mental and behavioural disorder",1,pantheon,200,1,1,37162280,1.0000,100,0.285
+B0253,B,ICD10,Contraceptive management,1,ours,200,1,1,4250598,1.0000,85,1.911
+B0253,B,ICD10,Contraceptive management,1,pantheon,200,1,1,4027509,1.0000,100,0.279
+B0254,B,ICD10,Polypoid sinus degeneration,1,ours,200,1,1,440140,1.0000,100,0.961
+B0254,B,ICD10,Polypoid sinus degeneration,1,pantheon,200,1,1,440140,1.0000,100,0.300
+B0255,B,ICD10,Multiple injuries of wrist and hand,1,ours,200,1,1,4096313,1.0000,100,1.209
+B0255,B,ICD10,Multiple injuries of wrist and hand,1,pantheon,200,1,1,4096313,1.0000,100,0.278
+B0256,B,ICD10,Burn and corrosion of wrist and hand,1,ours,200,1,1,73925,1.0000,98,0.941
+B0256,B,ICD10,Burn and corrosion of wrist and hand,1,pantheon,200,1,1,73925,1.0000,100,0.271
+B0257,B,ICD10,Subacute osteomyelitis,1,ours,200,1,1,4284844,1.0000,100,1.564
+B0257,B,ICD10,Subacute osteomyelitis,1,pantheon,200,1,1,4284844,1.0000,100,0.276
+B0258,B,ICD10,"Paget disease of other bones, other",1,ours,200,1,1,75910,1.0000,89,1.785
+B0258,B,ICD10,"Paget disease of other bones, other",1,pantheon,200,1,1,75910,1.0000,100,0.286
+C0259,C,typo,Obsrtucted labor,0,ours,200,1,1,193827,0.8105,36,1.421
+C0259,C,typo,Obsrtucted labor,0,pantheon,200,1,1,193827,0.9114,100,0.308
+C0260,C,typo,Benign neoplsm of mandible,0,ours,200,1,1,373166,0.8313,100,1.527
+C0260,C,typo,Benign neoplsm of mandible,0,pantheon,200,1,1,373166,0.9345,100,0.305
+C0261,C,typo,Cytologic fnding,0,ours,200,1,1,444118,0.8552,100,1.229
+C0261,C,typo,Cytologic fnding,0,pantheon,200,1,1,444118,0.9454,100,0.296
+C0262,C,typo,Angle-closure glauoma,0,ours,200,1,1,435543,0.7589,100,1.394
+C0262,C,typo,Angle-closure glauoma,0,pantheon,200,1,1,4191001,0.9748,100,0.323
+C0263,C,typo,Aucte transient psychotic disorder,0,ours,200,1,1,4335169,0.8036,89,1.153
+C0263,C,typo,Aucte transient psychotic disorder,0,pantheon,200,1,1,4335169,0.8529,100,0.300
+C0264,C,typo,Suture of lgiament,0,ours,200,1,1,4195276,0.8495,100,1.125
+C0264,C,typo,Suture of lgiament,0,pantheon,200,1,1,4195276,0.9160,100,0.284
+C0265,C,typo,Chromosomal diosrder,0,ours,200,1,1,4257441,0.7838,84,1.321
+C0265,C,typo,Chromosomal diosrder,0,pantheon,200,1,1,4257441,0.8863,100,0.284
+C0266,C,typo,Pitiutary mass,0,ours,200,1,1,4129540,0.8368,100,1.313
+C0266,C,typo,Pitiutary mass,0,pantheon,200,1,1,4129540,0.8944,100,0.246
+C0267,C,typo,Oroantral fistla,0,ours,200,1,1,4001492,0.8085,100,1.207
+C0267,C,typo,Oroantral fistla,0,pantheon,200,1,1,4001492,0.9587,100,0.284
+C0268,C,typo,Decompression opertion,0,ours,200,1,1,4261028,0.8878,100,1.483
+C0268,C,typo,Decompression opertion,0,pantheon,200,1,1,4261028,0.9590,100,0.322
+C0269,C,typo,Hyposecetion of salivary gland,0,ours,200,1,1,4209887,0.8352,88,1.173
+C0269,C,typo,Hyposecetion of salivary gland,0,pantheon,200,1,1,4209887,0.9227,100,0.261
+C0270,C,typo,Basal cell cracinoma of truncal skin,0,ours,200,1,1,4297668,0.8439,100,1.244
+C0270,C,typo,Basal cell cracinoma of truncal skin,0,pantheon,200,1,1,4297668,0.9522,100,0.277
+C0271,C,typo,Angiogrphy of abdominal blood vessel,0,ours,200,1,1,4347783,0.8404,100,1.275
+C0271,C,typo,Angiogrphy of abdominal blood vessel,0,pantheon,200,1,1,4347783,0.9525,100,0.318
+C0272,C,typo,Primary adenocrcinoma of ascending colon,0,ours,200,1,1,36713361,0.8263,100,1.234
+C0272,C,typo,Primary adenocrcinoma of ascending colon,0,pantheon,200,1,1,36713361,0.9710,100,0.277
+C0273,C,typo,Neoplasm of soft tisses of head,0,ours,200,1,1,4129865,0.8391,81,1.260
+C0273,C,typo,Neoplasm of soft tisses of head,0,pantheon,200,1,1,4129865,0.9240,100,0.304
+C0274,C,typo,Multiple congential exostosis,0,ours,200,1,1,4113600,0.8155,100,1.029
+C0274,C,typo,Multiple congential exostosis,0,pantheon,200,1,1,4113600,0.9414,100,0.471
+C0275,C,typo,Reconstruction of jiont,0,ours,200,1,1,4321095,0.8634,100,1.137
+C0275,C,typo,Reconstruction of jiont,0,pantheon,200,1,1,4321095,0.9468,100,0.305
+C0276,C,typo,Mass of body reion,0,ours,200,1,1,4113999,0.7678,100,1.710
+C0276,C,typo,Mass of body reion,0,pantheon,200,1,1,4113999,0.7329,100,0.310
+C0277,C,typo,Acute inflammation of lacrimal passaegs,0,ours,200,1,1,4116209,0.8435,90,1.207
+C0277,C,typo,Acute inflammation of lacrimal passaegs,0,pantheon,200,1,1,4116209,0.9558,100,0.291
+C0278,C,typo,Fixation of fratcure using pins,0,ours,200,1,1,4343340,0.8414,100,1.273
+C0278,C,typo,Fixation of fratcure using pins,0,pantheon,200,1,1,4343340,0.9700,100,0.324
+C0279,C,typo,Opreation on external nose,0,ours,200,1,1,4069383,0.8404,100,1.246
+C0279,C,typo,Opreation on external nose,0,pantheon,200,1,1,4069383,0.9631,100,0.280
+C0280,C,typo,Drug-induced dmentia,0,ours,200,1,1,376095,0.8268,93,1.307
+C0280,C,typo,Drug-induced dmentia,0,pantheon,200,1,1,376095,0.9417,100,0.266
+C0281,C,typo,"Squmaous cell carcinoma, NOS, of external lower lip",0,ours,200,1,1,44502323,0.8429,100,1.201
+C0281,C,typo,"Squmaous cell carcinoma, NOS, of external lower lip",0,pantheon,200,1,1,44502323,0.9665,100,0.317
+C0282,C,typo,Spirocheatl infection,0,ours,200,1,1,433967,0.8183,64,1.125
+C0282,C,typo,Spirocheatl infection,0,pantheon,200,1,1,433967,0.7943,100,0.268
+C0283,C,typo,Primray malignant clear cell neoplasm of endometrium,0,ours,200,1,1,37016124,0.7931,100,1.168
+C0283,C,typo,Primray malignant clear cell neoplasm of endometrium,0,pantheon,200,1,1,37016124,0.9590,100,0.276
+C0284,C,typo,Palin X-ray of pelvis,0,ours,200,1,1,37016875,0.7932,100,1.141
+C0284,C,typo,Palin X-ray of pelvis,0,pantheon,200,1,1,37016875,0.7851,100,0.293
+C0285,C,typo,Surgical proedure,0,ours,200,2,1,3025972,0.7914,100,1.442
+C0285,C,typo,Surgical proedure,0,pantheon,200,1,1,4301351,0.9361,100,0.288
+C0286,C,typo,Plain X-ray of bilateral shouldres,0,ours,200,1,1,37207208,0.8500,100,1.064
+C0286,C,typo,Plain X-ray of bilateral shouldres,0,pantheon,200,1,1,37207208,0.9539,100,0.319
+C0287,C,typo,Fat pad syndorme,0,ours,200,1,1,4029277,0.8625,100,1.203
+C0287,C,typo,Fat pad syndorme,0,pantheon,200,1,1,4029277,0.9255,100,0.293
+C0288,C,typo,Multiple superficial injries of hand,0,ours,200,1,1,37116506,0.8663,100,1.463
+C0288,C,typo,Multiple superficial injries of hand,0,pantheon,200,1,1,37116506,0.9795,100,0.273
+C0289,C,typo,Destruction of lesion of intarcranial vessel,0,ours,200,1,1,4045954,0.8938,100,1.176
+C0289,C,typo,Destruction of lesion of intarcranial vessel,0,pantheon,200,1,1,4045954,0.9691,100,0.319
+C0290,C,typo,Excision of hydrcele,0,ours,200,1,1,4342021,0.8105,100,1.112
+C0290,C,typo,Excision of hydrcele,0,pantheon,200,1,1,4171196,0.9164,100,0.291
+C0291,C,typo,Neoplsm of body of pancreas,0,ours,200,1,1,4130521,0.8414,100,1.199
+C0291,C,typo,Neoplsm of body of pancreas,0,pantheon,200,1,1,4130521,0.9275,100,0.288
+C0292,C,typo,Injury of cervical nreve roots,0,ours,200,1,1,138612,0.8583,100,1.181
+C0292,C,typo,Injury of cervical nreve roots,0,pantheon,200,1,1,138612,0.9406,100,0.907
+C0293,C,typo,Maignant neoplasm of bone of lower limb,0,ours,200,2,1,42709755,0.8291,94,1.321
+C0293,C,typo,Maignant neoplasm of bone of lower limb,0,pantheon,200,1,1,4162138,0.8807,100,0.289
+C0294,C,typo,Fall from ldder,0,ours,200,1,1,432803,0.8123,59,1.575
+C0294,C,typo,Fall from ldder,0,pantheon,200,1,1,432803,0.8941,100,0.273
+C0295,C,typo,Memory impairment sceren,0,ours,200,1,1,36684971,0.8256,97,1.035
+C0295,C,typo,Memory impairment sceren,0,pantheon,200,1,1,36684971,0.8375,100,0.280
+C0296,C,typo,Prostate finidng,0,ours,200,1,1,4093344,0.8577,100,1.247
+C0296,C,typo,Prostate finidng,0,pantheon,200,1,1,4093344,0.9106,100,0.308
+C0297,C,typo,Malignnat melanoma of neck,0,ours,200,1,1,4095593,0.8252,100,1.491
+C0297,C,typo,Malignnat melanoma of neck,0,pantheon,200,1,1,4095593,0.9666,100,0.269
+C0298,C,typo,Rpeair of inguinal hernia,0,ours,200,3,1,21499019,0.7995,97,1.427
+C0298,C,typo,Rpeair of inguinal hernia,0,pantheon,200,1,1,4173649,0.9350,100,0.304
+C0299,C,typo,Heterozygous hmoglobinopathy,0,ours,200,1,1,4047524,0.8246,100,1.751
+C0299,C,typo,Heterozygous hmoglobinopathy,0,pantheon,200,1,1,4047524,0.9150,100,1.506
+C0300,C,typo,Educatinal problem,0,ours,200,1,1,4268546,0.8732,100,1.188
+C0300,C,typo,Educatinal problem,0,pantheon,200,1,1,4268546,0.9048,100,0.295
+C0301,C,typo,Juvenile osteochondrsois of spine,0,ours,200,1,1,433565,0.8400,67,1.460
+C0301,C,typo,Juvenile osteochondrsois of spine,0,pantheon,200,1,1,433565,0.9312,100,0.313
+C0302,C,typo,Finding related to ability to pass urne,0,ours,200,1,1,4182138,0.8080,100,1.705
+C0302,C,typo,Finding related to ability to pass urne,0,pantheon,200,1,1,4182138,0.7358,100,0.310
+C0303,C,typo,Neurondocrine neoplasm of lung,0,ours,200,1,1,45769033,0.8020,100,1.611
+C0303,C,typo,Neurondocrine neoplasm of lung,0,pantheon,200,1,1,45769033,0.9108,100,0.280
+C0304,C,typo,Traumatic lesion during dlivery,0,ours,200,1,1,439093,0.8544,86,1.277
+C0304,C,typo,Traumatic lesion during dlivery,0,pantheon,200,1,1,439093,0.9613,100,0.267
+C0305,C,typo,Multiple superficial injries of lower leg,0,ours,200,1,1,4052655,0.8712,97,1.220
+C0305,C,typo,Multiple superficial injries of lower leg,0,pantheon,200,1,1,4052655,0.9790,100,0.280
+C0306,C,typo,Total gastrectomy and anastomosis of esophagus to transposed jjeunum,0,ours,200,1,1,4070373,0.8434,100,1.249
+C0306,C,typo,Total gastrectomy and anastomosis of esophagus to transposed jjeunum,0,pantheon,200,1,1,4070373,0.9737,100,0.608
+C0307,C,typo,Chronic gastric ulcer with heomrrhage,0,ours,200,1,1,4211001,0.8336,91,1.488
+C0307,C,typo,Chronic gastric ulcer with heomrrhage,0,pantheon,200,1,1,4211001,0.9563,100,0.316
+C0308,C,typo,Decreased lactaton,0,ours,200,1,1,4062551,0.8275,92,1.345
+C0308,C,typo,Decreased lactaton,0,pantheon,200,1,1,4062551,0.8762,100,0.312
+C0309,C,typo,Alopecia ttoalis,0,ours,200,1,1,4056343,0.8197,99,1.407
+C0309,C,typo,Alopecia ttoalis,0,pantheon,200,1,1,4056343,0.7717,100,0.313
+C0310,C,typo,Actue cerebral ischemia,0,ours,200,1,1,42535227,0.7920,100,1.229
+C0310,C,typo,Actue cerebral ischemia,0,pantheon,200,1,1,42535227,0.8117,100,0.282
+C0311,C,typo,Myocrdial disease,0,ours,200,1,1,4239975,0.8102,100,1.266
+C0311,C,typo,Myocrdial disease,0,pantheon,200,1,1,4239975,0.9191,100,0.250
+C0312,C,typo,Duodnal ulcer with perforation,0,ours,200,1,1,4229614,0.8131,84,0.967
+C0312,C,typo,Duodnal ulcer with perforation,0,pantheon,200,1,1,4229614,0.9335,100,0.306
+C0313,C,typo,Disorder of skin appnedage,0,ours,200,1,1,4033853,0.8752,79,1.250
+C0313,C,typo,Disorder of skin appnedage,0,pantheon,200,1,1,4033853,0.9629,100,0.284
+C0314,C,typo,Family history of nerological disorder,0,ours,200,1,1,4178537,0.8558,76,1.614
+C0314,C,typo,Family history of nerological disorder,0,pantheon,200,1,1,4178537,0.9700,100,0.291
+C0315,C,typo,Dsiorder of vein,0,ours,200,1,1,4234997,0.8399,97,1.535
+C0315,C,typo,Dsiorder of vein,0,pantheon,200,1,1,4234997,0.9281,100,0.285
+C0316,C,typo,Malignant noeplasm of soft tissue of abdomen,0,ours,200,1,1,4179094,0.8380,100,1.207
+C0316,C,typo,Malignant noeplasm of soft tissue of abdomen,0,pantheon,200,1,1,4179094,0.9510,100,0.259
+C0317,C,typo,Computerized Tomography (CT Scan) of Colon using Other Contrsat,0,ours,200,3,1,2881535,0.8583,100,1.056
+C0317,C,typo,Computerized Tomography (CT Scan) of Colon using Other Contrsat,0,pantheon,200,1,1,2787160,0.9848,100,0.276
+C0318,C,typo,Glandular tulareima,0,ours,200,1,1,4071698,0.8400,74,1.223
+C0318,C,typo,Glandular tulareima,0,pantheon,200,1,1,4071698,0.8109,100,0.306
+C0319,C,typo,Digoxin [Moles/volume] in Serum or Plsama,0,ours,200,1,1,3027456,0.8515,100,1.834
+C0319,C,typo,Digoxin [Moles/volume] in Serum or Plsama,0,pantheon,200,1,1,3027456,0.9736,100,0.283
+C0320,C,typo,Compliaction associated with dialysis catheter,0,ours,200,1,1,43021247,0.8433,100,1.219
+C0320,C,typo,Compliaction associated with dialysis catheter,0,pantheon,200,1,1,43021247,0.9669,100,0.249
+C0321,C,typo,Disorder of diahpragm,0,ours,200,1,1,196724,0.8657,96,1.409
+C0321,C,typo,Disorder of diahpragm,0,pantheon,200,1,1,196724,0.9404,100,0.249
+C0322,C,typo,Shnut procedure into pleura,0,ours,200,1,1,4090911,0.8120,100,1.523
+C0322,C,typo,Shnut procedure into pleura,0,pantheon,200,1,1,4090911,0.7677,100,0.268
+C0323,C,typo,Globulin bleow reference range,0,ours,200,1,1,4051216,0.8530,100,1.261
+C0323,C,typo,Globulin bleow reference range,0,pantheon,200,1,1,4051216,0.9512,100,0.267
+C0324,C,typo,CT of pelvis for radiothrapy planning,0,ours,200,1,1,4332503,0.8508,97,1.257
+C0324,C,typo,CT of pelvis for radiothrapy planning,0,pantheon,200,1,1,4332503,0.9885,100,0.292
+C0325,C,typo,Complete axillary lymphadenetomy,0,ours,200,1,1,4194967,0.8090,100,1.134
+C0325,C,typo,Complete axillary lymphadenetomy,0,pantheon,200,1,1,4194967,0.9740,100,0.273
+C0326,C,typo,Abnormal chromosomal and genetic finding on antenatal screneing of mother,0,ours,200,1,1,4064724,0.8415,88,1.241
+C0326,C,typo,Abnormal chromosomal and genetic finding on antenatal screneing of mother,0,pantheon,200,1,1,4064724,0.9767,100,0.300
+C0327,C,typo,Inefctious disorder of the peripheral nervous system,0,ours,200,1,1,4107729,0.8606,99,1.130
+C0327,C,typo,Inefctious disorder of the peripheral nervous system,0,pantheon,200,1,1,4107729,0.9451,100,0.301
+C0328,C,typo,Behcet's synrdome,0,ours,200,1,1,436642,0.7886,64,1.179
+C0328,C,typo,Behcet's synrdome,0,pantheon,200,1,1,45879279,0.9353,100,0.275
+C0329,C,typo,Remoal of wart,0,ours,200,1,1,4123445,0.7955,70,1.379
+C0329,C,typo,Remoal of wart,0,pantheon,200,1,1,4123445,0.9497,100,0.274
+C0330,C,typo,Disorer of pericardium,0,ours,200,1,1,318772,0.8297,99,1.100
+C0330,C,typo,Disorer of pericardium,0,pantheon,200,1,1,318772,0.9243,100,0.287
+C0331,C,typo,Procedure on artrey,0,ours,200,1,1,4042677,0.8044,100,1.230
+C0331,C,typo,Procedure on artrey,0,pantheon,200,1,1,4042677,0.7367,100,0.258
+C0332,C,typo,Fatigue druing pregnancy,0,ours,200,1,1,4230221,0.8090,80,1.206
+C0332,C,typo,Fatigue druing pregnancy,0,pantheon,200,1,1,4230221,0.9635,100,0.309
+C0333,C,typo,Ceruloplasmin [Mass/volume] in Serum or Plamsa,0,ours,200,1,1,3022756,0.8491,100,1.149
+C0333,C,typo,Ceruloplasmin [Mass/volume] in Serum or Plamsa,0,pantheon,200,1,1,3022756,0.9868,100,0.290
+C0334,C,typo,Scaning of sentinel lymph node,0,ours,200,1,1,4180938,0.8409,100,0.883
+C0334,C,typo,Scaning of sentinel lymph node,0,pantheon,200,1,1,4180938,0.9717,100,0.265
+C0335,C,typo,Rigid brnchoscopy,0,ours,200,1,1,4262301,0.7952,82,1.455
+C0335,C,typo,Rigid brnchoscopy,0,pantheon,200,1,1,4262301,0.9403,100,0.341
+C0336,C,typo,Delivery by emergency cesarean setion,0,ours,200,1,1,4066112,0.8193,76,1.136
+C0336,C,typo,Delivery by emergency cesarean setion,0,pantheon,200,1,1,4066112,0.9405,100,0.285
+C0337,C,typo,Gint cell arteritis,0,ours,200,2,1,314659,0.7842,87,1.167
+C0337,C,typo,Gint cell arteritis,0,pantheon,200,1,1,314963,0.7887,100,0.326
+C0338,C,typo,Late effetcs of assault,0,ours,200,1,1,4054807,0.8955,67,1.575
+C0338,C,typo,Late effetcs of assault,0,pantheon,200,1,1,4054807,0.9510,100,0.289
+C0339,C,typo,Malignant nepolasm of long bone of lower limb,0,ours,200,1,1,42709755,0.8375,100,1.013
+C0339,C,typo,Malignant nepolasm of long bone of lower limb,0,pantheon,200,1,1,42709755,0.9540,100,0.271
+C0340,C,typo,Procedure on bone of sklul,0,ours,200,1,1,4042653,0.8876,100,1.574
+C0340,C,typo,Procedure on bone of sklul,0,pantheon,200,1,1,4042653,0.9450,100,0.306
+C0341,C,typo,Endoscopic ultrasonography of rertoperitoneum,0,ours,200,1,1,40486699,0.8566,100,1.072
+C0341,C,typo,Endoscopic ultrasonography of rertoperitoneum,0,pantheon,200,1,1,40486699,0.9149,100,0.238
+C0342,C,typo,Disorder of left upper extreimty,0,ours,200,1,1,764154,0.8719,100,1.158
+C0342,C,typo,Disorder of left upper extreimty,0,pantheon,200,1,1,764154,0.9646,100,0.246
+C0343,C,typo,Coma due to diabtees mellitus,0,ours,200,1,1,443735,0.8014,62,1.134
+C0343,C,typo,Coma due to diabtees mellitus,0,pantheon,200,1,1,443735,0.9550,100,0.319
+C0344,C,typo,Finding of anlke region,0,ours,200,1,1,4023577,0.7905,100,1.747
+C0344,C,typo,Finding of anlke region,0,pantheon,200,1,1,4023577,0.7811,100,0.298
+C0345,C,typo,Diosrder excluded,0,ours,200,1,1,4199812,0.8368,100,1.433
+C0345,C,typo,Diosrder excluded,0,pantheon,200,1,1,4199812,0.7765,100,0.283
+C0346,C,typo,Procedure on carotid atrery using imaging guidance,0,ours,200,1,1,4207285,0.8798,100,1.559
+C0346,C,typo,Procedure on carotid atrery using imaging guidance,0,pantheon,200,1,1,4207285,0.9812,100,0.242
+C0347,C,typo,Acute intravascular thrombotic microangiopthy,0,ours,200,1,1,606421,0.8377,100,1.485
+C0347,C,typo,Acute intravascular thrombotic microangiopthy,0,pantheon,200,1,1,606421,0.9728,100,0.256
+C0348,C,typo,Measurement and Monitoring @ Physiological Systems @ Measurement @ Uirnary,0,ours,200,1,1,2853938,0.8995,100,1.649
+C0348,C,typo,Measurement and Monitoring @ Physiological Systems @ Measurement @ Uirnary,0,pantheon,200,1,1,2853938,0.9736,100,0.312
+C0349,C,typo,Accidental physical contcat,0,ours,200,1,1,440279,0.8762,100,1.289
+C0349,C,typo,Accidental physical contcat,0,pantheon,200,1,1,440279,0.9162,100,0.309
+C0350,C,typo,Exision of vein,0,ours,200,1,1,4246197,0.8476,100,1.665
+C0350,C,typo,Exision of vein,0,pantheon,200,1,1,4246197,0.9756,100,0.265
+C0351,C,typo,Squamous cell cacinoma of lateral wall of oropharynx,0,ours,200,1,1,37165426,0.8524,100,1.746
+C0351,C,typo,Squamous cell cacinoma of lateral wall of oropharynx,0,pantheon,200,1,1,37165426,0.9677,100,0.280
+C0352,C,typo,Closure of fistula of cerebrospinal fulid,0,ours,200,1,1,4127779,0.8621,100,1.369
+C0352,C,typo,Closure of fistula of cerebrospinal fulid,0,pantheon,200,1,1,4125097,0.9793,100,0.306
+C0353,C,typo,Benign nepolasm of parotid gland,0,ours,200,1,1,4242814,0.8220,100,1.396
+C0353,C,typo,Benign nepolasm of parotid gland,0,pantheon,200,1,1,4242814,0.9007,100,0.286
+C0354,C,typo,Metbolic dysfunction-associated steatotic liver disease,0,ours,200,1,1,37164766,0.8200,96,1.380
+C0354,C,typo,Metbolic dysfunction-associated steatotic liver disease,0,pantheon,200,1,1,37164766,0.9607,100,0.245
+C0355,C,typo,Dilation of urthra,0,ours,200,1,1,37163120,0.8216,100,1.730
+C0355,C,typo,Dilation of urthra,0,pantheon,200,2,1,37163120,0.9401,100,0.498
+C0356,C,typo,Neoplasm of uncertain behavior of endcrine gland,0,ours,200,1,1,140357,0.8721,88,1.625
+C0356,C,typo,Neoplasm of uncertain behavior of endcrine gland,0,pantheon,200,1,1,140357,0.9784,100,0.332
+C0357,C,typo,Self-administered poisning,0,ours,200,1,1,4181216,0.8463,100,1.861
+C0357,C,typo,Self-administered poisning,0,pantheon,200,1,1,4181216,0.9521,100,0.246
+C0358,C,typo,Arthroplasty of hand with jiont prosthesis,0,ours,200,1,1,4204385,0.8218,87,1.154
+C0358,C,typo,Arthroplasty of hand with jiont prosthesis,0,pantheon,200,1,1,4204385,0.9466,100,0.317
+C0359,C,word_order,column Vertebral excision,0,ours,200,1,1,4027406,0.8445,100,1.441
+C0359,C,word_order,column Vertebral excision,0,pantheon,200,1,1,4027406,0.8310,100,0.280
+C0360,C,word_order,visceral Chronic pain,0,ours,200,1,1,42537749,0.8314,100,1.341
+C0360,C,word_order,visceral Chronic pain,0,pantheon,200,1,1,42537749,0.9060,100,0.307
+C0361,C,word_order,test Laboratory,0,ours,200,2,1,42530833,0.7683,100,1.388
+C0361,C,word_order,test Laboratory,0,pantheon,200,1,1,4034850,1.0000,100,0.304
+C0362,C,word_order,endometrium Carcinoma in situ,0,ours,200,1,1,4241777,0.8269,100,1.325
+C0362,C,word_order,endometrium Carcinoma in situ,0,pantheon,200,1,1,4241777,0.8656,100,0.455
+C0363,C,word_order,Gastrointestinal finding tract,0,ours,200,1,1,4304916,0.8612,100,1.426
+C0363,C,word_order,Gastrointestinal finding tract,0,pantheon,200,1,1,4304916,0.9412,100,0.273
+C0364,C,word_order,pressure injury Excision,0,ours,200,1,1,4198857,0.8658,84,1.402
+C0364,C,word_order,pressure injury Excision,0,pantheon,200,1,1,4198857,0.8484,100,0.269
+C0365,C,word_order,external ear Injury,0,ours,200,1,1,4110759,0.8365,100,1.064
+C0365,C,word_order,external ear Injury,0,pantheon,200,1,1,4110759,0.8678,100,0.290
+C0366,C,word_order,endocrine disorder Osteoporosis,0,ours,200,1,1,1245003,0.8464,99,1.073
+C0366,C,word_order,endocrine disorder Osteoporosis,0,pantheon,200,1,1,1245003,0.8843,100,0.333
+C0367,C,word_order,scapula Osteoplasty,0,ours,200,1,1,4170362,0.8483,100,1.310
+C0367,C,word_order,scapula Osteoplasty,0,pantheon,200,1,1,4170362,0.9088,100,0.602
+C0368,C,word_order,phlebectasia Congenital,0,ours,200,1,1,4035494,0.8609,100,1.442
+C0368,C,word_order,phlebectasia Congenital,0,pantheon,200,1,1,4035494,0.8817,100,0.331
+C0369,C,word_order,on Procedure oral cavity,0,ours,200,1,1,4043179,0.8548,100,1.180
+C0369,C,word_order,on Procedure oral cavity,0,pantheon,200,1,1,4043179,0.9262,100,0.244
+C0370,C,word_order,vulva Primary malignant neoplasm,0,ours,200,1,1,195197,0.8126,100,1.110
+C0370,C,word_order,vulva Primary malignant neoplasm,0,pantheon,200,1,1,195197,0.8529,100,0.287
+C0371,C,word_order,rhinoplasty Open,0,ours,200,1,1,4048313,0.7973,100,1.096
+C0371,C,word_order,rhinoplasty Open,0,pantheon,200,1,1,4048313,0.8509,100,0.298
+C0372,C,word_order,opioid Episodic dependence,0,ours,200,1,1,440379,0.8566,72,1.316
+C0372,C,word_order,opioid Episodic dependence,0,pantheon,200,1,1,440379,0.9182,100,0.290
+C0373,C,word_order,exposure Occupational to radiation,0,ours,200,1,1,42535209,0.8116,84,1.236
+C0373,C,word_order,exposure Occupational to radiation,0,pantheon,200,1,1,42535209,0.9133,100,0.350
+C0374,C,word_order,hypogammaglobulinemia Congenital,0,ours,200,1,1,433173,0.8110,82,1.186
+C0374,C,word_order,hypogammaglobulinemia Congenital,0,pantheon,200,1,1,433173,0.8804,100,0.263
+C0375,C,word_order,Seen by physician specialist,0,ours,200,1,1,45771480,0.8574,100,1.568
+C0375,C,word_order,Seen by physician specialist,0,pantheon,200,1,1,45771480,0.9664,100,0.286
+C0376,C,word_order,vagina Disorder,0,ours,200,1,1,193254,0.8328,95,1.262
+C0376,C,word_order,vagina Disorder,0,pantheon,200,1,1,193254,0.9038,100,0.347
+C0377,C,word_order,ciliary body Neoplasm,0,ours,200,1,1,4130663,0.8299,100,1.223
+C0377,C,word_order,ciliary body Neoplasm,0,pantheon,200,1,1,4130663,0.8680,100,0.294
+C0378,C,word_order,genital tract laceration Repair,0,ours,200,1,1,4163766,0.8495,100,1.121
+C0378,C,word_order,genital tract laceration Repair,0,pantheon,200,1,1,4156596,0.9175,100,0.314
+C0379,C,word_order,procedure Neurological complication,0,ours,200,1,1,4176959,0.8687,96,1.133
+C0379,C,word_order,procedure Neurological complication,0,pantheon,200,2,1,37110545,0.8056,100,0.334
+C0380,C,word_order,obesity Morbid,0,ours,200,1,1,434005,0.7882,89,1.447
+C0380,C,word_order,obesity Morbid,0,pantheon,200,1,1,434005,0.9034,100,0.341
+C0381,C,word_order,upper limb Deformity,0,ours,200,1,1,4186162,0.8470,100,0.967
+C0381,C,word_order,upper limb Deformity,0,pantheon,200,1,1,4186162,0.8946,100,0.287
+C0382,C,word_order,Facial finding sinus,0,ours,200,1,1,4158326,0.8810,100,0.936
+C0382,C,word_order,Facial finding sinus,0,pantheon,200,1,1,4158326,0.9338,100,0.553
+C0383,C,word_order,anal canal Neoplasm,0,ours,200,1,1,4131618,0.8207,100,1.091
+C0383,C,word_order,anal canal Neoplasm,0,pantheon,200,1,1,4131618,1.0000,100,0.277
+C0384,C,word_order,hypoplasia Enamel,0,ours,200,1,1,4159157,0.8055,79,1.168
+C0384,C,word_order,hypoplasia Enamel,0,pantheon,200,1,1,4131814,0.8465,100,0.288
+C0385,C,word_order,skin Mammoplasty with full thickness graft,0,ours,200,1,1,4211972,0.8326,100,1.384
+C0385,C,word_order,skin Mammoplasty with full thickness graft,0,pantheon,200,1,1,4211972,0.9408,100,0.264
+C0386,C,word_order,"upper-outer quadrant of breast Intraductal carcinoma, noninfiltrating, NOS,",0,ours,200,1,1,44502954,0.8523,100,1.010
+C0386,C,word_order,"upper-outer quadrant of breast Intraductal carcinoma, noninfiltrating, NOS,",0,pantheon,200,1,1,44502954,0.9265,100,0.273
+C0387,C,word_order,diabetes mellitus Neuropathy,0,ours,200,1,1,4044391,0.7907,72,1.153
+C0387,C,word_order,diabetes mellitus Neuropathy,0,pantheon,200,1,1,4044391,0.8271,100,0.255
+C0388,C,word_order,joint of spine Disorder,0,ours,200,1,1,4157453,0.8536,100,1.120
+C0388,C,word_order,joint of spine Disorder,0,pantheon,200,1,1,4157453,0.8730,100,0.380
+C0389,C,word_order,injury Ligament,0,ours,200,1,1,4136694,0.8382,100,1.323
+C0389,C,word_order,injury Ligament,0,pantheon,200,1,1,4136694,0.8744,100,0.272
+C0390,C,word_order,gestationis Herpes,0,ours,200,1,1,43530950,0.8189,88,1.477
+C0390,C,word_order,gestationis Herpes,0,pantheon,200,1,1,4311256,0.8431,100,0.300
+C0391,C,word_order,iridocorneal angle Disorder,0,ours,200,1,1,42538660,0.8433,100,1.197
+C0391,C,word_order,iridocorneal angle Disorder,0,pantheon,200,1,1,42538660,0.9252,100,0.293
+C0392,C,word_order,finding Nail,0,ours,200,2,1,3012259,0.8501,100,1.228
+C0392,C,word_order,finding Nail,0,pantheon,200,1,1,4083311,0.8339,100,0.290
+C0393,C,word_order,carcinoma Neuroendocrine,0,ours,200,1,1,1242310,0.8674,100,1.163
+C0393,C,word_order,carcinoma Neuroendocrine,0,pantheon,200,1,1,21498570,0.9052,100,0.300
+C0394,C,word_order,breast Phyllodes tumor,0,ours,200,1,1,37016850,0.7817,100,0.882
+C0394,C,word_order,breast Phyllodes tumor,0,pantheon,200,1,1,37016850,0.8759,100,0.300
+C0395,C,word_order,nerve sheath origin Neoplasm,0,ours,200,1,1,4291594,0.8283,100,1.573
+C0395,C,word_order,nerve sheath origin Neoplasm,0,pantheon,200,1,1,4291594,0.8250,100,0.298
+C0396,C,word_order,lesion Supraglottic,0,ours,200,1,1,4103327,0.8619,100,1.142
+C0396,C,word_order,lesion Supraglottic,0,pantheon,200,1,1,4103327,0.9067,100,0.261
+C0397,C,word_order,skin Bacterial infection,0,ours,200,1,1,4029803,0.8279,100,1.317
+C0397,C,word_order,skin Bacterial infection,0,pantheon,200,1,1,4029803,1.0000,100,0.308
+C0398,C,word_order,contrast Fluoroscopic cholangiography,0,ours,200,1,1,46273957,0.8309,100,1.648
+C0398,C,word_order,contrast Fluoroscopic cholangiography,0,pantheon,200,1,1,46273957,0.8994,100,0.309
+C0399,C,word_order,orthosis Provision,0,ours,200,1,1,4036582,0.8384,100,1.172
+C0399,C,word_order,orthosis Provision,0,pantheon,200,1,1,4036582,0.8825,100,0.256
+C0400,C,word_order,procedure Precautionary,0,ours,200,1,1,4305273,0.8747,100,1.646
+C0400,C,word_order,procedure Precautionary,0,pantheon,200,1,1,4305273,0.7699,100,0.295
+C0401,C,word_order,childhood Disturbed,0,ours,200,1,1,4052774,0.8509,75,1.315
+C0401,C,word_order,childhood Disturbed,0,pantheon,200,1,1,4052774,0.8574,100,0.305
+C0402,C,word_order,Central system nervous complication,0,ours,200,1,1,373087,0.8827,78,1.071
+C0402,C,word_order,Central system nervous complication,0,pantheon,200,1,1,373087,0.8930,100,0.309
+C0403,C,word_order,lesion of urinary bladder Cystoscopic removal,0,ours,200,1,1,4296683,0.8383,80,1.246
+C0403,C,word_order,lesion of urinary bladder Cystoscopic removal,0,pantheon,200,1,1,4296683,0.9030,100,0.273
+C0404,C,word_order,conjunctiva Resection,0,ours,200,1,1,4224713,0.8503,100,1.262
+C0404,C,word_order,conjunctiva Resection,0,pantheon,200,1,1,4224713,0.9220,100,0.320
+C0405,C,word_order,skin of trunk Neoplasm,0,ours,200,1,1,4054739,0.8465,93,1.154
+C0405,C,word_order,skin of trunk Neoplasm,0,pantheon,200,1,1,4054739,0.8395,100,0.311
+C0406,C,word_order,body of penis Primary malignant neoplasm,0,ours,200,1,1,79749,0.8340,100,0.991
+C0406,C,word_order,body of penis Primary malignant neoplasm,0,pantheon,200,1,1,4091481,0.8687,100,0.314
+C0407,C,word_order,to Attention hearing aid,0,ours,200,1,1,4129665,0.8509,100,1.124
+C0407,C,word_order,to Attention hearing aid,0,pantheon,200,1,1,4129665,0.8868,100,0.288
+C0408,C,word_order,abdomen Examination,0,ours,200,1,1,4075966,0.8108,61,1.489
+C0408,C,word_order,abdomen Examination,0,pantheon,200,1,1,4075966,0.8885,100,0.442
+C0409,C,word_order,limb regions CT,0,ours,200,1,1,4124244,0.8636,100,1.275
+C0409,C,word_order,limb regions CT,0,pantheon,200,1,1,4124244,0.8845,100,0.316
+C0410,C,word_order,Capillary blood Calcium [Moles/volume],0,ours,200,1,1,3034988,0.8699,100,1.694
+C0410,C,word_order,Capillary blood Calcium [Moles/volume],0,pantheon,200,1,1,3034988,0.8858,100,0.273
+C0411,C,word_order,lens YAG laser capsulotomy,0,ours,200,1,1,4067123,0.8230,100,1.245
+C0411,C,word_order,lens YAG laser capsulotomy,0,pantheon,200,1,1,4067123,0.9267,100,0.257
+C0412,C,word_order,fracture of ankle Closed reduction,0,ours,200,1,1,4077778,0.8143,100,1.693
+C0412,C,word_order,fracture of ankle Closed reduction,0,pantheon,200,1,1,4077778,0.8946,100,0.306
+C0413,C,word_order,Drug-induced cholestasis intrahepatic,0,ours,200,1,1,4327030,0.8160,100,1.250
+C0413,C,word_order,Drug-induced cholestasis intrahepatic,0,pantheon,200,1,1,4327030,0.9282,100,0.306
+C0414,C,word_order,high risk pregnancy for social problem Supervision,0,ours,200,1,1,45765732,0.8939,71,1.215
+C0414,C,word_order,high risk pregnancy for social problem Supervision,0,pantheon,200,1,1,45765732,0.9171,100,0.519
+C0415,C,word_order,Anal operation fistula,0,ours,200,1,1,4166294,0.8216,97,1.266
+C0415,C,word_order,Anal operation fistula,0,pantheon,200,8,1,42596146,0.9008,100,0.286
+C0416,C,word_order,cecum Adenocarcinoma in villous adenoma,0,ours,200,1,1,44501728,0.8578,100,1.166
+C0416,C,word_order,cecum Adenocarcinoma in villous adenoma,0,pantheon,200,1,1,44501728,0.9102,100,0.246
+C0417,C,word_order,disorder Somatization,0,ours,200,1,1,441545,0.7779,79,1.040
+C0417,C,word_order,disorder Somatization,0,pantheon,200,1,1,441545,0.8842,100,0.316
+C0418,C,word_order,tooth pulp Exposure,0,ours,200,1,1,4152596,0.8214,100,1.161
+C0418,C,word_order,tooth pulp Exposure,0,pantheon,200,1,1,4152596,0.9090,100,0.300
+C0419,C,word_order,small intestine Bypass,0,ours,200,1,1,4125173,0.8296,100,1.503
+C0419,C,word_order,small intestine Bypass,0,pantheon,200,1,1,4125173,0.8573,100,0.292
+C0420,C,word_order,central nervous system Cyst,0,ours,200,1,1,4082164,0.8250,100,0.872
+C0420,C,word_order,central nervous system Cyst,0,pantheon,200,1,1,4082164,1.0000,100,0.245
+C0421,C,word_order,adductor muscle of thigh Injury,0,ours,200,1,1,37111396,0.8403,100,1.045
+C0421,C,word_order,adductor muscle of thigh Injury,0,pantheon,200,1,1,37111396,0.8967,100,0.293
+C0422,C,word_order,renal Chronic failure,0,ours,200,1,1,192359,0.8015,95,1.390
+C0422,C,word_order,renal Chronic failure,0,pantheon,200,2,1,192359,0.8611,100,0.260
+C0423,C,word_order,Ear Magnetic Resonance Imaging (MRI),0,ours,200,3,1,2854592,0.8372,100,1.433
+C0423,C,word_order,Ear Magnetic Resonance Imaging (MRI),0,pantheon,200,1,1,2787640,0.8335,100,0.317
+C0424,C,word_order,Pulsed dye laser to therapy skin,0,ours,200,1,1,45768779,0.8353,100,1.155
+C0424,C,word_order,Pulsed dye laser to therapy skin,0,pantheon,200,1,1,45768779,0.9711,100,0.302
+C0425,C,word_order,Medical unavailable care,0,ours,200,1,1,4145781,0.8008,100,1.200
+C0425,C,word_order,Medical unavailable care,0,pantheon,200,1,1,4145781,0.8163,100,0.298
+C0426,C,word_order,supraventricular Paroxysmal tachycardia,0,ours,200,1,1,317893,0.7720,91,1.243
+C0426,C,word_order,supraventricular Paroxysmal tachycardia,0,pantheon,200,1,1,317893,0.8828,100,0.299
+C0427,C,word_order,coronary artery Intravascular ultrasound,0,ours,200,1,1,4151632,0.8227,100,1.338
+C0427,C,word_order,coronary artery Intravascular ultrasound,0,pantheon,200,1,1,4151632,0.8968,100,0.319
+C0428,C,word_order,History physical AND examination,0,ours,200,1,1,4268628,0.8371,100,1.290
+C0428,C,word_order,History physical AND examination,0,pantheon,200,1,1,4268628,0.9060,100,0.279
+C0429,C,word_order,Abdominal operation cavity,0,ours,200,1,1,4304932,0.8556,100,1.058
+C0429,C,word_order,Abdominal operation cavity,0,pantheon,200,1,1,4304932,0.9158,100,0.327
+C0430,C,word_order,Mechanical heart replacement valve,0,ours,200,1,1,44783274,0.7860,100,1.327
+C0430,C,word_order,Mechanical heart replacement valve,0,pantheon,200,1,1,44783274,0.9401,100,0.323
+C0431,C,word_order,therapy Rehabilitation,0,ours,200,1,1,4180248,0.8058,100,1.295
+C0431,C,word_order,therapy Rehabilitation,0,pantheon,200,1,1,38004468,0.8674,100,0.327
+C0432,C,word_order,carbon monoxide Toxic effect,0,ours,200,1,1,440268,0.8224,100,1.362
+C0432,C,word_order,carbon monoxide Toxic effect,0,pantheon,200,1,1,440268,0.8904,100,0.311
+C0433,C,word_order,External canal auditory operation,0,ours,200,1,1,4336143,0.8373,97,1.137
+C0433,C,word_order,External canal auditory operation,0,pantheon,200,1,1,4336143,0.9028,100,0.367
+C0434,C,word_order,standard) Mild protein-calorie malnutrition (weight for age 75-89 percent,0,ours,200,1,1,4096196,0.8790,100,1.331
+C0434,C,word_order,standard) Mild protein-calorie malnutrition (weight for age 75-89 percent,0,pantheon,200,1,1,4096196,0.9376,100,0.284
+C0435,C,word_order,finding Hearing,0,ours,200,1,1,4038501,0.8497,100,1.201
+C0435,C,word_order,finding Hearing,0,pantheon,200,1,1,4038501,0.7584,100,0.262
+C0436,C,word_order,muscle(s) and tendon(s) of anterior muscle group at lower leg level Injury,0,ours,200,1,1,4062390,0.8649,100,1.122
+C0436,C,word_order,muscle(s) and tendon(s) of anterior muscle group at lower leg level Injury,0,pantheon,200,1,1,4062390,0.9186,100,0.294
+C0437,C,word_order,soft tissue of head and/or neck Neoplasm,0,ours,200,1,1,4110858,0.8404,81,1.365
+C0437,C,word_order,soft tissue of head and/or neck Neoplasm,0,pantheon,200,1,1,4110858,0.8526,100,0.259
+C0438,C,word_order,Kidney procedure destructive,0,ours,200,1,1,4030782,0.8817,100,1.122
+C0438,C,word_order,Kidney procedure destructive,0,pantheon,200,1,1,4030782,0.9511,100,0.262
+C0439,C,word_order,Magnetic cholangiopancreatography resonance,0,ours,200,1,1,4194588,0.7978,100,0.977
+C0439,C,word_order,Magnetic cholangiopancreatography resonance,0,pantheon,200,1,1,4194588,0.9337,100,0.337
+C0440,C,word_order,uveal tract Disorder,0,ours,200,1,1,4319474,0.8622,79,1.130
+C0440,C,word_order,uveal tract Disorder,0,pantheon,200,1,1,4319474,0.8746,100,0.311
+C0441,C,word_order,affecting Disease entire cardiovascular system,0,ours,200,1,1,4025194,0.8705,95,1.124
+C0441,C,word_order,affecting Disease entire cardiovascular system,0,pantheon,200,1,1,4025194,0.8758,100,0.265
+C0442,C,word_order,joint and internal fixation Fusion,0,ours,200,1,1,1074094,0.8219,100,1.594
+C0442,C,word_order,joint and internal fixation Fusion,0,pantheon,200,1,1,1074094,0.9169,100,0.415
+C0443,C,word_order,pelvic region Destructive procedure,0,ours,200,1,1,4164450,0.9180,100,1.144
+C0443,C,word_order,pelvic region Destructive procedure,0,pantheon,200,1,1,4164450,0.9205,100,0.559
+C0444,C,word_order,pancreatic duct Incision,0,ours,200,1,1,4123589,0.8548,100,1.335
+C0444,C,word_order,pancreatic duct Incision,0,pantheon,200,1,1,4123589,0.8876,100,0.286
+C0445,C,word_order,D Vitamin deficiency,0,ours,200,3,1,4300955,0.8009,81,0.969
+C0445,C,word_order,D Vitamin deficiency,0,pantheon,200,1,1,436070,0.8887,100,0.312
+C0446,C,word_order,fallopian tube Endoscopic occlusion,0,ours,200,1,1,605167,0.8320,100,1.395
+C0446,C,word_order,fallopian tube Endoscopic occlusion,0,pantheon,200,2,1,4036943,0.8938,100,0.336
+C0447,C,word_order,spinal cord Schwannoma,0,ours,200,1,1,4140155,0.7899,100,0.938
+C0447,C,word_order,spinal cord Schwannoma,0,pantheon,200,1,1,4140155,0.8957,100,0.261
+C0448,C,word_order,to Metastasis cerebral meninges,0,ours,200,1,1,35226099,0.8255,84,1.281
+C0448,C,word_order,to Metastasis cerebral meninges,0,pantheon,200,1,1,35226099,0.8714,100,0.273
+C0449,C,word_order,nervous Feeling,0,ours,200,2,1,45877294,0.8194,77,1.132
+C0449,C,word_order,nervous Feeling,0,pantheon,200,2,1,35810257,0.8828,100,0.302
+C0450,C,word_order,Accidental drowning submersion and,0,ours,200,1,1,436593,0.8033,37,1.782
+C0450,C,word_order,Accidental drowning submersion and,0,pantheon,200,1,1,436593,0.9083,100,0.360
+C0451,C,word_order,uncertain behavior of larynx Neoplasm,0,ours,200,1,1,22274,0.8438,81,1.386
+C0451,C,word_order,uncertain behavior of larynx Neoplasm,0,pantheon,200,1,1,22274,0.7422,100,0.351
+C0452,C,word_order,tendon of upper limb Repair,0,ours,200,1,1,4085089,0.8296,100,1.611
+C0452,C,word_order,tendon of upper limb Repair,0,pantheon,200,1,1,4085089,0.9280,100,0.272
+C0453,C,word_order,interview Psychiatric and evaluation,0,ours,200,1,1,4009095,0.8174,100,1.322
+C0453,C,word_order,interview Psychiatric and evaluation,0,pantheon,200,2,1,2007710,0.8861,100,0.529
+C0454,C,word_order,thyroid Differentiated carcinoma,0,ours,200,2,1,36676291,0.7961,100,1.483
+C0454,C,word_order,thyroid Differentiated carcinoma,0,pantheon,200,1,1,37165558,0.9024,100,0.348
+C0455,C,word_order,upper limb Full thickness burn,0,ours,200,1,1,75709,0.8479,77,1.196
+C0455,C,word_order,upper limb Full thickness burn,0,pantheon,200,1,1,75709,0.8785,100,0.309
+C0456,C,word_order,cardiac ventricle Congenital abnormality,0,ours,200,1,1,36676316,0.8307,100,1.555
+C0456,C,word_order,cardiac ventricle Congenital abnormality,0,pantheon,200,1,1,36676316,0.8967,100,0.291
+C0457,C,word_order,Heart finding valve,0,ours,200,1,1,4116634,0.8397,100,0.835
+C0457,C,word_order,Heart finding valve,0,pantheon,200,2,1,4068271,0.7832,100,0.270
+C0458,C,word_order,"Ear, nose and finding throat",0,ours,200,1,1,4178545,0.8263,90,1.320
+C0458,C,word_order,"Ear, nose and finding throat",0,pantheon,200,1,1,4178545,0.8825,100,0.270
+D0459,D,NCSPfi,Munasarjan osan poisto,1,ours,200,1,1,4106090,1.0000,100,1.703
+D0459,D,NCSPfi,Munasarjan osan poisto,1,pantheon,200,9,1,2110261,0.5502,100,0.325
+D0460,D,ICD10fi,Alkoholin aiheuttaman [toistuvan] haimatulehduksen jälkitila,1,ours,200,1,1,40483827,1.0000,79,1.756
+D0460,D,ICD10fi,Alkoholin aiheuttaman [toistuvan] haimatulehduksen jälkitila,1,pantheon,200,2,1,35624505,0.5761,100,0.286
+D0461,D,NCSPfi,"EKG, pitkäaikaisrekisteröinti, oirejohteinen",1,ours,200,1,1,4091519,1.0000,62,1.516
+D0461,D,NCSPfi,"EKG, pitkäaikaisrekisteröinti, oirejohteinen",1,pantheon,200,,1,45762392,0.6908,100,0.297
+D0462,D,NCSPfi,Muun sisäelimen kudosnäytteen otto UÄ-ohjauksessa,1,ours,200,1,1,4082629,1.0000,91,1.653
+D0462,D,NCSPfi,Muun sisäelimen kudosnäytteen otto UÄ-ohjauksessa,1,pantheon,200,54,1,37163597,0.5964,100,0.271
+D0463,D,NCSPfi,Nenän väliseinän muovausleikkaus,1,ours,200,1,1,4286023,1.0000,86,1.523
+D0463,D,NCSPfi,Nenän väliseinän muovausleikkaus,1,pantheon,200,,1,4212613,0.6958,100,0.109
+D0464,D,NCSPfi,Välikarsinan tähystys,1,ours,200,1,1,4128302,1.0000,100,1.376
+D0464,D,NCSPfi,Välikarsinan tähystys,1,pantheon,200,3,1,45882979,0.4978,100,0.314
+D0465,D,ICD10fi,Akuutti stressireaktio vaikea-asteinen häiriö,1,ours,200,1,1,440083,1.0000,88,1.546
+D0465,D,ICD10fi,Akuutti stressireaktio vaikea-asteinen häiriö,1,pantheon,200,1,1,440083,0.6642,100,0.316
+D0466,D,NCSPfi,Eturauhasen magneettitutkimus,1,ours,200,1,1,4192638,1.0000,69,1.650
+D0466,D,NCSPfi,Eturauhasen magneettitutkimus,1,pantheon,200,1,1,4192638,0.6801,100,0.291
+D0467,D,ICD10fi,Muu kombinoitu hyperlipidemia,1,ours,200,1,1,438720,1.0000,82,1.829
+D0467,D,ICD10fi,Muu kombinoitu hyperlipidemia,1,pantheon,200,1,1,4144529,0.7251,100,0.275
+D0468,D,NCSPfi,Purennan ja hammaskaarten aseman määritys,1,ours,200,1,1,4132497,1.0000,86,1.803
+D0468,D,NCSPfi,Purennan ja hammaskaarten aseman määritys,1,pantheon,200,,1,3045438,0.3821,100,0.112
+D0469,D,NCSPfi,Laskimoon,1,ours,200,1,1,4303434,1.0000,100,2.098
+D0469,D,NCSPfi,Laskimoon,1,pantheon,200,,1,41991625,0.5571,100,0.294
+D0470,D,NCSPfi,Pysyvän tahdistimen elektrodin vaihto laskimotietä,1,ours,200,1,1,4046707,1.0000,99,1.847
+D0470,D,NCSPfi,Pysyvän tahdistimen elektrodin vaihto laskimotietä,1,pantheon,200,2,1,40483670,0.6594,100,0.108
+D0471,D,NCSPfi,"Thoraxin röntgen, yksi projektio",1,ours,200,1,1,4163872,1.0000,97,1.735
+D0471,D,NCSPfi,"Thoraxin röntgen, yksi projektio",1,pantheon,200,2,1,725068,0.6761,100,0.285
+D0472,D,NCSPfi,Kohdun ja sivuelinten ultraäänitutkimus,1,ours,200,1,1,2792541,1.0000,100,1.706
+D0472,D,NCSPfi,Kohdun ja sivuelinten ultraäänitutkimus,1,pantheon,200,9,1,2792543,0.5895,100,0.281
+D0473,D,NCSPfi,Ileokekaalitypistys vatsaontelon tähystyksessä,1,ours,200,1,1,4251314,1.0000,100,1.682
+D0473,D,NCSPfi,Ileokekaalitypistys vatsaontelon tähystyksessä,1,pantheon,200,,1,4083971,0.6087,100,0.112
+D0474,D,NCSPfi,Muun syylän poisto,1,ours,200,1,1,4123445,1.0000,100,1.840
+D0474,D,NCSPfi,Muun syylän poisto,1,pantheon,200,2,1,4147588,0.5674,100,0.285
+D0475,D,NCSPfi,Koepalan otto eturauhasesta,1,ours,200,1,1,4278515,1.0000,100,1.358
+D0475,D,NCSPfi,Koepalan otto eturauhasesta,1,pantheon,200,49,1,2003966,0.4874,100,0.314
+D0476,D,NCSPfi,"Suun kotihoidon opetus, suppea",1,ours,200,1,1,4054945,1.0000,97,1.712
+D0476,D,NCSPfi,"Suun kotihoidon opetus, suppea",1,pantheon,200,1,1,4054945,0.5162,100,0.249
+D0477,D,NCSPfi,Keuhkoputkien tähystys jäykällä tähystimellä,1,ours,200,1,1,4262301,1.0000,89,1.485
+D0477,D,NCSPfi,Keuhkoputkien tähystys jäykällä tähystimellä,1,pantheon,200,1,1,4262301,0.6213,100,0.285
+D0478,D,ICPC,"Pahanlaatuinen kasvain, eturauhasen",1,ours,200,1,1,200962,1.0000,100,1.769
+D0478,D,ICPC,"Pahanlaatuinen kasvain, eturauhasen",1,pantheon,200,8,1,4163261,0.6354,100,0.552
+D0479,D,NCSPfi,"Muu perhekeskeinen hoito, selvittely ja seuranta",1,ours,200,1,1,4030840,1.0000,83,1.856
+D0479,D,NCSPfi,"Muu perhekeskeinen hoito, selvittely ja seuranta",1,pantheon,200,,1,4207036,0.5041,100,0.598
+D0480,D,FGVisitType,PRIM_OUT - Yhteystapa: Puhelinyhteys - Kaynti Palvelumuoto: Apuvälinepalvelu,1,ours,200,1,1,722455,1.0000,8,2.183
+D0480,D,FGVisitType,PRIM_OUT - Yhteystapa: Puhelinyhteys - Kaynti Palvelumuoto: Apuvälinepalvelu,1,pantheon,200,,1,44807340,0.4828,100,0.273
+D0481,D,ICD10fi,Vartalon (ihon) melanooma nodulaarinen,1,ours,200,1,1,44499518,1.0000,100,2.005
+D0481,D,ICD10fi,Vartalon (ihon) melanooma nodulaarinen,1,pantheon,200,5,1,4112760,0.6925,100,0.304
+D0482,D,ICD10fi,Tarkemmin määrittämätön kielikipu,1,ours,200,1,1,441334,1.0000,100,1.467
+D0482,D,ICD10fi,Tarkemmin määrittämätön kielikipu,1,pantheon,200,18,1,4182961,0.4410,100,0.270
+D0483,D,ICD10fi,Mikroskooppiseen polyangiittiin liittyvä munuaiskerässairaus,1,ours,200,1,1,606328,1.0000,100,1.764
+D0483,D,ICD10fi,Mikroskooppiseen polyangiittiin liittyvä munuaiskerässairaus,1,pantheon,200,1,1,606328,0.6354,100,0.300
+D0484,D,ICPC,Painon/puristuksen tunne sydänalassa,1,ours,200,1,1,134159,1.0000,100,1.247
+D0484,D,ICPC,Painon/puristuksen tunne sydänalassa,1,pantheon,200,7,1,45884706,0.6171,100,0.244
+D0485,D,NCSPfi,Puhjenneen mahahaavan ompelu,1,ours,200,1,1,4069351,1.0000,100,1.428
+D0485,D,NCSPfi,Puhjenneen mahahaavan ompelu,1,pantheon,200,7,1,4123263,0.6871,100,0.116
+D0486,D,ICD10fi,Koolonin vasemman mutkan syöpä ei histologista varmistusta,1,ours,200,1,1,437798,1.0000,98,1.601
+D0486,D,ICD10fi,Koolonin vasemman mutkan syöpä ei histologista varmistusta,1,pantheon,200,,1,45877323,0.5509,100,0.279
+D0487,D,NCSPfi,Alaleuan diagnostinen radiologia,1,ours,200,1,1,4300757,1.0000,76,1.561
+D0487,D,NCSPfi,Alaleuan diagnostinen radiologia,1,pantheon,200,14,1,4180938,0.6361,100,0.325
+D0488,D,NCSPfi,Olkanivelen nivelsiteen ompelu tai uudelleen kiinnitys tähystyksessä,1,ours,200,1,1,4085220,1.0000,91,1.328
+D0488,D,NCSPfi,Olkanivelen nivelsiteen ompelu tai uudelleen kiinnitys tähystyksessä,1,pantheon,200,7,1,37471009,0.5760,100,0.115
+D0489,D,ICPC,"Toiminnanvajaus, sukuelinten, naisen",1,ours,200,1,1,4137049,1.0000,83,1.446
+D0489,D,ICPC,"Toiminnanvajaus, sukuelinten, naisen",1,pantheon,200,,1,200452,0.5143,100,0.292
+D0490,D,NCSPfi,Rintarangan tietokonetomografiatutkimus,1,ours,200,1,1,4086262,1.0000,100,1.686
+D0490,D,NCSPfi,Rintarangan tietokonetomografiatutkimus,1,pantheon,200,71,1,4300757,0.5900,100,0.267
+D0491,D,NCSPfi,Mahalaukkuavanneletkun vaihto,1,ours,200,1,1,4266224,1.0000,100,1.413
+D0491,D,NCSPfi,Mahalaukkuavanneletkun vaihto,1,pantheon,200,16,1,2109733,0.5169,100,0.267
+D0492,D,NCSPfi,Neulakudosnäytteen otto maksasta,1,ours,200,1,1,4123999,1.0000,85,1.049
+D0492,D,NCSPfi,Neulakudosnäytteen otto maksasta,1,pantheon,200,3,1,4120661,0.6686,100,0.331
+D0493,D,ICD10fi,Päänsärky,1,ours,200,1,1,45883730,1.0000,100,0.991
+D0493,D,ICD10fi,Päänsärky,1,pantheon,200,1,1,45883730,0.6374,100,0.251
+D0494,D,ICPC,Eturauhastulehdus/siemenrakkulatulehdus,1,ours,200,1,1,194997,1.0000,75,1.373
+D0494,D,ICPC,Eturauhastulehdus/siemenrakkulatulehdus,1,pantheon,200,1,1,194997,0.5879,100,0.282
+D0495,D,NCSPfi,Muu peräaukon laajennus tai sulkijalihasleikkaus,1,ours,200,1,1,4233214,1.0000,84,1.425
+D0495,D,NCSPfi,Muu peräaukon laajennus tai sulkijalihasleikkaus,1,pantheon,200,,1,4102545,0.5903,100,0.267
+D0496,D,NCSPfi,"Ensiapuluontoinen tai muu vastaava käynti, jolla tehdään toimenpiteitä",1,ours,200,1,1,4303413,1.0000,28,1.594
+D0496,D,NCSPfi,"Ensiapuluontoinen tai muu vastaava käynti, jolla tehdään toimenpiteitä",1,pantheon,200,2,1,4076907,0.5302,100,0.294
+D0497,D,NCSPfi,Yläraajan ihon tai ihonalaiskudoksen paikallisen muutoksen poisto koko ihon paksuudelta,1,ours,200,1,1,4154120,1.0000,100,1.524
+D0497,D,NCSPfi,Yläraajan ihon tai ihonalaiskudoksen paikallisen muutoksen poisto koko ihon paksuudelta,1,pantheon,200,6,1,4029559,0.6327,100,0.124
+D0498,D,NCSPfi,Paksusuolen seinämän läpi menevä paikallisen muutoksen poisto,1,ours,200,1,1,4314569,1.0000,100,1.168
+D0498,D,NCSPfi,Paksusuolen seinämän läpi menevä paikallisen muutoksen poisto,1,pantheon,200,,1,4321873,0.6180,100,0.289
+D0499,D,ICD10fi,Yksittäinen munasarjan kehityskysta,1,ours,200,1,1,4108900,1.0000,100,1.116
+D0499,D,ICD10fi,Yksittäinen munasarjan kehityskysta,1,pantheon,200,1,1,4108900,0.6201,100,0.251
+D0500,D,ICD10fi,Juurenkärjen jäännöskysta,1,ours,200,1,1,138181,1.0000,95,1.505
+D0500,D,ICD10fi,Juurenkärjen jäännöskysta,1,pantheon,200,2,1,4004499,0.4936,100,0.291
+D0501,D,ICD10fi,Myelooma ja munuaiskerässairaus,1,ours,200,1,1,36032641,1.0000,95,1.617
+D0501,D,ICD10fi,Myelooma ja munuaiskerässairaus,1,pantheon,200,3,1,4137433,0.6452,100,0.260
+D0502,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Muu terveydenhoito,1,ours,200,1,1,38004193,1.0000,6,1.172
+D0502,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Muu terveydenhoito,1,pantheon,200,,1,45877182,0.5620,100,0.341
+D0503,D,NCSPfi,Ohutsuolen laaja tietokonetomografiatutkimus,1,ours,200,1,1,40479585,1.0000,81,1.329
+D0503,D,NCSPfi,Ohutsuolen laaja tietokonetomografiatutkimus,1,pantheon,200,5,1,40757125,0.6211,100,0.267
+D0504,D,NCSPfi,Käden tai ranteen jännetupen aukaisu,1,ours,200,1,1,4165696,1.0000,100,1.497
+D0504,D,NCSPfi,Käden tai ranteen jännetupen aukaisu,1,pantheon,200,74,1,4167169,0.6408,100,0.111
+D0505,D,NCSPfi,Keuhkoputket,1,ours,200,1,1,4317407,1.0000,100,1.524
+D0505,D,NCSPfi,Keuhkoputket,1,pantheon,200,8,1,4113795,0.4918,100,0.297
+D0506,D,NCSPfi,Sylkirauhaskasvaimen tutkimus- tai poistoleikkaus,1,ours,200,1,1,4012317,1.0000,88,1.415
+D0506,D,NCSPfi,Sylkirauhaskasvaimen tutkimus- tai poistoleikkaus,1,pantheon,200,25,1,4164493,0.6006,100,0.114
+D0507,D,ICD10fi,Peräsuolen syöpä invasiivinen karsinooma,1,ours,200,1,1,4110575,1.0000,100,1.225
+D0507,D,ICD10fi,Peräsuolen syöpä invasiivinen karsinooma,1,pantheon,200,3,1,42530850,0.5688,100,0.537
+D0508,D,NCSPfi,Nenän sivuonteloiden tietokonetomografiatutkimus,1,ours,200,1,1,4061008,1.0000,99,1.048
+D0508,D,NCSPfi,Nenän sivuonteloiden tietokonetomografiatutkimus,1,pantheon,200,1,1,4082875,0.6179,100,0.293
+D0509,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Toimintaterapia,1,ours,200,1,1,38004193,1.0000,13,1.214
+D0509,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Toimintaterapia,1,pantheon,200,,1,45877182,0.5247,100,0.277
+D0510,D,NCSPfi,Peräruiske,1,ours,200,1,1,4265034,1.0000,100,1.477
+D0510,D,NCSPfi,Peräruiske,1,pantheon,200,3,1,21379786,0.5611,100,0.271
+D0511,D,ICD10fi,Kalkkiutunut virtsarakko,1,ours,200,1,1,4150498,1.0000,87,1.647
+D0511,D,ICD10fi,Kalkkiutunut virtsarakko,1,pantheon,200,2,1,4104154,0.5465,100,0.283
+D0512,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Päiväsairaalatoiminta,1,ours,200,1,1,38004193,1.0000,9,1.056
+D0512,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Päiväsairaalatoiminta,1,pantheon,200,,1,764865,0.5614,100,0.328
+D0513,D,ICD9fi,"ATHEROSCLEROSIS ARTER CORON CORDIS,AHTAUTUNUT",1,ours,200,1,1,40481919,1.0000,84,1.766
+D0513,D,ICD9fi,"ATHEROSCLEROSIS ARTER CORON CORDIS,AHTAUTUNUT",1,pantheon,200,6,1,318443,0.7012,100,0.235
+D0514,D,NCSPfi,Keuhkokudoksen HR-tietokonetomografiatutkimus,1,ours,200,1,1,4083126,1.0000,97,0.966
+D0514,D,NCSPfi,Keuhkokudoksen HR-tietokonetomografiatutkimus,1,pantheon,200,1,1,4083126,0.5976,100,0.265
+D0515,D,NCSPfi,Lannerangan 3 Teslan MT,1,ours,200,1,1,4082841,1.0000,97,1.862
+D0515,D,NCSPfi,Lannerangan 3 Teslan MT,1,pantheon,200,,1,9646,0.5561,100,0.430
+D0516,D,ICPC,"Anemia, perinnöllinen hemolyyttinen",1,ours,200,1,1,28396,1.0000,56,1.841
+D0516,D,ICPC,"Anemia, perinnöllinen hemolyyttinen",1,pantheon,200,1,1,28396,0.6662,100,0.269
+D0517,D,ICPC,Muu silmän oire/vaiva,1,ours,200,1,1,373499,1.0000,75,1.786
+D0517,D,ICPC,Muu silmän oire/vaiva,1,pantheon,200,2,1,4205680,0.5807,100,0.237
+D0518,D,NCSPfi,Nilkkaluiden tai nilkka-jalkapöydänluiden välinen luudutusleikkaus,1,ours,200,1,1,2005820,1.0000,100,1.570
+D0518,D,NCSPfi,Nilkkaluiden tai nilkka-jalkapöydänluiden välinen luudutusleikkaus,1,pantheon,200,,1,2105243,0.6063,100,0.108
+D0519,D,NCSPfi,Vartalon pyyhkäisykuvaus-TT (Scout view),1,ours,200,1,1,4082978,1.0000,100,1.522
+D0519,D,NCSPfi,Vartalon pyyhkäisykuvaus-TT (Scout view),1,pantheon,200,9,1,38003206,0.5944,100,0.306
+D0520,D,FGVisitType,PRIM_OUT - Yhteystapa: Muu asiointi - Kaynti Palvelumuoto: Kouluterveydenhuolto,1,ours,200,1,1,38004193,1.0000,8,0.976
+D0520,D,FGVisitType,PRIM_OUT - Yhteystapa: Muu asiointi - Kaynti Palvelumuoto: Kouluterveydenhuolto,1,pantheon,200,,1,36685529,0.4962,100,0.244
+D0521,D,NCSPfi,Sellan laaja magneettitutkimus,1,ours,200,1,1,2789364,1.0000,44,1.458
+D0521,D,NCSPfi,Sellan laaja magneettitutkimus,1,pantheon,200,,1,4013636,0.5478,100,0.891
+D0522,D,NCSPfi,Kohdun lihaskasvaimen poisto,1,ours,200,1,1,4169931,1.0000,100,1.579
+D0522,D,NCSPfi,Kohdun lihaskasvaimen poisto,1,pantheon,200,1,1,4169931,0.6392,100,0.292
+D0523,D,ICD10fi,Tuliläiskä,1,ours,200,1,1,4219552,1.0000,100,1.743
+D0523,D,ICD10fi,Tuliläiskä,1,pantheon,200,6,1,4218524,0.5588,100,0.264
+D0524,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilön käynti asiakkaan kotona - Kaynti Palvelumuoto: Päiväsairaalatoiminta,1,ours,200,1,1,581476,1.0000,11,0.796
+D0524,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilön käynti asiakkaan kotona - Kaynti Palvelumuoto: Päiväsairaalatoiminta,1,pantheon,200,3,1,764865,0.5460,100,0.301
+D0525,D,SPAT,Työhönsijoitustarkastus,1,ours,200,1,1,4016386,1.0000,81,1.560
+D0525,D,SPAT,Työhönsijoitustarkastus,1,pantheon,200,42,1,37154068,0.4903,100,0.284
+D0526,D,NCSPfi,Alavatsan laaja magneettitutkimus,1,ours,200,1,1,4083230,1.0000,43,0.978
+D0526,D,NCSPfi,Alavatsan laaja magneettitutkimus,1,pantheon,200,21,1,4138476,0.5601,100,0.248
+D0527,D,ICPC,Reumakuume / reumaattinen sydäntauti,1,ours,200,1,1,319825,1.0000,65,1.817
+D0527,D,ICPC,Reumakuume / reumaattinen sydäntauti,1,pantheon,200,5,1,40394098,0.6487,100,0.515
+D0528,D,NCSPfi,Kyynärnivelen röntgen,1,ours,200,1,1,37019010,1.0000,100,1.512
+D0528,D,NCSPfi,Kyynärnivelen röntgen,1,pantheon,200,1,1,37019010,0.6128,100,0.300
+D0529,D,NCSPfi,Ranteen kartiokeilatutkimus,1,ours,200,1,1,4082695,1.0000,100,1.646
+D0529,D,NCSPfi,Ranteen kartiokeilatutkimus,1,pantheon,200,29,1,46257732,0.5650,100,0.264
+D0530,D,NCSPfi,Synteettinen implantti,1,ours,200,1,1,37204304,1.0000,100,1.821
+D0530,D,NCSPfi,Synteettinen implantti,1,pantheon,200,58,1,40762832,0.6589,100,0.299
+D0531,D,NCSPfi,Pään ja kaularangan tietokonetomografiatutkimus,1,ours,200,1,1,4324344,1.0000,99,1.093
+D0531,D,NCSPfi,Pään ja kaularangan tietokonetomografiatutkimus,1,pantheon,200,17,1,36684399,0.6732,100,0.281
+D0532,D,ICPC,Asentoon liittyvä matala verenpaine,1,ours,200,1,1,319041,1.0000,100,1.618
+D0532,D,ICPC,Asentoon liittyvä matala verenpaine,1,pantheon,200,1,1,319041,0.6189,100,0.272
+D0533,D,NCSPfi,Muun valokuvan ottaminen silmästä,1,ours,200,1,1,4043334,1.0000,79,1.440
+D0533,D,NCSPfi,Muun valokuvan ottaminen silmästä,1,pantheon,200,57,1,2313666,0.5649,100,0.302
+D0534,D,NCSPfi,Aivonesteavanteen tukkiminen kallon luiden lävitse,1,ours,200,1,1,4127779,1.0000,100,1.329
+D0534,D,NCSPfi,Aivonesteavanteen tukkiminen kallon luiden lävitse,1,pantheon,200,,1,4208237,0.5228,100,0.113
+D0535,D,NCSPfi,Muu kanavointi radiologisessa ohjauksessa,1,ours,200,1,1,4079701,1.0000,93,1.646
+D0535,D,NCSPfi,Muu kanavointi radiologisessa ohjauksessa,1,pantheon,200,3,1,45771292,0.6270,100,0.291
+D0536,D,NCSPfi,"Käden laaja magneettitutkimus (yli 1,5T)",1,ours,200,1,1,4082714,1.0000,44,1.287
+D0536,D,NCSPfi,"Käden laaja magneettitutkimus (yli 1,5T)",1,pantheon,200,1,1,4082714,0.6051,100,0.283
+D0537,D,ICD9fi,BRONCHITIS CHRONICA,1,ours,200,1,1,255841,1.0000,70,1.831
+D0537,D,ICD9fi,BRONCHITIS CHRONICA,1,pantheon,200,1,1,255841,0.8385,100,0.295
+D0538,D,ICD10fi,Aivokammion kolloidikysta,1,ours,200,1,1,43530615,1.0000,100,1.563
+D0538,D,ICD10fi,Aivokammion kolloidikysta,1,pantheon,200,1,1,43530615,0.6493,100,0.306
+D0539,D,NCSPfi,Kohdun ja sen kannatinsiteiden diagnostinen radiologia,1,ours,200,1,1,4300757,1.0000,100,1.314
+D0539,D,NCSPfi,Kohdun ja sen kannatinsiteiden diagnostinen radiologia,1,pantheon,200,,1,2004444,0.6012,100,0.262
+D0540,D,NCSPfi,Leukanivelten tietokonetomografiatutkimus,1,ours,200,1,1,36713227,1.0000,100,1.418
+D0540,D,NCSPfi,Leukanivelten tietokonetomografiatutkimus,1,pantheon,200,,1,4117770,0.5587,100,0.277
+D0541,D,NCSPfi,Muu pohjukaissuolen kautta tehtävä sappitietoimenpide mahasuolikanavan tähystyksessä,1,ours,200,1,1,46232596,1.0000,100,1.644
+D0541,D,NCSPfi,Muu pohjukaissuolen kautta tehtävä sappitietoimenpide mahasuolikanavan tähystyksessä,1,pantheon,200,,1,4001380,0.5976,100,0.106
+D0542,D,NCSPfi,Jalustimen poisto (stapedectomia),1,ours,200,1,1,4289432,1.0000,93,1.393
+D0542,D,NCSPfi,Jalustimen poisto (stapedectomia),1,pantheon,200,1,1,4289432,0.7007,100,0.300
+D0543,D,NCSPfi,Leukakystan poisto,1,ours,200,1,1,4070607,1.0000,100,1.549
+D0543,D,NCSPfi,Leukakystan poisto,1,pantheon,200,,1,4298124,0.5978,100,0.113
+D0544,D,ICD10fi,Raskauteen liittyvä väsymys ja uupumus,1,ours,200,1,1,4230221,1.0000,100,1.630
+D0544,D,ICD10fi,Raskauteen liittyvä väsymys ja uupumus,1,pantheon,200,1,1,4230221,0.6652,100,0.278
+D0545,D,NCSPfi,Arpityrän korjaus keinoaineella,1,ours,200,1,1,4031972,1.0000,91,2.028
+D0545,D,NCSPfi,Arpityrän korjaus keinoaineella,1,pantheon,200,,1,2784380,0.5230,100,0.110
+D0546,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Jalkaterapia,1,ours,200,1,1,38004193,1.0000,6,1.795
+D0546,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Jalkaterapia,1,pantheon,200,,1,44807053,0.5037,100,0.272
+D0547,D,ICD10fi,Muu hiussuoniluomi (ei kasvaintyyppinen),1,ours,200,1,1,135287,1.0000,100,1.610
+D0547,D,ICD10fi,Muu hiussuoniluomi (ei kasvaintyyppinen),1,pantheon,200,5,1,4065247,0.5802,100,0.291
+D0548,D,NCSPfi,"Jälkikaihin avaus laserilla, laserkapsulotomia",1,ours,200,1,1,2111004,1.0000,87,1.321
+D0548,D,NCSPfi,"Jälkikaihin avaus laserilla, laserkapsulotomia",1,pantheon,200,4,1,4333161,0.6905,100,0.280
+D0549,D,NCSPfi,Sikiön sydämen ultraäänitutkimus,1,ours,200,1,1,4230911,1.0000,100,1.701
+D0549,D,NCSPfi,Sikiön sydämen ultraäänitutkimus,1,pantheon,200,6,1,2722250,0.6615,100,0.315
+D0550,D,SPAT,Psykiatrinen/psykologinen tutkimus,1,ours,200,1,1,4061974,1.0000,80,1.881
+D0550,D,SPAT,Psykiatrinen/psykologinen tutkimus,1,pantheon,200,12,1,4234705,0.5754,100,0.286
+D0551,D,NCSPfi,Hammasillan 1. tai 2. välihammas,1,ours,200,1,1,4121949,1.0000,100,1.575
+D0551,D,NCSPfi,Hammasillan 1. tai 2. välihammas,1,pantheon,200,,1,42605259,0.5026,100,0.119
+D0552,D,ICPC,Työttömyyteen liittyvä ongelma,1,ours,200,1,1,45877709,1.0000,100,1.427
+D0552,D,ICPC,Työttömyyteen liittyvä ongelma,1,pantheon,200,2,1,4326265,0.5405,100,0.294
+D0553,D,ICD9fi,"ATHEROSCLEROSIS ARTER CORON CORDIS,MÄÄRITTELEMÄT",1,ours,200,1,1,40481919,1.0000,72,0.893
+D0553,D,ICD9fi,"ATHEROSCLEROSIS ARTER CORON CORDIS,MÄÄRITTELEMÄT",1,pantheon,200,5,1,318443,0.6430,100,0.287
+D0554,D,ICPC,Kohtauksittainen tiheälyöntisyys,1,ours,200,1,1,313792,1.0000,100,1.404
+D0554,D,ICPC,Kohtauksittainen tiheälyöntisyys,1,pantheon,200,2,1,44784217,0.4795,100,0.276
+D0555,D,NCSPfi,Leuanalussylkirauhasen poisto,1,ours,200,1,1,4187383,1.0000,100,1.289
+D0555,D,NCSPfi,Leuanalussylkirauhasen poisto,1,pantheon,200,2,1,42538220,0.6122,100,0.263
+D0556,D,NCSPfi,Muu silmän alueen pientoimenpide,1,ours,200,1,1,4160360,1.0000,76,1.469
+D0556,D,NCSPfi,Muu silmän alueen pientoimenpide,1,pantheon,200,13,1,42574178,0.5328,100,0.322
+D0557,D,NCSPfi,Lannerangan ja ristiluun tietokonetomografiatutkimus,1,ours,200,1,1,46272794,1.0000,100,1.342
+D0557,D,NCSPfi,Lannerangan ja ristiluun tietokonetomografiatutkimus,1,pantheon,200,40,1,2790201,0.5798,100,0.296
+D0558,D,ICD10fi,Alaraajan pitkien luiden syöpä ei histologista vahvistusta,1,ours,200,1,1,42709755,1.0000,100,1.748
+D0558,D,ICD10fi,Alaraajan pitkien luiden syöpä ei histologista vahvistusta,1,pantheon,200,10,1,434880,0.5888,100,0.278
+D0559,D,NCSPfi,Polven nivelkalvon poisto tähystyksessä,1,ours,200,1,1,4076188,1.0000,81,1.070
+D0559,D,NCSPfi,Polven nivelkalvon poisto tähystyksessä,1,pantheon,200,27,1,2106020,0.5882,100,0.103
+D0560,D,ICD10fi,Elimellisoireinen toimintahäiriö muu elin tai elinjärjestelmä,1,ours,200,1,1,4333680,1.0000,80,1.313
+D0560,D,ICD10fi,Elimellisoireinen toimintahäiriö muu elin tai elinjärjestelmä,1,pantheon,200,,1,443207,0.5646,100,0.321
+D0561,D,NCSPfi,Ultraäänitutkimus virtsaputken kautta,1,ours,200,1,1,2792049,1.0000,89,1.702
+D0561,D,NCSPfi,Ultraäänitutkimus virtsaputken kautta,1,pantheon,200,3,1,4125530,0.6698,100,0.265
+D0562,D,ICPC,Huoli/Pelko AIDSista/HIV:stä,1,ours,200,1,1,4216670,1.0000,90,1.916
+D0562,D,ICPC,Huoli/Pelko AIDSista/HIV:stä,1,pantheon,200,,1,4009716,0.5911,100,0.293
+D0563,D,ICD10fi,Poskiontelon kasvutaipumukseltaan epäselvä tai tuntematon,1,ours,200,1,1,4316505,1.0000,100,1.675
+D0563,D,ICD10fi,Poskiontelon kasvutaipumukseltaan epäselvä tai tuntematon,1,pantheon,200,37,1,42537251,0.5372,100,0.289
+D0564,D,NCSPfi,Rintarauhasen kudosnäytteen otto stereotaktisessa ohjauksessa,1,ours,200,1,1,4022932,1.0000,100,1.270
+D0564,D,NCSPfi,Rintarauhasen kudosnäytteen otto stereotaktisessa ohjauksessa,1,pantheon,200,3,1,4164624,0.6548,100,0.306
+D0565,D,ICPC,"Lihavuus, merkittävä/vaikea",1,ours,200,1,1,433736,1.0000,96,1.114
+D0565,D,ICPC,"Lihavuus, merkittävä/vaikea",1,pantheon,200,4,1,434005,0.5676,100,0.271
+D0566,D,ICPC,"Hermoston vamma, muu",1,ours,200,1,1,381732,1.0000,58,1.737
+D0566,D,ICPC,"Hermoston vamma, muu",1,pantheon,200,42,1,4080368,0.4876,100,0.308
+D0567,D,ICPC,"Alkoholin väärinkäyttö, pitkäaikainen",1,ours,200,1,1,435243,1.0000,94,1.841
+D0567,D,ICPC,"Alkoholin väärinkäyttö, pitkäaikainen",1,pantheon,200,18,1,433753,0.6152,100,0.264
+D0568,D,ICD10fi,Hankinnaiseen kilpirauhasen vajaatoimintaan liittyvä dementia,1,ours,200,1,1,138384,1.0000,100,1.510
+D0568,D,ICD10fi,Hankinnaiseen kilpirauhasen vajaatoimintaan liittyvä dementia,1,pantheon,200,45,1,37166448,0.6228,100,0.307
+D0569,D,ICD10fi,Isoaivojen päälakilohkon syöpä ei histologista vahvistusta,1,ours,200,1,1,4181481,1.0000,94,1.686
+D0569,D,ICD10fi,Isoaivojen päälakilohkon syöpä ei histologista vahvistusta,1,pantheon,200,,1,42513842,0.5761,100,0.267
+D0570,D,NCSPfi,Yleisarvio kuntoutustarpeesta,1,ours,200,1,1,4149241,1.0000,62,1.413
+D0570,D,NCSPfi,Yleisarvio kuntoutustarpeesta,1,pantheon,200,2,1,4310296,0.5818,100,0.345
+D0571,D,ICPC,"Huoli/pelko seksuaalisesta toimintahäiriöstä, miehen",1,ours,200,1,1,4216670,1.0000,85,1.246
+D0571,D,ICPC,"Huoli/pelko seksuaalisesta toimintahäiriöstä, miehen",1,pantheon,200,,1,37110259,0.5706,100,0.281
+D0572,D,ICPC,Huoli/pelko verenkiertoelimistön muusta sairaudesta,1,ours,200,1,1,4216670,1.0000,65,1.208
+D0572,D,ICPC,Huoli/pelko verenkiertoelimistön muusta sairaudesta,1,pantheon,200,,1,36716864,0.5325,100,0.269
+D0573,D,NCSPfi,Ortotooppinen sydämensiirto,1,ours,200,1,1,4337309,1.0000,74,1.434
+D0573,D,NCSPfi,Ortotooppinen sydämensiirto,1,pantheon,200,1,1,4337309,0.6484,100,0.109
+D0574,D,NCSPfi,Henkitorven diagnostinen radiologia,1,ours,200,1,1,4300757,1.0000,89,1.469
+D0574,D,NCSPfi,Henkitorven diagnostinen radiologia,1,pantheon,200,,1,1073504,0.5945,100,0.263
+D0575,D,NCSPfi,Kilpirauhasen ultraäänitutkimus,1,ours,200,1,1,4083110,1.0000,100,1.345
+D0575,D,NCSPfi,Kilpirauhasen ultraäänitutkimus,1,pantheon,200,1,1,4083110,0.6527,100,0.307
+D0576,D,NCSPfi,Epimyokardiaalisen tahdistimen ja eteis- ja kammioelektrodien asettaminen,1,ours,200,1,1,4050574,1.0000,98,1.588
+D0576,D,NCSPfi,Epimyokardiaalisen tahdistimen ja eteis- ja kammioelektrodien asettaminen,1,pantheon,200,23,1,4049399,0.6349,100,0.104
+D0577,D,NCSPfi,Kiinteän oikomiskojeen purkaminen,1,ours,200,1,1,4125336,1.0000,99,1.787
+D0577,D,NCSPfi,Kiinteän oikomiskojeen purkaminen,1,pantheon,200,3,1,4122493,0.5410,100,0.117
+D0578,D,NCSPfi,Mikrokirurginen välilevytyrän poisto kaularangasta,1,ours,200,1,1,4072263,1.0000,100,1.640
+D0578,D,NCSPfi,Mikrokirurginen välilevytyrän poisto kaularangasta,1,pantheon,200,1,1,4072263,0.6520,100,0.097
+D0579,D,ICD10fi,Vartalon tyvisolusyöpä,1,ours,200,1,1,44500288,1.0000,100,1.472
+D0579,D,ICD10fi,Vartalon tyvisolusyöpä,1,pantheon,200,,1,4153890,0.5196,100,0.318
+D0580,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Päihdetyö,1,ours,200,1,1,38004193,1.0000,6,1.404
+D0580,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilöiden välinen konsultaatio - Kaynti Palvelumuoto: Päihdetyö,1,pantheon,200,,1,1340204,0.5182,100,0.279
+D0581,D,NCSPfi,Yöllinen CO2-seuranta,1,ours,200,1,1,4155646,1.0000,100,1.247
+D0581,D,NCSPfi,Yöllinen CO2-seuranta,1,pantheon,200,1,1,4155646,0.6223,100,0.310
+D0582,D,ICPC,"Ruokailun ongelma, aikuisen",1,ours,200,1,1,434750,1.0000,100,0.975
+D0582,D,ICPC,"Ruokailun ongelma, aikuisen",1,pantheon,200,,1,37116581,0.5690,100,0.310
+D0583,D,NCSPfi,Reisityrän korjaus,1,ours,200,1,1,4080015,1.0000,100,1.385
+D0583,D,NCSPfi,Reisityrän korjaus,1,pantheon,200,70,1,4196678,0.5537,100,0.301
+D0584,D,ICD10fi,Erilaistumaton skitsofrenia täydellinen toipuminen,1,ours,200,1,1,4213979,1.0000,61,0.971
+D0584,D,ICD10fi,Erilaistumaton skitsofrenia täydellinen toipuminen,1,pantheon,200,2,1,435219,0.5628,100,0.290
+D0585,D,NCSPfi,Muu silmäluomien leikkaus,1,ours,200,1,1,4249123,1.0000,68,1.211
+D0585,D,NCSPfi,Muu silmäluomien leikkaus,1,pantheon,200,1,1,4249123,0.6107,100,0.293
+D0586,D,ICD10fi,Aivokammion hyvänlaatuinen meningeooma,1,ours,200,1,1,608204,1.0000,100,1.370
+D0586,D,ICD10fi,Aivokammion hyvänlaatuinen meningeooma,1,pantheon,200,1,1,37110097,0.6809,100,0.312
+D0587,D,ICD10fi,Fibroottinen epulis,1,ours,200,1,1,4126912,1.0000,100,1.569
+D0587,D,ICD10fi,Fibroottinen epulis,1,pantheon,200,3,1,42593447,0.7805,100,0.267
+D0588,D,ICPC,Sydän- ja verisuonisairauden riskitekijä,1,ours,200,1,1,1340204,1.0000,100,1.291
+D0588,D,ICPC,Sydän- ja verisuonisairauden riskitekijä,1,pantheon,200,43,1,37309676,0.5358,100,0.293
+D0589,D,NCSPfi,Peräsuolen ripustus vatsaontelon tähystyksessä,1,ours,200,1,1,4209077,1.0000,100,1.635
+D0589,D,NCSPfi,Peräsuolen ripustus vatsaontelon tähystyksessä,1,pantheon,200,6,1,4128864,0.6375,100,0.109
+D0590,D,ICD10fi,Alahuulen limakalvon hyvänlaatuinen kasvain,1,ours,200,1,1,4114351,1.0000,83,1.655
+D0590,D,ICD10fi,Alahuulen limakalvon hyvänlaatuinen kasvain,1,pantheon,200,88,1,4239890,0.5414,100,0.313
+D0591,D,NCSPfi,Radikaali mastoidektomia,1,ours,200,1,1,4269233,1.0000,100,1.249
+D0591,D,NCSPfi,Radikaali mastoidektomia,1,pantheon,200,1,1,4269233,0.7473,100,0.304
+D0592,D,NCSPfi,Sylkikiven poisto,1,ours,200,1,1,4142625,1.0000,100,1.413
+D0592,D,NCSPfi,Sylkikiven poisto,1,pantheon,200,1,1,4142625,0.5501,100,0.307
+D0593,D,NCSPfi,"Tahdistimen asennus, eteis- ja kammiojohdin, DDD(R)",1,ours,200,1,1,4150419,1.0000,87,1.066
+D0593,D,NCSPfi,"Tahdistimen asennus, eteis- ja kammiojohdin, DDD(R)",1,pantheon,200,4,1,42599772,0.6479,100,0.105
+D0594,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilön käynti asiakkaan kotona - Kaynti Palvelumuoto: Kotipalvelu,1,ours,200,1,1,38004206,1.0000,11,1.760
+D0594,D,FGVisitType,PRIM_OUT - Yhteystapa: Ammattihenkilön käynti asiakkaan kotona - Kaynti Palvelumuoto: Kotipalvelu,1,pantheon,200,,1,4259432,0.5341,100,0.231
+D0595,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Muut neuvolapalvelut,1,ours,200,1,1,38004193,1.0000,10,0.929
+D0595,D,FGVisitType,PRIM_OUT - Yhteystapa: Asiakkaan käynti vastaanotolla - Kaynti Palvelumuoto: Muut neuvolapalvelut,1,pantheon,200,,1,4141561,0.4953,100,0.291
+D0596,D,NCSPfi,Vartalon TT erityisvalmisteluin,1,ours,200,1,1,4117770,1.0000,100,1.630
+D0596,D,NCSPfi,Vartalon TT erityisvalmisteluin,1,pantheon,200,,1,3052262,0.5035,100,0.283
+D0597,D,NCSPfi,Paikallisen uusiutuneen kasvaimen yksinkertainen solusalpaajahoito,1,ours,200,1,1,4273629,1.0000,45,1.569
+D0597,D,NCSPfi,Paikallisen uusiutuneen kasvaimen yksinkertainen solusalpaajahoito,1,pantheon,200,1,1,4273629,0.5232,100,0.334
+D0598,D,ICD10fi,Elimellisoireinen toimintahäiriö ylempi ruuansulatuskanava,1,ours,200,1,1,437536,1.0000,58,1.471
+D0598,D,ICD10fi,Elimellisoireinen toimintahäiriö ylempi ruuansulatuskanava,1,pantheon,200,,1,4000609,0.6271,100,0.292
+D0599,D,ICPC,Unihäiriö,1,ours,200,1,1,435524,1.0000,94,1.424
+D0599,D,ICPC,Unihäiriö,1,pantheon,200,6,1,4274025,0.5272,100,0.290
+D0600,D,ICD10fi,Kohdun runko-osan limakalvon seroosi papillaarinen karsinooma,1,ours,200,1,1,36565124,1.0000,100,1.523
+D0600,D,ICD10fi,Kohdun runko-osan limakalvon seroosi papillaarinen karsinooma,1,pantheon,200,,1,4236657,0.6243,100,0.277
+D0601,D,NCSPfi,Munuaisen poisto tähystyksessä iholta,1,ours,200,1,1,40487349,1.0000,84,1.309
+D0601,D,NCSPfi,Munuaisen poisto tähystyksessä iholta,1,pantheon,200,,1,2775453,0.6369,100,0.103
+D0602,D,ICD10fi,Muualla luokittamaton lyhytkasvuisuus,1,ours,200,1,1,440076,1.0000,97,1.497
+D0602,D,ICD10fi,Muualla luokittamaton lyhytkasvuisuus,1,pantheon,200,1,1,440076,0.5950,100,0.296
+D0603,D,NCSPfi,Muu kammionesteen ulosvirtausta muuttava toimenpide,1,ours,200,1,1,4159882,1.0000,96,1.703
+D0603,D,NCSPfi,Muu kammionesteen ulosvirtausta muuttava toimenpide,1,pantheon,200,,1,4013889,0.5108,100,0.105
+D0604,D,NCSPfi,Koko kehon aineenvaihdunnan PET-tietokonetomografiatutkimus,1,ours,200,1,1,37109428,1.0000,53,1.699
+D0604,D,NCSPfi,Koko kehon aineenvaihdunnan PET-tietokonetomografiatutkimus,1,pantheon,200,13,1,35608075,0.5854,100,0.246
+D0605,D,ICD10fi,"Alaseinän ST-nousuinfarkti, sepelvaltimon muu tukos",1,ours,200,1,1,45766116,1.0000,86,1.664
+D0605,D,ICD10fi,"Alaseinän ST-nousuinfarkti, sepelvaltimon muu tukos",1,pantheon,200,9,1,4270024,0.5852,100,0.269
+D0606,D,NCSPfi,Varpaan kynsiaiheen osittainen poisto,1,ours,200,1,1,4049522,1.0000,100,1.620
+D0606,D,NCSPfi,Varpaan kynsiaiheen osittainen poisto,1,pantheon,200,4,1,4082212,0.6851,100,0.295
+D0607,D,ICD10fi,Alkoholin käytön aiheuttamat jäännöstila muu pysyvä älyllisten toimintojen heikkeneminen,1,ours,200,1,1,37164793,1.0000,86,1.005
+D0607,D,ICD10fi,Alkoholin käytön aiheuttamat jäännöstila muu pysyvä älyllisten toimintojen heikkeneminen,1,pantheon,200,4,1,37164785,0.5901,100,0.305
+D0608,D,NCSPfi,Hammaslääkärin tai lääkärin lähetteeseen perustuva laaja erikoisalakohtainen kirjallinen konsultaatio,1,ours,200,1,1,44813849,1.0000,92,1.588
+D0608,D,NCSPfi,Hammaslääkärin tai lääkärin lähetteeseen perustuva laaja erikoisalakohtainen kirjallinen konsultaatio,1,pantheon,200,,1,4145111,0.5254,100,0.305

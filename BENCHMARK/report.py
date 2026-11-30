@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""
+Compute metrics from results/results.csv and write them into README.md (between the
+RESULTS markers) and results/summary.json.
+
+Per set (and category) and system: Hit@1, Hit@5, Hit@10, MRR (reciprocal rank, 0 if the
+target is not in the top 100), share not found, latency p50/p95. Only queries whose target
+exists in BOTH systems are scored. Paired comparison ours vs pantheon: bootstrap 95% CI of the
+MRR difference and an exact McNemar test on Hit@1.
+
+Standard library only. Usage: python3 report.py
+"""
+
+import csv
+import json
+import math
+import random
+from collections import defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SETS = {"A": "Curated (omop-emb style)", "B": "ICD10/ICD9CM names → standard", "C": "Perturbed standard names",
+        "D": "Finnish synonyms → standard"}
+
+
+def metrics(ranks):
+    n = len(ranks)
+    hit = lambda k: sum(1 for r in ranks if r is not None and r <= k) / n
+    return {"n": n, "hit1": hit(1), "hit5": hit(5), "hit10": hit(10),
+            "mrr": sum(1 / r for r in ranks if r is not None) / n,
+            "not_found": sum(1 for r in ranks if r is None) / n}
+
+
+def pct(values, p):
+    v = sorted(values)
+    return v[min(len(v) - 1, int(round(p / 100 * (len(v) - 1))))] if v else float("nan")
+
+
+def mcnemar(b, c):
+    """Exact two-sided McNemar p-value (binomial on the discordant pairs)."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    p = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return min(1.0, 2 * p)
+
+
+def compare(pairs, rng):
+    """pairs: list of (rank_ours, rank_pantheon)."""
+    rr = lambda r: 1 / r if r is not None else 0.0
+    diffs = [rr(a) - rr(b) for a, b in pairs]
+    boots = sorted(sum(rng.choice(diffs) for _ in diffs) / len(diffs) for _ in range(2000))
+    h1 = lambda r: r is not None and r <= 1
+    b = sum(1 for a, p in pairs if h1(a) and not h1(p))
+    c = sum(1 for a, p in pairs if h1(p) and not h1(a))
+    return {"mrr_diff": sum(diffs) / len(diffs), "ci_low": boots[50], "ci_high": boots[1949],
+            "only_ours_hit1": b, "only_pantheon_hit1": c, "mcnemar_p": mcnemar(b, c)}
+
+
+def main():
+    rows = list(csv.DictReader(open(HERE / "results/results.csv")))
+    by_q = defaultdict(dict)
+    for r in rows:
+        by_q[r["query_id"]][r["system"]] = r
+    rank = lambda r: int(r["rank"]) if r["rank"] else None
+    scored = {qid: s for qid, s in by_q.items()
+              if all(s[x]["status"] == "200" and s[x]["target_present"] == "1" for x in ("ours", "pantheon"))}
+    excluded = len(by_q) - len(scored)
+    rng = random.Random(0)
+
+    groups = defaultdict(list)
+    for qid, s in scored.items():
+        groups[(s["ours"]["set"], "all")].append(s)
+        groups[(s["ours"]["set"], s["ours"]["category"])].append(s)
+    summary, lines = {}, []
+    lines.append("| Set | Category | n | System | Hit@1 | Hit@5 | Hit@10 | MRR | Not found | Exact match (top score 1.0) |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    for (st, cat) in sorted(groups, key=lambda k: (k[0], k[1] != "all", k[1])):
+        g = groups[(st, cat)]
+        if cat != "all" and st in ("B", "D"):
+            continue  # per-vocabulary breakdown is not interesting here
+        for system in ("ours", "pantheon"):
+            m = metrics([rank(s[system]) for s in g])
+            exact = sum(1 for s in g if s[system]["top_score"] and float(s[system]["top_score"]) >= 0.9999) / len(g)
+            summary[f"{st}/{cat}/{system}"] = {**m, "exact_top": exact}
+            label = f"**{st}. {SETS[st]}**" if cat == "all" else ""
+            lines.append(f"| {label if system == 'ours' else ''} | {cat if system == 'ours' else ''} | "
+                         f"{m['n'] if system == 'ours' else ''} | {system} | {m['hit1']:.2f} | {m['hit5']:.2f} | "
+                         f"{m['hit10']:.2f} | **{m['mrr']:.3f}** | {m['not_found']:.2f} | {exact:.2f} |")
+
+    comp = ["| Set | n | MRR ours − pantheon (95% CI) | Hit@1 only ours / only pantheon | McNemar p |", "|---|---|---|---|---|"]
+    for st in sorted(SETS):
+        g = groups.get((st, "all"))
+        if not g:
+            continue
+        c = compare([(rank(s["ours"]), rank(s["pantheon"])) for s in g], rng)
+        summary[f"{st}/compare"] = c
+        comp.append(f"| {st}. {SETS[st]} | {len(g)} | {c['mrr_diff']:+.3f} ({c['ci_low']:+.3f} to {c['ci_high']:+.3f}) | "
+                    f"{c['only_ours_hit1']} / {c['only_pantheon_hit1']} | {c['mcnemar_p']:.3g} |")
+
+    lat = ["| System | p50 | p95 | max |", "|---|---|---|---|"]
+    for system in ("ours", "pantheon"):
+        v = [float(r["latency_s"]) for r in rows if r["system"] == system and r["status"] == "200"]
+        lat.append(f"| {system} | {pct(v, 50):.2f} s | {pct(v, 95):.2f} s | {max(v):.2f} s |")
+        summary[f"latency/{system}"] = {"p50": pct(v, 50), "p95": pct(v, 95), "max": max(v)}
+
+    missing = defaultdict(int)
+    for qid, s in by_q.items():
+        for x in ("ours", "pantheon"):
+            if s[x]["status"] != "200":
+                missing[f"{x} error"] += 1
+            elif s[x]["target_present"] == "0":
+                missing[f"target not in {x}"] += 1
+
+    block = "\n".join([
+        "<!-- RESULTS:START (generated by report.py) -->",
+        f"Scored queries: **{len(scored)}** of {len(by_q)}. Excluded {excluded}: "
+        + (", ".join(f"{k} {v}" for k, v in sorted(missing.items())) or "none") + ".",
+        "", "### Retrieval", "", *lines, "", "### Paired comparison", "", *comp, "",
+        "### Latency (`/api/search_standard`, limit 100, as measured from the VM)", "", *lat,
+        "<!-- RESULTS:END -->"])
+    readme = HERE / "README.md"
+    text = readme.read_text()
+    a, b = text.index("<!-- RESULTS:START"), text.index("<!-- RESULTS:END -->") + len("<!-- RESULTS:END -->")
+    readme.write_text(text[:a] + block + text[b:])
+    (HERE / "results/summary.json").write_text(json.dumps(summary, indent=1))
+    print(block)
+
+
+if __name__ == "__main__":
+    main()

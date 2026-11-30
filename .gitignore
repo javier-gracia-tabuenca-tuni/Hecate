@@ -93,3 +93,5 @@ __pycache__/
 
 
 .scratchpad
+# Benchmark raw API responses (large; regenerate with run_benchmark.py)
+BENCHMARK/results/raw/

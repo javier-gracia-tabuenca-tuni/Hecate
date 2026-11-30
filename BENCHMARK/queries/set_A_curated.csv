@@ -1,0 +1,61 @@
+category,query,target_name
+lay,heart attack,Myocardial infarction
+lay,high blood pressure,Hypertensive disorder
+lay,pink eye,Conjunctivitis
+lay,shingles,Herpes zoster
+lay,water on the brain,Hydrocephalus
+lay,lazy eye,Amblyopia
+lay,collapsed lung,Pneumothorax
+lay,brittle bones,Osteoporosis
+lay,ringing in the ears,Tinnitus
+lay,bed sores,Pressure ulcer
+lay,athlete's foot,Tinea pedis
+lay,cold sore,Herpes labialis
+lay,whooping cough,Pertussis
+lay,german measles,Rubella
+lay,sugar diabetes,Diabetes mellitus
+eponym,Hashimoto's,Hashimoto thyroiditis
+eponym,Graves,Graves' disease
+eponym,Parkinson's,Parkinson's disease
+eponym,Alzheimer's,Alzheimer's disease
+eponym,Crohn's,Crohn's disease
+eponym,Lyme,Lyme disease
+eponym,Bell's,Bell's palsy
+eponym,Raynaud's,Raynaud's phenomenon
+eponym,Guillain Barre,Guillain-Barré syndrome
+eponym,Paget's of bone,Paget's disease of bone
+eponym,Sjogren's,Sjögren's syndrome
+eponym,Meniere's,Ménière's disease
+eponym,Tourette's,Gilles de la Tourette's syndrome
+eponym,Wilson's,Hepatolenticular degeneration
+eponym,Addison's,Addison's disease
+abbreviation,MI,Myocardial infarction
+abbreviation,CHF,Congestive heart failure
+abbreviation,COPD,Chronic obstructive pulmonary disease
+abbreviation,DVT,Deep venous thrombosis
+abbreviation,UTI,Urinary tract infectious disease
+abbreviation,GERD,Gastroesophageal reflux disease
+abbreviation,AFib,Atrial fibrillation
+abbreviation,CKD,Chronic kidney disease
+abbreviation,T2DM,Type 2 diabetes mellitus
+abbreviation,TIA,Transient cerebral ischemia
+abbreviation,ADHD,Attention deficit hyperactivity disorder
+abbreviation,BPH,Benign prostatic hyperplasia
+abbreviation,OSA,Obstructive sleep apnea syndrome
+abbreviation,PCOS,Polycystic ovary syndrome
+abbreviation,IBS,Irritable bowel syndrome
+misspelling,diabetis,Diabetes mellitus
+misspelling,pnemonia,Pneumonia
+misspelling,asthama,Asthma
+misspelling,hipertension,Hypertensive disorder
+misspelling,schizofrenia,Schizophrenia
+misspelling,epilepsey,Epilepsy
+misspelling,cirrosis of liver,Cirrhosis of liver
+misspelling,appendisitis,Appendicitis
+misspelling,migrane,Migraine
+misspelling,bronchitus,Bronchitis
+misspelling,psoriasys,Psoriasis
+misspelling,gastroentritis,Gastroenteritis
+misspelling,osteoporsis,Osteoporosis
+misspelling,diverticulitus,Diverticulitis
+misspelling,artritis,Arthritis
