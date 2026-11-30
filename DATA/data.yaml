@@ -38,7 +38,8 @@ embeddings:
   model: gemini-embedding-001
   dimensions: 768            # outputDimensionality
   document_task_type: RETRIEVAL_DOCUMENT
-  query_task_type: RETRIEVAL_QUERY
+  # Queries embedded like the stored names (symmetric); see PLAN/embeddingSettingComparison.md
+  query_task_type: RETRIEVAL_DOCUMENT
   collections:
     concepts: concepts       # one point per distinct concept_name (was "meddra" in the original Hecate)
     synonyms: synonyms       # one point per distinct concept_synonym_name

@@ -14,6 +14,7 @@ If a target is not in the results, /api/concepts/{id} is checked to tell "missed
 "target not in that system's vocabulary".
 
 Standard library only. Usage: python3 run_benchmark.py [--ours URL] [--delay 1.0]
+  [--ours-name ours_rd --out results/results_rd.csv]   # another run of ours; pantheon responses are reused
 """
 
 import argparse
@@ -56,6 +57,9 @@ def main():
     ap.add_argument("--ours", default="http://localhost:8080/api")
     ap.add_argument("--pantheon", default="https://hecate.pantheon-hds.com/api")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests to pantheon")
+    ap.add_argument("--ours-name", default="ours",
+                    help="raw-response folder for our system, to keep runs with different settings apart")
+    ap.add_argument("--out", default="results/results.csv")
     args = ap.parse_args()
     systems = {"ours": args.ours, "pantheon": args.pantheon}
 
@@ -68,7 +72,7 @@ def main():
     for i, q in enumerate(queries, 1):
         targets = [int(t) for t in q["target_ids"].split("|")]
         for system, base in systems.items():
-            raw = HERE / f"results/raw/{system}/{q['query_id']}.json"
+            raw = HERE / f"results/raw/{args.ours_name if system == 'ours' else system}/{q['query_id']}.json"
             raw.parent.mkdir(parents=True, exist_ok=True)
             if raw.exists():
                 cached = json.loads(raw.read_text())
@@ -103,13 +107,13 @@ def main():
             print(f"[{time.strftime('%H:%M:%S')}] {i}/{len(queries)} queries ({time.time() - t0:.0f}s)", flush=True)
             exists_cache_path.write_text(json.dumps(exists))
 
-    with open(HERE / "results/results.csv", "w", newline="") as f:
+    with open(HERE / args.out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out_rows[0]))
         w.writeheader()
         w.writerows(out_rows)
     exists_cache_path.write_text(json.dumps(exists))
     errors = sum(1 for r in out_rows if r["status"] != 200)
-    print(f"Wrote {len(out_rows)} rows to results/results.csv ({errors} non-200 responses)")
+    print(f"Wrote {len(out_rows)} rows to {args.out} ({errors} non-200 responses)")
 
 
 if __name__ == "__main__":

@@ -68,6 +68,7 @@ ENV GOOGLE_CLOUD_LOCATION="europe-west1"
 # Query embeddings; must match DATA/data.yaml (embeddings.model / dimensions)
 ENV EMBEDDING_MODEL="gemini-embedding-001"
 ENV EMBEDDING_DIMENSIONS="768"
+ENV EMBEDDING_QUERY_TASK_TYPE="RETRIEVAL_DOCUMENT"
 ENV GOOGLE_APPLICATION_CREDENTIALS="/run/secrets/gcp-sa-key.json"
 ENV UMLS_API_KEY="your-umls-api-key"
 ENV RUST_LOG="info"

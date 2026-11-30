@@ -8,6 +8,9 @@ use std::time::Duration;
 // Must match the model and dimensions used to build the Qdrant collections (DATA/data.yaml)
 const DEFAULT_EMBEDDING_MODEL: &str = "gemini-embedding-001";
 const DEFAULT_EMBEDDING_DIMENSIONS: u32 = 768;
+// Queries are embedded like the stored names (symmetric); this beat RETRIEVAL_QUERY in
+// PLAN/embeddingSettingComparison.md
+const DEFAULT_QUERY_TASK_TYPE: &str = "RETRIEVAL_DOCUMENT";
 
 // /api/search embeds the same query for both collections (concurrently); cache to call Vertex AI once
 static EMBEDDING_CACHE: LazyLock<Cache<String, Vec<f32>>> = LazyLock::new(|| {
@@ -57,6 +60,8 @@ async fn fetch_embeddings_uncached(input: &str) -> Result<Vec<f32>> {
 
     let model = std::env::var("EMBEDDING_MODEL")
         .unwrap_or_else(|_| DEFAULT_EMBEDDING_MODEL.to_string());
+    let task_type = std::env::var("EMBEDDING_QUERY_TASK_TYPE")
+        .unwrap_or_else(|_| DEFAULT_QUERY_TASK_TYPE.to_string());
     let dimensions = std::env::var("EMBEDDING_DIMENSIONS")
         .ok()
         .and_then(|d| d.parse::<u32>().ok())
@@ -67,7 +72,7 @@ async fn fetch_embeddings_uncached(input: &str) -> Result<Vec<f32>> {
     );
 
     let body = serde_json::json!({
-        "instances": [{"content": input, "task_type": "RETRIEVAL_QUERY"}],
+        "instances": [{"content": input, "task_type": task_type}],
         "parameters": {"outputDimensionality": dimensions}
     });
 
