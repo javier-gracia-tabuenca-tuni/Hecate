@@ -160,19 +160,17 @@ set. Run 1 embedded queries as `RETRIEVAL_QUERY`; run 2 changes only the query t
   for ours, most of them from MedDRA, CIEL and UK Biobank exact matches.
 - Latency p50 1.42 s (run 1: 1.52 s).
 
-## Task-type experiment (gemini-embedding-001)
+## Embedding settings experiment (task types, dimensions, gemini-embedding-2)
 
 `task_type_experiment.py` re-ranks each set A and C query's hard candidates (expected concept + top 20 of both
-systems) under every task-type combination; results in [`results/task_types.md`](results/task_types.md).
+systems; 611 queries, 14,934 names) under each setting; results in [`results/task_types.md`](results/task_types.md),
+summary and decision in `PLAN/embeddingSettingComparison.md`.
 
-- Our current asymmetric pair (`RETRIEVAL_QUERY` → `RETRIEVAL_DOCUMENT`) is among the worst on set A (MRR 0.625;
-  lay terms 0.378).
-- **`RETRIEVAL_DOCUMENT` for the query too** (symmetric, like OpenAI) gives A 0.702 (lay 0.610, eponyms 0.740) and
-  C 0.987. It's API-only, because the stored names are already `RETRIEVAL_DOCUMENT`.
-- `CLASSIFICATION` (A 0.705) and `SEMANTIC_SIMILARITY` (C 0.989) on both sides are similar, but need a full rebuild.
-- More dimensions give no gain: `RETRIEVAL_DOCUMENT` both scores A 0.702 / 0.704 / 0.700 / 0.700 at 768 / 1024 / 1536 / 3072
-  dims (C 0.987 at every size). The current pair at 3072 is no better than at 768.
-- No task type fixes abbreviations (0.49–0.71): they need more vocabulary or synonyms and the concept-code fix.
+- gemini-embedding-001: symmetric `RETRIEVAL_DOCUMENT` (current, A 0.585) beats the asymmetric pair (A 0.531); other
+  symmetric task types are close; dimensions (768–3072) make no difference.
+- **gemini-embedding-2 with the `task: sentence similarity` prefix on both sides: A 0.671** (+0.087, 95% CI +0.058 to
+  +0.116; abbreviations +0.17, eponyms +0.13), set C unchanged. Google's search recipe for it (query/document
+  prefixes) is worse (A 0.556). The pool comes from the other models' results, so a full rebuild is needed to confirm.
 
 ## Notes
 
