@@ -128,6 +128,31 @@ through Postgres and reads full-precision vectors from disk for the rescore. See
   Biobank don't). They are re-embedded by the build as new names and synonyms.
 - Re-run set A after these changes; add ablations (names only vs names + synonyms, rescore on/off).
 
+## Run 2: queries as `RETRIEVAL_DOCUMENT` (symmetric)
+
+The results section above is run 1, with queries embedded as `RETRIEVAL_QUERY`. Run 2 changes only the query task type
+(`EMBEDDING_QUERY_TASK_TYPE=RETRIEVAL_DOCUMENT`) and reuses pantheon's cached responses. Full comparison:
+[`results/runs_comparison.md`](results/runs_comparison.md); per-query details: [`results/results_rd.md`](results/results_rd.md).
+
+| Set | ours run 1 | ours run 2 (symmetric) | pantheon |
+|---|---|---|---|
+| A. Curated (all) | 0.677 | 0.732 | **0.880** |
+| &nbsp;&nbsp;abbreviations | 0.511 | 0.444 | **0.875** |
+| &nbsp;&nbsp;eponyms | 0.622 | 0.769 | **0.894** |
+| &nbsp;&nbsp;lay terms | 0.691 | 0.752 | **0.754** |
+| &nbsp;&nbsp;misspellings | 0.876 | 0.967 | **1.000** |
+| B. ICD names | **1.000** | **1.000** | **1.000** |
+| C. Perturbed | 0.969 | **0.987** | 0.978 |
+| D. Finnish | **1.000** | **1.000** | 0.304 |
+
+- **Symmetric queries help.** Set A goes from 0.677 to 0.732 (eponyms +0.15, misspellings +0.09, lay terms +0.06, now
+  level with pantheon). Set C goes from 0.969 to 0.987, now slightly ahead of pantheon (not significant, p = 0.39).
+- **Abbreviations get slightly worse** (0.511 → 0.444). They depend on vocabulary coverage and the concept-code
+  lookup, not the embedding (see the analysis above).
+- **The remaining set A gap to pantheon** (−0.148, p = 0.007) is mostly abbreviations: 13 Hit@1 wins for pantheon vs 2
+  for ours, most of them from MedDRA, CIEL and UK Biobank exact matches.
+- Latency p50 1.42 s (run 1: 1.52 s).
+
 ## Task-type experiment (gemini-embedding-001)
 
 `task_type_experiment.py` re-ranks each set A and C query's hard candidates (expected concept + top 20 of both
