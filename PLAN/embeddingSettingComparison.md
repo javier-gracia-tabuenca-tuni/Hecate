@@ -182,7 +182,44 @@ Paired difference vs the current setting (MRR, 95% bootstrap CI; Hit@1 wins new 
 5. **Caveat (as above):** this re-ranks a fixed candidate pool. In the full 8M index the prefixed vectors may meet
    other near misses. Confirm with a rebuild and a full benchmark run.
 
-**Cost of adopting it:** a full rebuild with gemini-embedding-001 and `Medical term: ` prepended to every name and
+### Which label?
+
+`Medical term:` was a first guess, so 15 labels were compared with gemini-embedding-001 (`RETRIEVAL_DOCUMENT` both,
+768 dims, same label on both sides), sorted by set A:
+
+| Label (`{text}` = the term) | A (all) | Abbrev. | Eponyms | Lay terms | Misspell. | C | A vs `Medical term:` (95% CI) |
+|---|---|---|---|---|---|---|---|
+| `Clinical term: {text}` | **0.750 (0.61)** | 0.749 | **0.723** | 0.649 | 0.878 | 0.989 | +0.009 (−0.005 to +0.022) |
+| `Medical term: {text}` | 0.741 (0.59) | 0.724 | 0.700 | **0.659** | 0.878 | 0.991 | – |
+| `Clinical concept: {text}` | 0.727 (0.57) | **0.772** | 0.709 | 0.555 | 0.876 | 0.986 | −0.014 (−0.033 to +0.003) |
+| `Medical terminology: {text}` | 0.719 (0.57) | 0.719 | 0.694 | 0.578 | 0.884 | **0.995** | −0.023 (−0.038 to −0.008) |
+| `Medical term (may be an abbreviation, synonym or misspelling): {text}` | 0.717 (0.57) | 0.704 | 0.670 | 0.612 | 0.878 | 0.993 | −0.024 (−0.041 to −0.008) |
+| `Medical concept: {text}` | 0.710 (0.56) | 0.716 | 0.685 | 0.551 | 0.887 | **0.995** | −0.031 (−0.049 to −0.016) |
+| `Diagnosis: {text}` | 0.710 (0.57) | 0.758 | 0.710 | 0.521 | 0.856 | 0.989 | −0.031 (−0.052 to −0.011) |
+| `In medicine, {text}` | 0.708 (0.56) | 0.719 | 0.654 | 0.577 | 0.880 | 0.988 | −0.033 (−0.052 to −0.015) |
+| `SNOMED CT term: {text}` | 0.703 (0.55) | 0.638 | 0.668 | 0.607 | **0.895** | 0.993 | −0.038 (−0.057 to −0.020) |
+| `Medical: {text}` | 0.693 (0.55) | 0.674 | 0.682 | 0.545 | 0.873 | 0.983 | −0.048 (−0.070 to −0.027) |
+| `Medical condition, procedure, drug or measurement: {text}` | 0.692 (0.55) | 0.709 | 0.679 | 0.519 | 0.864 | 0.988 | −0.049 (−0.067 to −0.031) |
+| `Medicine: {text}` | 0.692 (0.55) | 0.696 | 0.689 | 0.510 | 0.875 | 0.985 | −0.049 (−0.071 to −0.028) |
+| `{text} (medical term)` | 0.678 (0.52) | 0.726 | 0.682 | 0.499 | 0.811 | 0.986 | −0.063 (−0.085 to −0.041) |
+| `Healthcare: {text}` | 0.635 (0.50) | 0.555 | 0.600 | 0.514 | 0.868 | 0.984 | −0.106 (−0.131 to −0.082) |
+| `OMOP concept: {text}` | 0.630 (0.50) | 0.587 | 0.639 | 0.438 | 0.859 | 0.982 | −0.111 (−0.138 to −0.087) |
+
+1. **`Clinical term:` and `Medical term:` are tied for best** (difference +0.009, CI −0.005 to +0.022). Every
+   other label is significantly worse on set A.
+2. **"term" works better than "concept"** ("Medical concept" −0.031, "Clinical concept" −0.014), and short beats
+   long: listing domains or warning about abbreviations and misspellings both make it worse.
+3. **Vocabulary names hurt:** "OMOP concept" and "Healthcare" are the worst (≈ −0.11), "SNOMED CT term" −0.038. The
+   model knows little about "OMOP", and the label then adds noise rather than domain context.
+4. **The label must come first:** `{text} (medical term)` is −0.063.
+5. `Diagnosis:` helps abbreviations but hurts lay terms, and would bias the drugs, procedures and measurements that
+   set A doesn't test.
+
+With 15 labels tried on the same queries, the top one is partly luck, so the top two are treated as equal.
+**Selected: `Clinical term: `**, nominally best on set A, Hit@1 (0.61), abbreviations and eponyms. `Medical term:` is
+an equally good alternative (better on lay terms).
+
+**Cost of adopting it:** a full rebuild with gemini-embedding-001 and `Clinical term: ` prepended to every name and
 synonym (and to queries in the API). It uses the existing pipeline: 250 texts per request, the EU regions, about 4 h.
 Cost is about €20–25: the 3 extra tokens per text add roughly 20–30% to the €19.38 of the first build. No model
 change and no new endpoint are needed.
@@ -203,7 +240,7 @@ Not worth doing: a gemini-embedding-001 rebuild with `SEMANTIC_SIMILARITY` or `C
 or more dimensions.
 
 **Recommended next step: rebuild with gemini-embedding-001, `RETRIEVAL_DOCUMENT` on both sides, 768 dims, and
-`Medical term: ` prepended to every stored text and every query** (see Instruction-tuning). It is the best setting
-tested (set A +0.157 on the hard candidates), equal to the best gemini-embedding-2 setting, and keeps the current
+`Clinical term: ` prepended to every stored text and every query** (see Instruction-tuning). It is the best setting
+tested (set A 0.585 → 0.750 on the hard candidates; `Medical term:` 0.741 is equivalent), at least as good as the best gemini-embedding-2 setting (0.741), and keeps the current
 pipeline and costs. Confirm with the full benchmark after the rebuild. It doesn't replace the concept-code lookup fix
 or the extra vocabularies, which address the abbreviation gap to Pantheon directly.

@@ -82,6 +82,11 @@ CONFIGS = [  # (label, query task type, document task type, dims[, model[, text 
      G2_SIM.format("Medical concept (diagnosis, procedure, drug or abbreviation): {}"),
      G2_SIM.format("Medical concept (diagnosis, procedure, drug or abbreviation): {}"), 768, G2),
 ]
+LABELS = ["Medical term: {}", "Clinical term: {}", "Medical concept: {}", "Clinical concept: {}", "Medical: {}",
+          "Medicine: {}", "Medical terminology: {}", "Healthcare: {}", "Diagnosis: {}", "In medicine, {}",
+          "SNOMED CT term: {}", "OMOP concept: {}", "Medical condition, procedure, drug or measurement: {}",
+          "Medical term (may be an abbreviation, synonym or misspelling): {}", "{} (medical term)"]
+CONFIGS += [(f"001 label: {lab}", "RETRIEVAL_DOCUMENT", "RETRIEVAL_DOCUMENT", 768, MODEL, lab) for lab in LABELS]
 
 clients = [genai.Client(vertexai=True, project=CFG["gcp"]["project"], location=loc) for loc in LOCATIONS]
 g2_client = genai.Client(vertexai=True, project=CFG["gcp"]["project"], location="eu")
