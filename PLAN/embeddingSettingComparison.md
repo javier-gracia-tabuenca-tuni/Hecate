@@ -91,7 +91,7 @@ they are. It's the best or tied-best setting and needs no rebuild: only the API'
 (`EMBEDDING_QUERY_TASK_TYPE`, default `RETRIEVAL_DOCUMENT`). The full-index benchmark result with this setting is in
 `BENCHMARK/README.md`.
 
-**Confirmed on the full index** (benchmark run 2, `BENCHMARK/results/runs_comparison.md`): set A 0.677 → 0.732
+**Confirmed on the full index** (benchmark run 2 on the first 608 queries, `BENCHMARK/results/archive/runs_comparison_608q.md`): set A 0.677 → 0.732
 (eponyms 0.622 → 0.769, misspellings 0.876 → 0.967, lay terms 0.691 → 0.752), set C 0.969 → 0.987 (now slightly
 ahead of pantheon's 0.978). Abbreviations dropped slightly (0.511 → 0.444); they depend on vocabulary coverage and
 the concept-code lookup, not the embedding.
