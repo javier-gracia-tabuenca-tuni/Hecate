@@ -59,3 +59,367 @@ misspelling,gastroentritis,Gastroenteritis
 misspelling,osteoporsis,Osteoporosis
 misspelling,diverticulitus,Diverticulitis
 misspelling,artritis,Arthritis
+lay,stomach flu,Gastroenteritis
+lay,acid reflux,Gastroesophageal reflux disease
+lay,high cholesterol,Hypercholesterolemia
+lay,low blood sugar,Hypoglycemia
+lay,high blood sugar,Hyperglycemia
+lay,kidney stones,Kidney stone
+lay,gallstones,Cholelithiasis
+lay,hives,Urticaria
+lay,nosebleed,Epistaxis
+lay,fainting,Syncope
+lay,feeling dizzy,Dizziness
+lay,bad breath,Halitosis
+lay,hair loss,Alopecia
+lay,baldness,Alopecia
+lay,runny nose,Rhinorrhea
+lay,throat pain,Sore throat
+lay,blood clot in the leg,Deep venous thrombosis
+lay,blood clot in the lung,Pulmonary embolism
+lay,stroke,Cerebrovascular accident
+lay,mini stroke,Transient cerebral ischemia
+lay,weak heart,Heart failure
+lay,irregular heartbeat,Cardiac arrhythmia
+lay,racing heart,Tachycardia
+lay,slow heartbeat,Bradycardia
+lay,pain in the chest,Chest pain
+lay,shortness of breath,Dyspnea
+lay,flu,Influenza
+lay,common cold,Common cold
+lay,strep throat,Streptococcal sore throat
+lay,ear infection,Otitis media
+lay,swimmer's ear,Otitis externa
+lay,tooth decay,Dental caries
+lay,gum disease,Periodontal disease
+lay,underactive thyroid,Hypothyroidism
+lay,overactive thyroid,Hyperthyroidism
+lay,swollen thyroid,Goiter
+lay,bladder infection,Cystitis
+lay,kidney infection,Pyelonephritis
+lay,yeast infection,Candidiasis
+lay,head lice,Pediculosis capitis
+lay,ringworm,Tinea corporis
+lay,warts,Viral wart
+lay,pimples,Acne vulgaris
+lay,bruise,Contusion
+lay,sprained ankle,Sprain of ankle
+lay,broken hip,Fracture of hip
+lay,slipped disc,Intervertebral disc prolapse
+lay,lower back pain,Low back pain
+lay,pins and needles,Paresthesia
+lay,trouble sleeping,Insomnia
+lay,feeling depressed,Depressive disorder
+lay,panic attacks,Panic disorder
+lay,bedwetting,Nocturnal enuresis
+lay,leaking urine,Urinary incontinence
+lay,enlarged prostate,Benign prostatic hyperplasia
+lay,impotence,Erectile dysfunction
+lay,miscarriage,Spontaneous abortion
+lay,piles,Hemorrhoids
+lay,blocked bowel,Intestinal obstruction
+lay,the runs,Diarrhea
+lay,stomach ulcer,Gastric ulcer
+lay,inflamed appendix,Appendicitis
+lay,groin hernia,Inguinal hernia
+lay,water retention,Edema
+lay,hardening of the arteries,Arteriosclerosis
+lay,blood poisoning,Sepsis
+lay,lockjaw,Tetanus
+lay,glandular fever,Infectious mononucleosis
+lay,cloudy lens in the eye,Cataract
+lay,short-sightedness,Myopia
+lay,long-sightedness,Hypermetropia
+lay,cross-eyed,Strabismus
+lay,going deaf,Hearing loss
+lay,shaking palsy,Parkinson's disease
+lay,falling sickness,Epilepsy
+lay,consumption,Pulmonary tuberculosis
+lay,tennis elbow,Lateral epicondylitis
+lay,frozen shoulder,Adhesive capsulitis of shoulder
+lay,yellow skin,Jaundice
+lay,travel sickness,Motion sickness
+lay,swollen glands,Lymphadenopathy
+lay,stye,Hordeolum
+lay,bunion,Hallux valgus
+lay,flat feet,Pes planus
+lay,joint pain,Arthralgia
+lay,muscle pain,Myalgia
+lay,blood in urine,Hematuria
+lay,coughing up blood,Hemoptysis
+lay,vomiting blood,Hematemesis
+lay,being overweight,Obesity
+lay,high temperature,Fever
+lay,dry eyes,Dry eye syndrome
+lay,itchy skin,Pruritus of skin
+eponym,Huntington's,Huntington's chorea
+eponym,Down's,Down syndrome
+eponym,Marfan's,Marfan's syndrome
+eponym,Klinefelter's,Klinefelter's syndrome
+eponym,Turner's,Turner syndrome
+eponym,Asperger's,Asperger's disorder
+eponym,Kawasaki,Mucocutaneous lymph node syndrome
+eponym,Kaposi's,Kaposi's sarcoma
+eponym,Burkitt's,Burkitt's lymphoma
+eponym,Wilms,Nephroblastoma
+eponym,Ewing's,Ewing's sarcoma
+eponym,Barrett's,Barrett's esophagus
+eponym,Dupuytren's,Dupuytren's contracture
+eponym,Osgood-Schlatter,Osgood-Schlatter's disease
+eponym,Perthes,Legg-Calvé-Perthes disease
+eponym,Peyronie's,Peyronie's disease
+eponym,Bechterew's,Ankylosing spondylitis
+eponym,Behcet's,Behçet's syndrome
+eponym,Reiter's,Reiter's disease
+eponym,Takayasu,Takayasu's disease
+eponym,Buerger's,Thromboangiitis obliterans
+eponym,Wegener's,Granulomatosis with polyangiitis
+eponym,Churg-Strauss,Eosinophilic granulomatosis with polyangiitis
+eponym,Goodpasture,Goodpasture's syndrome
+eponym,Henoch-Schonlein,Henoch-Schönlein purpura
+eponym,von Willebrand,von Willebrand disorder
+eponym,Christmas disease,Hereditary factor IX deficiency disease
+eponym,Fabry,Fabry's disease
+eponym,Gaucher,Gaucher's disease
+eponym,Tay-Sachs,Tay-Sachs disease
+eponym,Niemann-Pick,Niemann-Pick disease
+eponym,Pompe,"Glycogen storage disease, type II"
+eponym,Duchenne,Duchenne muscular dystrophy
+eponym,Becker,Becker muscular dystrophy
+eponym,Friedreich's,Friedreich's ataxia
+eponym,Lou Gehrig's,Amyotrophic lateral sclerosis
+eponym,Creutzfeldt-Jakob,Creutzfeldt-Jakob disease
+eponym,Pick's,Pick's disease
+eponym,Lewy body,Dementia with Lewy bodies
+eponym,Korsakoff,Korsakoff's psychosis
+eponym,Munchausen,Munchausen's syndrome
+eponym,Conn's,Primary aldosteronism
+eponym,Sheehan's,Sheehan syndrome
+eponym,Zollinger-Ellison,Zollinger-Ellison syndrome
+eponym,Budd-Chiari,Budd-Chiari syndrome
+eponym,Gilbert's,Gilbert's syndrome
+eponym,Mallory-Weiss,Mallory-Weiss syndrome
+eponym,Meckel's,Meckel's diverticulum
+eponym,Whipple's,Whipple's disease
+eponym,Alport,Alport syndrome
+eponym,Fanconi,Fanconi's anemia
+eponym,Waldenstrom,Waldenström macroglobulinemia
+eponym,Sezary,Sézary's disease
+eponym,Ehlers-Danlos,Ehlers-Danlos syndrome
+eponym,Scheuermann's,Scheuermann's disease
+eponym,Baker's cyst,Synovial cyst of popliteal space
+eponym,Morton's,Morton's metatarsalgia
+eponym,Colles',Colles' fracture
+eponym,Bennett's,Bennett's fracture
+eponym,Tietze,Tietze's disease
+eponym,Bornholm,Epidemic pleurodynia
+eponym,Horner's,Horner's syndrome
+eponym,Stevens-Johnson,Stevens-Johnson syndrome
+eponym,Lyell's,Toxic epidermal necrolysis
+eponym,Reye's,Reye's syndrome
+eponym,Rett,Rett's disorder
+eponym,Prader-Willi,Prader-Willi syndrome
+eponym,Angelman,Angelman syndrome
+eponym,Noonan,Noonan syndrome
+eponym,DiGeorge,DiGeorge syndrome
+eponym,Edwards,Trisomy 18
+eponym,Patau,Trisomy 13
+eponym,Fragile X,Fragile X syndrome
+eponym,Barlow's,Mitral valve prolapse
+eponym,Wolff-Parkinson-White,Wolff-Parkinson-White pattern
+eponym,Brugada,Brugada syndrome
+eponym,Dressler's,Postmyocardial infarction syndrome
+eponym,Prinzmetal,Prinzmetal angina
+eponym,Eisenmenger,Eisenmenger's syndrome
+eponym,Fallot,Tetralogy of Fallot
+eponym,Hirschsprung,Hirschsprung's disease
+eponym,Cushing,Cushing's syndrome
+eponym,Kahler's,Multiple myeloma
+eponym,Hansen's,Leprosy
+eponym,Weil's,Leptospirosis icterohemorrhagica
+eponym,Chagas,Chagas' disease
+eponym,Bright's,Glomerulonephritis
+eponym,Pott's,Tuberculosis of spine
+eponym,Ménétrier,Hypertrophic gastritis
+eponym,Hashimoto encephalopathy,Steroid-responsive encephalopathy associated with autoimmune thyroiditis
+abbreviation,PE,Pulmonary embolism
+abbreviation,HTN,Hypertensive disorder
+abbreviation,DM,Diabetes mellitus
+abbreviation,T1DM,Type 1 diabetes mellitus
+abbreviation,CAD,Coronary arteriosclerosis
+abbreviation,IHD,Ischemic heart disease
+abbreviation,ACS,Acute coronary syndrome
+abbreviation,STEMI,Acute ST segment elevation myocardial infarction
+abbreviation,NSTEMI,Acute non-ST segment elevation myocardial infarction
+abbreviation,HF,Heart failure
+abbreviation,AF,Atrial fibrillation
+abbreviation,SVT,Supraventricular tachycardia
+abbreviation,VT,Ventricular tachycardia
+abbreviation,PAD,Peripheral arterial disease
+abbreviation,AAA,Abdominal aortic aneurysm
+abbreviation,CVA,Cerebrovascular accident
+abbreviation,SAH,Subarachnoid hemorrhage
+abbreviation,ICH,Intracerebral hemorrhage
+abbreviation,MS,Multiple sclerosis
+abbreviation,ALS,Amyotrophic lateral sclerosis
+abbreviation,PD,Parkinson's disease
+abbreviation,AD,Alzheimer's disease
+abbreviation,RA,Rheumatoid arthritis
+abbreviation,OA,Osteoarthritis
+abbreviation,SLE,Systemic lupus erythematosus
+abbreviation,AS,Ankylosing spondylitis
+abbreviation,PMR,Polymyalgia rheumatica
+abbreviation,GCA,Giant cell arteritis
+abbreviation,IBD,Inflammatory bowel disease
+abbreviation,UC,Ulcerative colitis
+abbreviation,CD,Crohn's disease
+abbreviation,PUD,Peptic ulcer
+abbreviation,NAFLD,Nonalcoholic fatty liver
+abbreviation,NASH,Nonalcoholic steatohepatitis
+abbreviation,HCC,Liver cell carcinoma
+abbreviation,NSCLC,Non-small cell lung cancer
+abbreviation,SCLC,Small cell carcinoma of lung
+abbreviation,CLL,Chronic lymphoid leukemia
+abbreviation,AML,Acute myeloid leukemia
+abbreviation,ALL,Acute lymphoid leukemia
+abbreviation,CML,Chronic myeloid leukemia
+abbreviation,MDS,Myelodysplastic syndrome
+abbreviation,NHL,Non-Hodgkin's lymphoma
+abbreviation,MM,Multiple myeloma
+abbreviation,ITP,Immune thrombocytopenia
+abbreviation,DIC,Disseminated intravascular coagulation
+abbreviation,HIT,Heparin-induced thrombocytopenia
+abbreviation,IDA,Iron deficiency anemia
+abbreviation,CF,Cystic fibrosis
+abbreviation,ARDS,Adult respiratory distress syndrome
+abbreviation,URTI,Upper respiratory infection
+abbreviation,LRTI,Lower respiratory tract infection
+abbreviation,CAP,Community acquired pneumonia
+abbreviation,TB,Tuberculosis
+abbreviation,HIV,Human immunodeficiency virus infection
+abbreviation,AIDS,Acquired immune deficiency syndrome
+abbreviation,HSV,Herpes simplex
+abbreviation,HPV,Human papilloma virus infection
+abbreviation,STI,Sexually transmitted infectious disease
+abbreviation,PID,Pelvic inflammatory disease
+abbreviation,AKI,Acute renal failure syndrome
+abbreviation,ESRD,End-stage renal disease
+abbreviation,PKD,Polycystic kidney disease
+abbreviation,ED,Erectile dysfunction
+abbreviation,PMS,Premenstrual tension syndrome
+abbreviation,PPH,Postpartum hemorrhage
+abbreviation,GDM,Gestational diabetes mellitus
+abbreviation,SIDS,Sudden infant death syndrome
+abbreviation,ASD,Autism spectrum disorder
+abbreviation,VSD,Ventricular septal defect
+abbreviation,PDA,Patent ductus arteriosus
+abbreviation,OCD,Obsessive-compulsive disorder
+abbreviation,PTSD,Posttraumatic stress disorder
+abbreviation,GAD,Generalized anxiety disorder
+abbreviation,MDD,Major depressive disorder
+abbreviation,BPD,Borderline personality disorder
+abbreviation,DKA,Diabetic ketoacidosis
+abbreviation,CRPS,Complex regional pain syndrome
+abbreviation,CTS,Carpal tunnel syndrome
+abbreviation,TMJ,Temporomandibular joint disorder
+abbreviation,BCC,Basal cell carcinoma of skin
+abbreviation,AMD,Age-related macular degeneration
+abbreviation,POAG,Primary open angle glaucoma
+abbreviation,LBP,Low back pain
+abbreviation,HZ,Herpes zoster
+abbreviation,CHD,Coronary heart disease
+abbreviation,RSV,Respiratory syncytial virus infection
+abbreviation,OSAS,Obstructive sleep apnea syndrome
+abbreviation,CMV,Cytomegalovirus infection
+misspelling,diarea,Diarrhea
+misspelling,hemorroids,Hemorrhoids
+misspelling,artheritis,Arthritis
+misspelling,rheumatoid arthritus,Rheumatoid arthritis
+misspelling,alzhiemers,Alzheimer's disease
+misspelling,parkinsons desease,Parkinson's disease
+misspelling,ashtma,Asthma
+misspelling,pnuemonia,Pneumonia
+misspelling,neumonia,Pneumonia
+misspelling,tuberculosys,Tuberculosis
+misspelling,influensa,Influenza
+misspelling,menengitis,Meningitis
+misspelling,encephalitus,Encephalitis
+misspelling,hepatitus,Hepatitis
+misspelling,cirrhossis,Cirrhosis of liver
+misspelling,pancreatitus,Pancreatitis
+misspelling,colitus,Colitis
+misspelling,gastritus,Gastritis
+misspelling,apendicitis,Appendicitis
+misspelling,brain hemmorhage,Cerebral hemorrhage
+misspelling,anurysm,Aneurysm
+misspelling,arrythmia,Cardiac arrhythmia
+misspelling,tachicardia,Tachycardia
+misspelling,bradicardia,Bradycardia
+misspelling,hypertention,Hypertensive disorder
+misspelling,hypotention,Hypotension
+misspelling,anemmia,Anemia
+misspelling,lukemia,Leukemia
+misspelling,limphoma,Malignant lymphoma
+misspelling,melanomma,Malignant melanoma
+misspelling,diabetic retinopaty,Diabetic retinopathy
+misspelling,glaucomma,Glaucoma
+misspelling,catarac,Cataract
+misspelling,conjuctivitis,Conjunctivitis
+misspelling,sinusitus,Sinusitis
+misspelling,tonsilitis,Tonsillitis
+misspelling,laryngitus,Laryngitis
+misspelling,otitis medea,Otitis media
+misspelling,dermatitus,Dermatitis
+misspelling,eczma,Eczema
+misspelling,psorisis,Psoriasis
+misspelling,urticarea,Urticaria
+misspelling,cellulitus,Cellulitis
+misspelling,osteoarthritus,Osteoarthritis
+misspelling,fibromyalga,Fibromyalgia
+misspelling,scoliossis,Scoliosis
+misspelling,sciatia,Sciatica
+misspelling,migrain,Migraine
+misspelling,epelepsy,Epilepsy
+misspelling,skitsophrenia,Schizophrenia
+misspelling,depresion,Depressive disorder
+misspelling,anxeity disorder,Anxiety disorder
+misspelling,bipolar disoder,Bipolar disorder
+misspelling,autisim,Autistic disorder
+misspelling,dimentia,Dementia
+misspelling,insomnea,Insomnia
+misspelling,obesitty,Obesity
+misspelling,hypothyroidisim,Hypothyroidism
+misspelling,hyperthyroidisim,Hyperthyroidism
+misspelling,gonorhea,Gonorrhea
+misspelling,syphillis,Syphilis
+misspelling,chlamidia,Chlamydial infection
+misspelling,herpies,Herpes simplex
+misspelling,shingels,Herpes zoster
+misspelling,chiken pox,Varicella
+misspelling,measels,Measles
+misspelling,rubela,Rubella
+misspelling,mumpps,Mumps
+misspelling,tetnus,Tetanus
+misspelling,malarea,Malaria
+misspelling,sepsys,Sepsis
+misspelling,septisemia,Septicemia
+misspelling,endocarditus,Endocarditis
+misspelling,pericarditus,Pericarditis
+misspelling,myocarditus,Myocarditis
+misspelling,cardiomyopaty,Cardiomyopathy
+misspelling,emphysima,Pulmonary emphysema
+misspelling,plurisy,Pleurisy
+misspelling,pnumothorax,Pneumothorax
+misspelling,embolisim,Embolism
+misspelling,thrombosys,Thrombosis
+misspelling,varicose vains,Varicose veins of lower extremity
+misspelling,gallstons,Cholelithiasis
+misspelling,kidney stonnes,Kidney stone
+misspelling,incontinance,Urinary incontinence
+misspelling,prostatitus,Prostatitis
+misspelling,endometriosys,Endometriosis
+misspelling,preclampsia,Pre-eclampsia
+misspelling,miscarrage,Spontaneous abortion
+misspelling,hernnia,Hernia
+misspelling,diabetis mellitus type 2,Type 2 diabetes mellitus
+misspelling,hipothyroidism,Hypothyroidism

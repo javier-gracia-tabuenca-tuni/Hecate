@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Compare benchmark runs of our system (different settings) with each other and with pantheon.
-Reads the summary JSON of each run and writes results/runs_comparison.md.
+Reads the summary JSON of each run and writes results/archive/runs_comparison_608q.md.
 
 Usage: python3 compare_runs.py [LABEL=SUMMARY_JSON ...]
-  default: previous=results/summary.json  symmetric=results/results_rd_summary.json
+  default: the two archived 608-query runs (results/archive/)
 """
 
 import json
@@ -19,8 +19,8 @@ KEYS = [("A/all", "A. Curated (all)"), ("A/abbreviation", "  abbreviations"), ("
 
 
 def main():
-    pairs = sys.argv[1:] or ["previous (RETRIEVAL_QUERY)=results/summary.json",
-                             "symmetric (RETRIEVAL_DOCUMENT)=results/results_rd_summary.json"]
+    pairs = sys.argv[1:] or ["run1 (RETRIEVAL_QUERY)=results/archive/run1_retrieval_query_608q/summary.json",
+                             "run2 (RETRIEVAL_DOCUMENT)=results/archive/run2_retrieval_document_608q/results_summary.json"]
     runs = {label: json.loads((HERE / path).read_text()) for label, path in (p.split("=", 1) for p in pairs)}
     first = next(iter(runs.values()))
     cols = [f"ours {label}" for label in runs] + ["pantheon"]
@@ -45,7 +45,7 @@ def main():
         out.append(f"| {st} | " + " | ".join(cells) + " |")
     out += ["", "Latency of ours (`/api/search_standard`): " + "; ".join(
         f"{label}: p50 {r['latency/ours']['p50']:.2f} s, p95 {r['latency/ours']['p95']:.2f} s" for label, r in runs.items())]
-    (HERE / "results/runs_comparison.md").write_text("\n".join(out) + "\n")
+    (HERE / "results/archive/runs_comparison_608q.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
 

@@ -15,6 +15,7 @@ Usage: python build_queries.py --vocab-dir DIR [--counts PATH] [--seed 42]
 
 import argparse
 import csv
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -72,6 +73,15 @@ def main():
         cands = con.execute("""SELECT concept_id, concept_name, vocabulary_id, domain_id FROM concept
             WHERE lower(concept_name) = lower(?) AND standard_concept = 'S' AND coalesce(invalid_reason, '') = ''
             ORDER BY (vocabulary_id = 'SNOMED') DESC, (domain_id = 'Condition') DESC""", [q["target_name"]]).fetchall()
+        if not cands:  # fall back to a synonym of a standard concept (e.g. "Chickenpox" -> Varicella)
+            cands = con.execute("""SELECT c.concept_id, c.concept_name, c.vocabulary_id, c.domain_id FROM synonym s
+                JOIN concept c ON c.concept_id = s.concept_id
+                WHERE lower(s.concept_synonym_name) = lower(?) AND c.standard_concept = 'S'
+                  AND coalesce(c.invalid_reason, '') = ''
+                ORDER BY (c.vocabulary_id = 'SNOMED') DESC, (c.domain_id = 'Condition') DESC""",
+                                [q["target_name"]]).fetchall()
+            if cands:
+                log(f"A: {q['target_name']!r} resolved via synonym to {cands[0][1]!r}")
         if not cands:
             log(f"A: UNRESOLVED target {q['target_name']!r} for {q['query']!r} (skipped)")
             continue
@@ -127,8 +137,9 @@ def main():
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["query_id", "set", "category", "query", "target_ids", "target_names", "exact_in_our_index"])
-        for i, (s, cat, q, tg) in enumerate(rows, 1):
-            w.writerow([f"{s}{i:04d}", s, cat, q, "|".join(str(t) for t, _ in tg),
+        for s, cat, q, tg in rows:
+            # stable id from the query text, so adding queries keeps the cached responses valid
+            w.writerow([f"{s}-{hashlib.md5(q.encode()).hexdigest()[:10]}", s, cat, q, "|".join(str(t) for t, _ in tg),
                         "|".join(n for _, n in tg), int(indexed_check(q))])
     log(f"Wrote {len(rows)} queries to {out}")
 
