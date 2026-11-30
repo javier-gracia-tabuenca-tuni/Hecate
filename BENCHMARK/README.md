@@ -128,6 +128,19 @@ through Postgres and reads full-precision vectors from disk for the rescore. See
   Biobank don't). They are re-embedded by the build as new names and synonyms.
 - Re-run set A after these changes; add ablations (names only vs names + synonyms, rescore on/off).
 
+## Task-type experiment (gemini-embedding-001)
+
+`task_type_experiment.py` re-ranks each set A and C query's hard candidates (expected concept + top 20 of both
+systems) under every task-type combination; results in [`results/task_types.md`](results/task_types.md).
+
+- Our current asymmetric pair (`RETRIEVAL_QUERY` → `RETRIEVAL_DOCUMENT`) is among the worst on set A (MRR 0.625;
+  lay terms 0.378).
+- **`RETRIEVAL_DOCUMENT` for the query too** (symmetric, like OpenAI) gives A 0.702 (lay 0.610, eponyms 0.740) and
+  C 0.987. It's API-only, because the stored names are already `RETRIEVAL_DOCUMENT`.
+- `CLASSIFICATION` (A 0.705) and `SEMANTIC_SIMILARITY` (C 0.989) on both sides are similar, but need a full rebuild.
+- 3072 dims gives no gain over 768.
+- No task type fixes abbreviations (0.49–0.71): they need more vocabulary or synonyms and the concept-code fix.
+
 ## Notes
 
 - **Scores are not comparable between systems.** Each embedding model spreads cosine scores differently (our close
