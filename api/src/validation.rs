@@ -522,6 +522,7 @@ async fn query_and_process_recommendations(
         .with_payload(true)
         .score_threshold(0.50)
         .limit(1000)
+        .params(crate::api::quantized_search_params())
         .query(recommend_query);
 
     match qdrant_client.query(query_points_builder).await {

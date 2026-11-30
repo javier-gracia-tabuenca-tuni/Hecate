@@ -12,8 +12,8 @@ use log::info;
 use qdrant_client::qdrant::condition::ConditionOneOf;
 use qdrant_client::qdrant::point_id::PointIdOptions;
 use qdrant_client::qdrant::{
-    Condition, Filter, GetPointsBuilder, PointId, RetrievedPoint, ScoredPoint, ScrollPointsBuilder,
-    SearchPointsBuilder,
+    Condition, Filter, GetPointsBuilder, PointId, QuantizationSearchParamsBuilder, RetrievedPoint,
+    ScoredPoint, ScrollPointsBuilder, SearchParams, SearchParamsBuilder, SearchPointsBuilder,
 };
 use qdrant_client::{Qdrant, qdrant};
 use serde::Deserialize;
@@ -21,6 +21,19 @@ use std::collections::HashMap;
 
 pub const CONCEPT_COLLECTION: &str = "concepts";
 pub const SYNONYMS_COLLECTION: &str = "synonyms";
+
+/// The collections keep int8 vectors in RAM and the float32 originals on disk.
+/// Search the int8 vectors for 2x the candidates, then rescore them with the originals,
+/// so ranking and scores are exact (see PLAN/embedingServiceComparison.md).
+pub fn quantized_search_params() -> SearchParams {
+    SearchParamsBuilder::default()
+        .quantization(
+            QuantizationSearchParamsBuilder::default()
+                .rescore(true)
+                .oversampling(2.0),
+        )
+        .build()
+}
 
 #[derive(Debug, Deserialize)]
 struct Parameters {
@@ -310,8 +323,25 @@ async fn search(
     };
     let mut to_return: Vec<SearchResponse> = Vec::new();
     let mut ids: Vec<String> = Vec::new();
+    // Synonyms have no in-memory index: exact (case-insensitive) matches come from the
+    // concept_name_lower payload index, so an exact synonym scores 1.0 like a concept name
+    let exact_synonyms: Vec<String> = if collection_name == SYNONYMS_COLLECTION {
+        find_by_concept_name_lower(client, lowercase_input.clone(), collection_name)
+            .await
+            .map_err(|e| actix_web::error::ErrorInternalServerError(e.to_string()))?
+            .iter()
+            .filter_map(|p| match p.id.as_ref().and_then(|id| id.point_id_options.as_ref()) {
+                Some(PointIdOptions::Uuid(uuid)) => Some(uuid.clone()),
+                _ => None,
+            })
+            .collect()
+    } else {
+        Vec::new()
+    };
     if let Some(existing) = opt_existing {
         existing.iter().for_each(|x| ids.push(x.to_string()));
+    } else if !exact_synonyms.is_empty() {
+        ids.extend(exact_synonyms);
     } else {
         info!("Nothing found in search index");
         let pg_client = state.pg_pool.get().await.map_err(PgError::PoolError)?;
@@ -551,7 +581,8 @@ async fn create_response_from_vector_db_ids(
             .search_points(
                 SearchPointsBuilder::new(collection_name, vector, 500)
                     .with_payload(true)
-                    .score_threshold(0.50),
+                    .score_threshold(0.50)
+                    .params(quantized_search_params()),
             )
             .await
             .map_err(|e| actix_web::error::ErrorInternalServerError(e.to_string()))?
@@ -697,7 +728,11 @@ async fn recommend(
 ) -> Result<Vec<ScoredPoint>, anyhow::Error> {
     let vector = fetch_embeddings(input).await?;
     Ok(client
-        .search_points(SearchPointsBuilder::new(collection_name, vector, limit).with_payload(true))
+        .search_points(
+            SearchPointsBuilder::new(collection_name, vector, limit)
+                .with_payload(true)
+                .params(quantized_search_params()),
+        )
         .await?
         .result)
 }

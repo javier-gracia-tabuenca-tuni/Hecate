@@ -39,7 +39,8 @@ import yaml
 from google import genai
 from google.genai import types
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, OptimizersConfigDiff, PayloadSchemaType, VectorParams
+from qdrant_client.models import (Distance, OptimizersConfigDiff, PayloadSchemaType, ScalarQuantization,
+                                  ScalarQuantizationConfig, ScalarType, VectorParams)
 
 DATA_DIR = Path(__file__).resolve().parents[2]
 CONFIG = yaml.safe_load(open(DATA_DIR / "data.yaml"))
@@ -192,6 +193,10 @@ def ensure_collection(qdrant: QdrantClient, name: str, fresh: bool):
             vectors_config=VectorParams(size=EMB["dimensions"], distance=Distance.COSINE, on_disk=True),
             on_disk_payload=True,
             optimizers_config=OptimizersConfigDiff(indexing_threshold=20000),
+            # int8 copy in RAM for fast search; the API rescores candidates with the originals
+            # (see PLAN/embedingServiceComparison.md)
+            quantization_config=ScalarQuantization(scalar=ScalarQuantizationConfig(
+                type=ScalarType.INT8, quantile=0.99, always_ram=True)),
         )
         # exact-name lookups in the API filter on this field
         qdrant.create_payload_index(name, "concept_name_lower", PayloadSchemaType.KEYWORD)

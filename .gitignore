@@ -90,3 +90,6 @@ qdrant_storage/
 
 # Python
 __pycache__/
+
+
+.scratchpad
