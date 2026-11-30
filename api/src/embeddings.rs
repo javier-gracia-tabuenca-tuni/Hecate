@@ -9,7 +9,7 @@ use std::time::Duration;
 const DEFAULT_EMBEDDING_MODEL: &str = "gemini-embedding-001";
 const DEFAULT_EMBEDDING_DIMENSIONS: u32 = 768;
 
-// /api/search embeds the same query for both collections; cache to call Vertex AI once
+// /api/search embeds the same query for both collections (concurrently); cache to call Vertex AI once
 static EMBEDDING_CACHE: LazyLock<Cache<String, Vec<f32>>> = LazyLock::new(|| {
     Cache::builder()
         .max_capacity(10_000)
@@ -33,12 +33,11 @@ struct PredictResponse {
 }
 
 pub async fn fetch_embeddings(input: &str) -> Result<Vec<f32>> {
-    if let Some(vector) = EMBEDDING_CACHE.get(input).await {
-        return Ok(vector);
-    }
-    let vector = fetch_embeddings_uncached(input).await?;
-    EMBEDDING_CACHE.insert(input.to_string(), vector.clone()).await;
-    Ok(vector)
+    // try_get_with: concurrent requests for the same text share one Vertex AI call
+    EMBEDDING_CACHE
+        .try_get_with(input.to_string(), fetch_embeddings_uncached(input))
+        .await
+        .map_err(|e| anyhow::anyhow!("{e:#}"))
 }
 
 async fn fetch_embeddings_uncached(input: &str) -> Result<Vec<f32>> {

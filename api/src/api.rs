@@ -249,14 +249,14 @@ async fn search_api(
     // Search concept names and synonyms (e.g. Finnish names) with the same parameters
     let parameters = Query::<Parameters>::from_query(req.query_string())?;
     let limit = parameters.limit.unwrap_or(100) as usize;
-    let names = search(parameters, state.clone(), CONCEPT_COLLECTION).await?;
-    let synonyms = search(
-        Query::<Parameters>::from_query(req.query_string())?,
-        state,
-        SYNONYMS_COLLECTION,
-    )
-    .await?;
-    Ok(Json(merge_search_results(names, synonyms, limit)))
+    // Both collections are searched concurrently; the query embedding is cached, so it is
+    // fetched from Vertex AI once
+    let synonym_parameters = Query::<Parameters>::from_query(req.query_string())?;
+    let (names, synonyms) = tokio::join!(
+        search(parameters, state.clone(), CONCEPT_COLLECTION),
+        search(synonym_parameters, state, SYNONYMS_COLLECTION),
+    );
+    Ok(Json(merge_search_results(names?, synonyms?, limit)))
 }
 
 /// Merges name and synonym results. Synonyms only help find concepts: each synonym hit
@@ -687,8 +687,10 @@ async fn find_by_concept_name_lower(
             ScrollPointsBuilder::new(collection).filter(Filter::must([Condition {
                 condition_one_of: Some(ConditionOneOf::Field(qdrant::FieldCondition {
                     key: "concept_name_lower".to_string(),
+                    // Keyword = exact match on the keyword index; a plain String converts to a
+                    // full-text match, which scans every payload (seconds instead of ms)
                     r#match: Some(qdrant::Match {
-                        match_value: Some(concept_name_lower.to_string().into()),
+                        match_value: Some(qdrant::r#match::MatchValue::Keyword(concept_name_lower)),
                     }),
                     range: None,
                     geo_bounding_box: None,
