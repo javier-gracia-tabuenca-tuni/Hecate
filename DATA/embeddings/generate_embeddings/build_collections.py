@@ -6,7 +6,8 @@ Build the Hecate Qdrant collections from the vocabulary CSVs.
   synonyms  one point per distinct concept_synonym_name  (CONCEPT_SYNONYM.csv joined to CONCEPT.csv)
 
 Each point's payload lists every concept that has that name. Names are embedded with
-Vertex AI (model and dimensions from DATA/data.yaml). The CSVs are read directly with
+Vertex AI (model, dimensions and text prefix from DATA/data.yaml; the prefix, e.g. "Clinical term: ",
+is only added to the embedded text, not to the payload). The CSVs are read directly with
 DuckDB (in-process), so no database server is needed.
 
 Point ids are uuid5(collection, name), so re-running or resuming overwrites instead of
@@ -271,6 +272,7 @@ def build(collection, con, qdrant, writer, embedder, limit, fresh, output_dir):
     else:
         resume_after = None
         stats = {"collection": collection, "model": EMB["model"], "dimensions": EMB["dimensions"],
+                 "text_prefix": EMB.get("text_prefix", ""),
                  "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                  "names_expected": count_names(con, collection), "names_embedded": 0,
                  "concepts_in_payloads": 0, "requests": 0, "retries": 0, "tokens": 0, "flushes": 0,
@@ -321,7 +323,7 @@ def build(collection, con, qdrant, writer, embedder, limit, fresh, output_dir):
         rows = list(itertools.islice(groups, want))
         if not rows:
             break
-        vectors = embedder.embed([r[0] for r in rows])
+        vectors = embedder.embed([EMB.get("text_prefix", "") + r[0] for r in rows])
         points = [{"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{collection}/{name}")), "vector": vec,
                    "payload": {"concept_name": name, "concept_name_lower": name.lower(), "concepts": concepts}}
                   for (name, concepts), vec in zip(rows, vectors)]
@@ -361,7 +363,7 @@ def main():
     args = ap.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    log(f"Model {EMB['model']} ({EMB['dimensions']}d), Vertex AI project {CONFIG['gcp']['project']}, "
+    log(f"Model {EMB['model']} ({EMB['dimensions']}d, prefix {EMB.get('text_prefix', '')!r}), Vertex AI project {CONFIG['gcp']['project']}, "
         f"regions {', '.join(EMB.get('build_locations') or [CONFIG['gcp']['location']])}")
     log(f"Qdrant {args.qdrant_url}, work dir {args.work_dir}, workers {args.workers}")
     con = open_vocabulary(args.work_dir)

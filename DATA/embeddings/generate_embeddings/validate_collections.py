@@ -187,7 +187,7 @@ The full run log is in `log.txt`.
 
 | | |
 |---|---|
-| Model | `{EMB['model']}`, {EMB['dimensions']} dims, task type `{EMB['document_task_type']}`, Vertex AI regions {', '.join(EMB.get('build_locations') or [CONFIG['gcp']['location']])} |
+| Model | `{EMB['model']}`, {EMB['dimensions']} dims, task type `{EMB['document_task_type']}`, text prefix `{EMB.get('text_prefix', '')!r}`, Vertex AI regions {', '.join(EMB.get('build_locations') or [CONFIG['gcp']['location']])} |
 | Started / finished (UTC) | {first} / {last} |
 | Total time | {sum(s["seconds"] for s in stats.values()) / 3600:.2f} h |
 | Estimated cost | **€ {sum(cost.values()):,.2f}** ({sum(s.get("tokens", 0) for s in stats.values()):,} tokens × ${price} per 1M tokens × {eur} EUR/USD; the GCP bill is authoritative) |

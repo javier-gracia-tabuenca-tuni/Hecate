@@ -40,6 +40,9 @@ embeddings:
   document_task_type: RETRIEVAL_DOCUMENT
   # Queries embedded like the stored names (symmetric); see PLAN/embeddingSettingComparison.md
   query_task_type: RETRIEVAL_DOCUMENT
+  # Instruction label prepended to every embedded text (stored names and queries; the API's
+  # EMBEDDING_TEXT_PREFIX must match). Not stored in the payload. See PLAN/embeddingSettingComparison.md
+  text_prefix: "Clinical term: "
   collections:
     concepts: concepts       # one point per distinct concept_name (was "meddra" in the original Hecate)
     synonyms: synonyms       # one point per distinct concept_synonym_name
