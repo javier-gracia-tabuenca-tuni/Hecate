@@ -46,7 +46,10 @@ G2_SIM = "task: sentence similarity | query: {}"
 G2_CLASS = "task: classification | query: {}"
 G2_CLUST = "task: clustering | query: {}"
 
-CONFIGS = [  # (label, query task type, document task type, dims[, model]); for gemini-embedding-2: text formats
+MED = "Medical term: {}"
+
+CONFIGS = [  # (label, query task type, document task type, dims[, model[, text format]]);
+    #          for gemini-embedding-2 the task types are text formats
     ("current: RETRIEVAL_QUERY → RETRIEVAL_DOCUMENT", "RETRIEVAL_QUERY", "RETRIEVAL_DOCUMENT", 768),
     ("RETRIEVAL_DOCUMENT both (symmetric, API-only)", "RETRIEVAL_DOCUMENT", "RETRIEVAL_DOCUMENT", 768),
     ("SEMANTIC_SIMILARITY both", "SEMANTIC_SIMILARITY", "SEMANTIC_SIMILARITY", 768),
@@ -67,6 +70,17 @@ CONFIGS = [  # (label, query task type, document task type, dims[, model]); for 
     ("g2: no prefix both", "{}", "{}", 768, G2),
     ("g2: search result query → document at 3072 dims", G2_QUERY, G2_DOC, 3072, G2),
     ("g2: document format both at 3072 dims", G2_DOC, G2_DOC, 3072, G2),
+    # instruction / domain prefixes, same text on both sides
+    ("001 RETRIEVAL_DOCUMENT both + 'Medical term:'", "RETRIEVAL_DOCUMENT", "RETRIEVAL_DOCUMENT", 768, MODEL, MED),
+    ("001 RETRIEVAL_DOCUMENT both + 'Medical term:' on the query only (no rebuild)", "RETRIEVAL_DOCUMENT",
+     "RETRIEVAL_DOCUMENT", 768, MODEL, MED, "{}"),
+    ("g2: 'Medical term:' (no task prefix) both", MED, MED, 768, G2),
+    ("g2: sentence similarity + 'Medical term:' both", G2_SIM.format(MED), G2_SIM.format(MED), 768, G2),
+    ("g2: custom task 'medical term similarity' both", "task: medical term similarity | query: {}",
+     "task: medical term similarity | query: {}", 768, G2),
+    ("g2: sentence similarity + full medical instruction both",
+     G2_SIM.format("Medical concept (diagnosis, procedure, drug or abbreviation): {}"),
+     G2_SIM.format("Medical concept (diagnosis, procedure, drug or abbreviation): {}"), 768, G2),
 ]
 
 clients = [genai.Client(vertexai=True, project=CFG["gcp"]["project"], location=loc) for loc in LOCATIONS]
@@ -90,7 +104,9 @@ def embed_g2(texts, fmt, dims):
     return a / np.linalg.norm(a, axis=1, keepdims=True)
 
 
-def embed(texts, task, dims, model=MODEL):
+def embed(texts, task, dims, model=MODEL, fmt=None, doc_fmt=None):
+    if fmt:
+        texts = [fmt.format(x) for x in texts]
     if model == G2:
         return embed_g2(texts, task, dims)
     """Embed many texts (250 per request, spread over regions); returns normalised vectors."""
@@ -149,8 +165,8 @@ def main():
     all_ranks = json.loads(ranks_path.read_text()) if ranks_path.exists() else {}
     for label, qt, dt, dims, *model in configs:
         t = time.time()
-        qv = embed(query_texts, qt, dims, *model)
-        dv = embed(doc_texts, dt, dims, *model)
+        qv = embed(query_texts, qt, dims, *model[:2])
+        dv = embed(doc_texts, dt, dims, *(model[:1] + model[2:3] if len(model) > 2 else model[:2]))
         index = {n: i for i, n in enumerate(doc_texts)}
         per = {}
         for (q, targets, pool), v in zip(items, qv):

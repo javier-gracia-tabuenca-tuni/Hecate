@@ -171,6 +171,9 @@ summary and decision in `PLAN/embeddingSettingComparison.md`.
 - **gemini-embedding-2 with the `task: sentence similarity` prefix on both sides: A 0.671** (+0.087, 95% CI +0.058 to
   +0.116; abbreviations +0.17, eponyms +0.13), set C unchanged. Google's search recipe for it (query/document
   prefixes) is worse (A 0.556). The pool comes from the other models' results, so a full rebuild is needed to confirm.
+- **Instruction prefix `Medical term: {text}` on both sides: A 0.741** with gemini-embedding-001 (+0.157, CI +0.128 to
+  +0.188; abbreviations 0.42 → 0.72), equal to gemini-embedding-2 with the same prefix. On the query only (no
+  rebuild) it helps abbreviations and eponyms but hurts misspellings. See "Instruction-tuning" in the plan doc.
 
 ## Notes
 

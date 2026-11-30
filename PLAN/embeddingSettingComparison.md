@@ -133,6 +133,60 @@ from one client, so ~18 h unless the quota allows more parallelism, or the Batch
 1M tokens on the Gemini API (Vertex AI price not verified), about €26 at our token count (vs €19.38 for
 gemini-embedding-001). The API would embed queries with the same prefix through the `eu` endpoint.
 
+## Instruction-tuning
+
+Both models are general-purpose: a short label like "PD" means Parkinson's disease, police department or pupillary
+distance. Idea: prepend a domain instruction to **both** the query and the stored name, e.g. `Medical term: PD` and
+`Medical term: Parkinson's disease`, so the vector is computed in the medical sense. This is the usual approach
+of instruction-tuned embedding models (E5-Mistral, GTE-Qwen, NV-Embed: `Instruct: … Query: …`; INSTRUCTOR:
+`Represent the medical term: …`). gemini-embedding-2's `task: … | query: …` prefix is the same mechanism, but Google
+documents only its fixed task names (search result, question answering, fact checking, code retrieval,
+classification, clustering, sentence similarity), with no domain tag and no statement on custom tasks.
+gemini-embedding-001 only has the fixed `task_type` list, so for it the instruction is plain text prepended to the
+input, which the model wasn't trained for.
+
+Same method and candidate pool as above (768 dims; symmetric unless stated):
+
+| Model and text format | A (all) | Abbrev. | Eponyms | Lay terms | Misspell. | C |
+|---|---|---|---|---|---|---|
+| 001 `RETRIEVAL_DOCUMENT`, `{text}` (current) | 0.585 (0.45) | 0.421 | 0.546 | 0.528 | 0.836 | 0.987 |
+| **001 `RETRIEVAL_DOCUMENT`, `Medical term: {text}` — recommended** | **0.741 (0.59)** | 0.724 | 0.700 | 0.659 | 0.878 | 0.991 |
+| 001 `RETRIEVAL_DOCUMENT`, `Medical term: {text}` on the query only (no rebuild) | 0.689 (0.53) | **0.751** | **0.787** | 0.516 | 0.716 | 0.977 |
+| 2: `task: sentence similarity \| query: {text}` (best without instruction) | 0.671 (0.53) | 0.590 | 0.675 | 0.569 | 0.852 | 0.982 |
+| 2: `Medical term: {text}` (no task prefix) | 0.702 (0.55) | 0.645 | 0.725 | 0.577 | 0.865 | 0.968 |
+| 2: `task: sentence similarity \| query: Medical term: {text}` | **0.741 (0.59)** | 0.710 | 0.667 | **0.689** | **0.888** | 0.993 |
+| 2: `task: medical term similarity \| query: {text}` (custom task) | 0.722 (0.57) | 0.694 | 0.694 | 0.648 | 0.850 | **0.995** |
+| 2: `task: sentence similarity \| query: Medical concept (diagnosis, procedure, drug or abbreviation): {text}` | 0.711 (0.57) | 0.712 | 0.662 | 0.586 | 0.881 | 0.992 |
+
+Paired difference vs the current setting (MRR, 95% bootstrap CI; Hit@1 wins new / current):
+
+| Set | 001 + `Medical term:` both | 2: sentence similarity + `Medical term:` | 001 + `Medical term:` query only |
+|---|---|---|---|
+| A (all) | **+0.157** (+0.128 to +0.188); 67 / 9 | +0.156 (+0.125 to +0.188); 70 / 12 | +0.104 (+0.064 to +0.144); 80 / 48 |
+| abbreviations | +0.303 (+0.227 to +0.378); 31 / 5 | +0.289 (+0.220 to +0.363); 29 / 3 | **+0.330** (+0.252 to +0.411); 36 / 4 |
+| eponyms | +0.154 (+0.093 to +0.220); 15 / 2 | +0.121 (+0.049 to +0.193); 14 / 7 | **+0.241** (+0.167 to +0.319); 28 / 2 |
+| lay terms | +0.131 (+0.083 to +0.185); 14 / 1 | **+0.161** (+0.104 to +0.221); 20 / 2 | −0.012 (−0.073 to +0.048); 9 / 13 |
+| misspellings | +0.043 (+0.013 to +0.077); 7 / 1 | **+0.053** (+0.023 to +0.090); 7 / 0 | −0.120 (−0.182 to −0.056); 7 / 29 |
+| C | +0.005 (−0.001 to +0.012); 2 / 0 | +0.006 (−0.007 to +0.018); 4 / 2 | −0.010 (−0.026 to +0.006); 2 / 6 |
+
+1. **The `Medical term:` prefix is the largest gain of any setting tested:** set A 0.585 → 0.741 with
+   gemini-embedding-001, abbreviations 0.42 → 0.72. It improves every category and doesn't hurt set C. Hit@1 changes
+   go 67 better vs 9 worse.
+2. **With the instruction, the model doesn't matter.** gemini-embedding-001 + `Medical term:` and gemini-embedding-2 +
+   sentence similarity + `Medical term:` are equal on set A (difference −0.001, CI −0.021 to +0.020). Most of
+   gemini-embedding-2's earlier advantage came from the domain context, not the model.
+3. **Short and simple works best.** A longer instruction (`Medical concept (diagnosis, procedure, drug or
+   abbreviation):`) or a custom task name is a bit worse than `Medical term:`.
+4. **Query only is a trade-off, not a fix.** Without a rebuild, prefixing just the query helps abbreviations and
+   eponyms the most (+0.33, +0.24) but breaks misspellings (−0.12): the query and stored texts no longer look alike.
+5. **Caveat (as above):** this re-ranks a fixed candidate pool. In the full 8M index the prefixed vectors may meet
+   other near misses. Confirm with a rebuild and a full benchmark run.
+
+**Cost of adopting it:** a full rebuild with gemini-embedding-001 and `Medical term: ` prepended to every name and
+synonym (and to queries in the API). It uses the existing pipeline: 250 texts per request, the EU regions, about 4 h.
+Cost is about €20–25: the 3 extra tokens per text add roughly 20–30% to the €19.38 of the first build. No model
+change and no new endpoint are needed.
+
 ## Decision
 
 **Current: embed queries with `RETRIEVAL_DOCUMENT`** (symmetric), keeping the stored names (`RETRIEVAL_DOCUMENT`, 768 dims) as
@@ -148,7 +202,8 @@ the concept-code lookup, not the embedding.
 Not worth doing: a gemini-embedding-001 rebuild with `SEMANTIC_SIMILARITY` or `CLASSIFICATION` (small or mixed gain),
 or more dimensions.
 
-**Candidate next step: rebuild with gemini-embedding-2, `task: sentence similarity` on both sides, 768 dims.** It is the
-only setting with a clear gain on set A (+0.087 on the hard candidates). Confirm with the full benchmark after the
-rebuild; it does not replace the concept-code lookup fix or the extra vocabularies, which address the abbreviation
-gap to Pantheon directly.
+**Recommended next step: rebuild with gemini-embedding-001, `RETRIEVAL_DOCUMENT` on both sides, 768 dims, and
+`Medical term: ` prepended to every stored text and every query** (see Instruction-tuning). It is the best setting
+tested (set A +0.157 on the hard candidates), equal to the best gemini-embedding-2 setting, and keeps the current
+pipeline and costs. Confirm with the full benchmark after the rebuild. It doesn't replace the concept-code lookup fix
+or the extra vocabularies, which address the abbreviation gap to Pantheon directly.
