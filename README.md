@@ -27,8 +27,8 @@ This fork runs Hecate on the [FinOMOP vocabularies](https://github.com/FinOMOP/F
 concepts and Finnish synonyms) with Vertex AI `gemini-embedding-001` embeddings, as **one Docker image**
 (Postgres + Qdrant + API + UI). The data is precomputed separately in [`DATA/`](./DATA/README.md) and mounted at runtime.
 
-1. Generate the data (see each folder's README): `DATA/postgres_db` (vocabulary dump), `DATA/embeddings` (Qdrant
-   collections), `DATA/counts` (record counts).
+1. Generate the data (see each folder's README): `DATA/xCopyToPostgres` (vocabulary dump), `DATA/Embeddings` (Qdrant
+   collections), `DATA/Counts` (record counts).
 2. Run:
 
    ```bash

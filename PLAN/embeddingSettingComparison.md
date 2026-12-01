@@ -12,9 +12,12 @@
 
 Together: **gemini-embedding-001, `RETRIEVAL_DOCUMENT` for stored texts and queries, 768 dims, `Clinical term: `
 prepended to every text.** Set A goes from 0.585 to 0.750 (abbreviations 0.42 → 0.75); set C (perturbed names)
-stays about 0.99. These come from re-ranking each query's hard candidates, not from a search of the full index; the
-label needs a rebuild (~4 h, ~€20–25) and a full benchmark run to confirm. Currently deployed: the same without the
-label.
+stays about 0.99 (re-ranking each query's hard candidates).
+
+**Deployed and confirmed on the full index** (rebuild of 2026-11-30: 3.77 h, €22.71; benchmark run 4, 961 queries):
+set A 0.647 → **0.776** (abbreviations 0.320 → 0.599, eponyms 0.650 → 0.817, lay terms 0.709 → 0.763, misspellings
+0.898 → 0.925), set C 0.990. Hecate is now ahead of Pantheon on set A (0.776 vs 0.727, +0.049, 95% CI +0.021 to
++0.078). Details: `DATA/Embeddings/4_Benchmark/README.md`.
 
 ## Question
 
@@ -52,14 +55,14 @@ Our setup was **asymmetric**: names as `RETRIEVAL_DOCUMENT`, queries as `RETRIEV
 
 ## Method
 
-`BENCHMARK/task_type_experiment.py`: for the 611 queries of benchmark sets A (411 curated: lay terms, eponyms,
+`DATA/Embeddings/4_Benchmark/Code/task_type_experiment.py`: for the 611 queries of benchmark sets A (411 curated: lay terms, eponyms,
 abbreviations, misspellings) and C (200 perturbed concept names), the candidate pool is the expected concept plus the
 top 20 concepts each system returned (14,934 names). Each setting re-embeds queries and candidates and re-ranks them.
 This compares settings on the real near misses, for a few cents. It doesn't search the full 8M index.
 
 Scores are MRR (mean reciprocal rank; Hit@1 in brackets). Each set A category has 94–108 queries; a paired bootstrap
 95% CI on a difference of MRR is about ±0.03 for all of set A and about ±0.06 per category. The first version of this
-comparison used 58 set A queries (`BENCHMARK/results/archive/task_types_58A/`); the conclusions held, the numbers are
+comparison used 58 set A queries (`DATA/Embeddings/4_Benchmark/Results/archive/task_types_58A/`); the conclusions held, the numbers are
 lower because the new queries are harder.
 
 ## Task type comparison (gemini-embedding-001, 768 dims)
@@ -81,7 +84,7 @@ lower because the new queries are harder.
    mostly abbreviations) but slightly behind on set C; `SEMANTIC_SIMILARITY` both is best on misspellings and set C.
    Only `RETRIEVAL_DOCUMENT` works without re-embedding the stored names.
 3. **No task type fixes abbreviations** (0.38–0.50). Those need more vocabularies as synonyms (CIEL, UK Biobank,
-   MedDRA) and a fix for the concept-code lookup (see `BENCHMARK/README.md`).
+   MedDRA) and a fix for the concept-code lookup (see `DATA/Embeddings/4_Benchmark/README.md`).
 
 ## Dimension comparison (gemini-embedding-001)
 
@@ -245,9 +248,9 @@ change and no new endpoint are needed.
 **Current: embed queries with `RETRIEVAL_DOCUMENT`** (symmetric), keeping the stored names (`RETRIEVAL_DOCUMENT`, 768 dims) as
 they are. It's the best or tied-best setting and needs no rebuild: only the API's query task type changes
 (`EMBEDDING_QUERY_TASK_TYPE`, default `RETRIEVAL_DOCUMENT`). The full-index benchmark result with this setting is in
-`BENCHMARK/README.md`.
+`DATA/Embeddings/4_Benchmark/README.md`.
 
-**Confirmed on the full index** (benchmark run 2 on the first 608 queries, `BENCHMARK/results/archive/runs_comparison_608q.md`): set A 0.677 → 0.732
+**Confirmed on the full index** (benchmark run 2 on the first 608 queries, `DATA/Embeddings/4_Benchmark/Results/archive/runs_comparison_608q.md`): set A 0.677 → 0.732
 (eponyms 0.622 → 0.769, misspellings 0.876 → 0.967, lay terms 0.691 → 0.752), set C 0.969 → 0.987 (now slightly
 ahead of pantheon's 0.978). Abbreviations dropped slightly (0.511 → 0.444); they depend on vocabulary coverage and
 the concept-code lookup, not the embedding.
@@ -255,8 +258,8 @@ the concept-code lookup, not the embedding.
 Not worth doing: a gemini-embedding-001 rebuild with `SEMANTIC_SIMILARITY` or `CLASSIFICATION` (small or mixed gain),
 or more dimensions.
 
-**Recommended next step: rebuild with gemini-embedding-001, `RETRIEVAL_DOCUMENT` on both sides, 768 dims, and
-`Clinical term: ` prepended to every stored text and every query** (see Instruction-tuning). It is the best setting
-tested (set A 0.585 → 0.750 on the hard candidates; `Medical term:` 0.741 is equivalent), at least as good as the best gemini-embedding-2 setting (0.741), and keeps the current
-pipeline and costs. Confirm with the full benchmark after the rebuild. It doesn't replace the concept-code lookup fix
-or the extra vocabularies, which address the abbreviation gap to Pantheon directly.
+**Adopted (2026-11-30): gemini-embedding-001, `RETRIEVAL_DOCUMENT` on both sides, 768 dims, and `Clinical term: `
+prepended to every stored text and every query** (see Instruction-tuning; `embeddings.text_prefix` in
+`DATA/data.yaml`, `EMBEDDING_TEXT_PREFIX` in the API). Confirmed by the full benchmark (set A 0.647 → 0.776). It
+doesn't replace the concept-code lookup fix or the extra vocabularies (CIEL, UK Biobank), which address the remaining
+abbreviation losses.

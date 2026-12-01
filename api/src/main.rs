@@ -161,7 +161,7 @@ fn load_concept_record_counts() -> anyhow::Result<HashMap<i32, i64>> {
     let path = "ConceptRecordCounts.json";
     info!("Load concept record counts from file: {}", path);
     let bytes = fs::read_to_string(path)?;
-    // Accepts {"id": n} and the format of DATA/counts ({"id": {"n": n, "n_patients": p}})
+    // Accepts {"id": n} and the format of DATA/Counts ({"id": {"n": n, "n_patients": p}})
     #[derive(serde::Deserialize)]
     #[serde(untagged)]
     enum RecordCount {

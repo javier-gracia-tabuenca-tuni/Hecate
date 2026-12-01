@@ -22,9 +22,9 @@ services:
       - GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION:-europe-west1}
       - PG__PASSWORD=${PG_PASSWORD:-password}
     volumes:
-      - ./DATA/postgres_db/output_postgres_db:/data/postgres_db:ro
-      - ./DATA/embeddings/output_embeddings:/data/embeddings
-      - ./DATA/counts/record_counts:/data/counts:ro
+      - ./DATA/xCopyToPostgres/output_postgres_db:/data/postgres_db:ro
+      - ./DATA/Embeddings/3_OutputEmbeddings:/data/embeddings
+      - ./DATA/Counts/record_counts:/data/counts:ro
       - ${GCP_KEY_PATH:?set GCP_KEY_PATH to the service-account key}:/run/secrets/gcp-sa-key.json:ro
       # Restored Postgres database; delete this volume to restore the dump again
       - hecate-pgdata:/var/lib/postgresql/data

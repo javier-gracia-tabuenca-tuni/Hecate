@@ -12,7 +12,7 @@ chmod 700 "$PGDATA"
 
 if [ ! -s "$PGDATA/PG_VERSION" ]; then
     echo "== First start: initialising Postgres and restoring $PG_DUMP_PATH"
-    [ -f "$PG_DUMP_PATH" ] || { echo "ERROR: $PG_DUMP_PATH not found (mount DATA/postgres_db/output_postgres_db)"; exit 1; }
+    [ -f "$PG_DUMP_PATH" ] || { echo "ERROR: $PG_DUMP_PATH not found (mount DATA/xCopyToPostgres/output_postgres_db)"; exit 1; }
 
     pwfile=$(mktemp); echo "$PG__PASSWORD" > "$pwfile"; chown postgres "$pwfile"
     su postgres -c "$PG_BIN/initdb -D '$PGDATA' --username=postgres --pwfile='$pwfile' --auth-local=trust --auth-host=scram-sha-256 --encoding=UTF8"

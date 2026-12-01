@@ -1,0 +1,20 @@
+{
+ "collection": "synonyms",
+ "model": "gemini-embedding-001",
+ "dimensions": 768,
+ "text_prefix": "Clinical term: ",
+ "started": "2026-11-30T19:23:53+00:00",
+ "names_expected": 3295783,
+ "names_embedded": 3295783,
+ "concepts_in_payloads": 3609467,
+ "requests": 13184,
+ "retries": 0,
+ "tokens": 65211866,
+ "flushes": 330,
+ "seconds": 5405.924142360687,
+ "truncated": [],
+ "limit": null,
+ "resumed": 0,
+ "complete": true,
+ "finished": "2026-11-30T20:54:10+00:00"
+}

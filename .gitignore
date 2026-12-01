@@ -68,19 +68,21 @@ temp/
 scripts
 
 # Precomputed data (large; kept out of git). READMEs and stats/logs are kept.
-DATA/input_vocabulary/*
-!DATA/input_vocabulary/README.md
-DATA/postgres_db/output_postgres_db/*
-!DATA/postgres_db/output_postgres_db/README.md
-!DATA/postgres_db/output_postgres_db/log.txt
-DATA/postgres_db/generate_postgres_db/work/
-DATA/embeddings/output_embeddings/*
-!DATA/embeddings/output_embeddings/README.md
-!DATA/embeddings/output_embeddings/log.txt
-!DATA/embeddings/output_embeddings/validation_report.txt
-!DATA/embeddings/output_embeddings/build_stats_*.json
-DATA/embeddings/generate_embeddings/venv/
-DATA/embeddings/generate_embeddings/work/
+DATA/Vocabulary/*
+!DATA/Vocabulary/README.md
+DATA/Cooccurrence/*
+!DATA/Cooccurrence/README.md
+DATA/xCopyToPostgres/output_postgres_db/*
+!DATA/xCopyToPostgres/output_postgres_db/README.md
+!DATA/xCopyToPostgres/output_postgres_db/log.txt
+DATA/xCopyToPostgres/generate_postgres_db/work/
+DATA/Embeddings/3_OutputEmbeddings/*
+!DATA/Embeddings/3_OutputEmbeddings/README.md
+!DATA/Embeddings/3_OutputEmbeddings/log.txt
+!DATA/Embeddings/3_OutputEmbeddings/validation_report.txt
+!DATA/Embeddings/3_OutputEmbeddings/build_stats_*.json
+DATA/Embeddings/2_GenerateEmbeddings/venv/
+DATA/Embeddings/2_GenerateEmbeddings/work/
 
 # Docker compose volumes (legacy)
 postgres_data/
@@ -94,4 +96,4 @@ __pycache__/
 
 .scratchpad
 # Benchmark raw API responses (large; regenerate with run_benchmark.py)
-BENCHMARK/results/raw/
+DATA/Embeddings/4_Benchmark/Results/raw/

@@ -1,0 +1,18 @@
+Validation of Qdrant collections vs input vocabulary (2026-11-30T21:04:08+00:00)
+Result: PASS
+
+PASS  concepts points = distinct concept_name: expected 4,731,622, actual 4,731,622 
+PASS  concepts concept ids = CONCEPT.csv rows: expected 7,651,196, actual 7,245,180 (missing 406,016, all from 1 truncated payloads)
+PASS  custom concepts (id > 2B) in concepts: expected 114,541, actual 114,541 
+PASS  all_pairs.txt point ids = concepts points: expected 4,731,622, actual 4,731,622 (4,680,417 lowercase names)
+PASS  synonyms points = distinct concept_synonym_name: expected 3,295,783, actual 3,295,783 
+PASS  synonyms (name, concept_id) pairs = CONCEPT_SYNONYM rows: expected 3,609,467, actual 3,609,467 (missing 0, from 0 truncated payloads)
+PASS  Finnish synonym names in synonyms: expected 42,047, actual 42,047 
+PASS  Finnish synonyms on custom concepts: expected 47,381, actual 47,381 
+PASS  concepts vector size: expected 768, actual 768 
+PASS  concepts sampled vectors with 768 dims: expected 100, actual 100 
+PASS  synonyms vector size: expected 768, actual 768 
+PASS  synonyms sampled vectors with 768 dims: expected 100, actual 100 
+
+Truncated payloads (point kept, concepts list cut to fit Qdrant's request limit):
+  concepts: Retired SNOMED UK Drug extension concept, do not use, use concept indicated by the CONCEPT_RELATIONSHIP table, if any

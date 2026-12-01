@@ -1,4 +1,4 @@
-# Settings for generating the Hecate data (postgres_db, embeddings, counts)
+# Settings for generating the Hecate data (xCopyToPostgres, Embeddings, Counts)
 # and for running Hecate on the GCP VM. Paths are relative to this file.
 
 gcp:
@@ -21,10 +21,10 @@ vm:
   workdir: ~/hecate_DATA
 
 vocabulary:
-  zip: input_vocabulary/FinOMOP_vocabularies.zip
+  zip: Vocabulary/FinOMOP_vocabularies.zip
   source: https://github.com/FinOMOP/FinOMOP_vocabularies/releases/tag/untagged-6290665f53fd23d1fef5
   # PHOEBE.csv is not in the FinOMOP release; the OHDSI one is reused
-  phoebe_csv: input_vocabulary/PHOEBE.csv
+  phoebe_csv: Cooccurrence/PHOEBE.csv
 
 postgres_db:
   # Schema the API reads (VOCAB_SCHEMA)
@@ -32,16 +32,16 @@ postgres_db:
   database: hecate
   # Postgres major version used to load and dump; the Hecate image uses the same
   postgres_image: postgres:17
-  output_dump: postgres_db/output_postgres_db/hecate.pgdump
+  output_dump: xCopyToPostgres/output_postgres_db/hecate.pgdump
 
 embeddings:
   model: gemini-embedding-001
   dimensions: 768            # outputDimensionality
   document_task_type: RETRIEVAL_DOCUMENT
-  # Queries embedded like the stored names (symmetric); see PLAN/embeddingSettingComparison.md
+  # Queries embedded like the stored names (symmetric); see Embeddings/1_Research/embeddingSettingComparison.md
   query_task_type: RETRIEVAL_DOCUMENT
   # Instruction label prepended to every embedded text (stored names and queries; the API's
-  # EMBEDDING_TEXT_PREFIX must match). Not stored in the payload. See PLAN/embeddingSettingComparison.md
+  # EMBEDDING_TEXT_PREFIX must match). Not stored in the payload. See Embeddings/1_Research/embeddingSettingComparison.md
   text_prefix: "Clinical term: "
   collections:
     concepts: concepts       # one point per distinct concept_name (was "meddra" in the original Hecate)
@@ -50,11 +50,11 @@ embeddings:
   # Vertex AI quota is per region: the build spreads requests over these EU regions
   build_locations: [europe-west1, europe-west4, europe-north1, europe-west3, europe-west2,
                     europe-west8, europe-west9, europe-southwest1, europe-central2]
-  # For the cost estimate in output_embeddings/README.md (tokens are counted per request)
+  # For the cost estimate in 3_OutputEmbeddings/README.md (tokens are counted per request)
   price_usd_per_million_tokens: 0.15   # Vertex AI gemini-embedding-001, online requests
   usd_to_eur: 0.91                     # rate around 2026-11-17
-  output_qdrant_storage: embeddings/output_embeddings/qdrant_storage
-  output_concept_index: embeddings/output_embeddings/all_pairs.txt
+  output_qdrant_storage: Embeddings/3_OutputEmbeddings/qdrant_storage
+  output_concept_index: Embeddings/3_OutputEmbeddings/all_pairs.txt
 
 counts:
-  output_record_counts: counts/record_counts/ConceptRecordCounts.json
+  output_record_counts: Counts/record_counts/ConceptRecordCounts.json

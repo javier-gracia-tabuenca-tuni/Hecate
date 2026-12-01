@@ -1,0 +1,26 @@
+{
+ "collection": "concepts",
+ "model": "gemini-embedding-001",
+ "dimensions": 768,
+ "text_prefix": "Clinical term: ",
+ "started": "2026-11-30T16:20:39+00:00",
+ "names_expected": 4731622,
+ "names_embedded": 4731622,
+ "concepts_in_payloads": 7651196,
+ "requests": 18967,
+ "retries": 0,
+ "tokens": 101147600,
+ "flushes": 474,
+ "seconds": 8154.134589910507,
+ "truncated": [
+  {
+   "name": "Retired SNOMED UK Drug extension concept, do not use, use concept indicated by the CONCEPT_RELATIONSHIP table, if any",
+   "concepts_total": 464018,
+   "concepts_kept": 58002
+  }
+ ],
+ "limit": null,
+ "resumed": 1,
+ "complete": true,
+ "finished": "2026-11-30T19:23:53+00:00"
+}

@@ -66,7 +66,7 @@ The API uses two Qdrant collections:
 Each point contains:
 
 - **id**: UUID
-- **vector**: 768-dimensional embedding (generated with Google `gemini-embedding-001` via Vertex AI; see `DATA/embeddings/`)
+- **vector**: 768-dimensional embedding (generated with Google `gemini-embedding-001` via Vertex AI; see `DATA/Embeddings/`)
 - **payload**:
     - `concept_name` (string)
     - `concept_name_lower` (string) — lowercased, used for exact matching

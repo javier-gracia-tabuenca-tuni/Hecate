@@ -3,9 +3,9 @@
 #
 # The data is NOT in the image. It is precomputed in DATA/ and mounted at runtime
 # (see docker-compose.yml):
-#   /data/postgres_db  DATA/postgres_db/output_postgres_db   hecate.pgdump, restored on first start
-#   /data/embeddings   DATA/embeddings/output_embeddings     qdrant_storage/, all_pairs.txt
-#   /data/counts       DATA/counts/record_counts             ConceptRecordCounts.json
+#   /data/postgres_db  DATA/xCopyToPostgres/output_postgres_db   hecate.pgdump, restored on first start
+#   /data/embeddings   DATA/Embeddings/3_OutputEmbeddings     qdrant_storage/, all_pairs.txt
+#   /data/counts       DATA/Counts/record_counts             ConceptRecordCounts.json
 
 # ── Stage 1: Rust API ─────────────────────────────────────────────────────────
 FROM rust:1-slim AS builder
