@@ -1,0 +1,17 @@
+d	type	n_known	auc	snr
+25	related	577	0.70	2.55
+25	similar	593	0.62	1.93
+50	related	577	0.71	2.73
+50	similar	593	0.63	2.16
+100	related	577	0.71	2.83
+100	similar	593	0.64	2.29
+200	related	577	0.70	3.26
+200	similar	593	0.65	2.73
+300	related	577	0.71	3.31
+300	similar	593	0.65	2.97
+500	related	577	0.69	3.03
+500	similar	593	0.65	3.22
+750	related	577	0.69	2.69
+750	similar	593	0.65	3.29
+1000	related	577	0.68	2.33
+1000	similar	593	0.65	3.28

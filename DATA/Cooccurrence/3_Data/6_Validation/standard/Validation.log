@@ -1,0 +1,28 @@
++00.02 secs | 2026-12-01 12:53:17.542 | INFO | environment: build, run: standard
++00.02 secs | 2026-12-01 12:53:17.547 | INFO | GOOGLE_CLOUD_PROJECT: atlas-development-270609
++00.03 secs | 2026-12-01 12:53:17.549 | INFO | DATASET_OMOP: atlas-development-270609.finngen_omop_dev_5k
++00.03 secs | 2026-12-01 12:53:17.550 | INFO | DATASET_WRITE: atlas-development-270609.sandbox
++00.03 secs | 2026-12-01 12:53:17.551 | INFO | OUTPUT_PREFIX: cooccurrence_5k_
++00.03 secs | 2026-12-01 12:53:17.552 | INFO | TABLE_CONCEPT_RECOMMENDED: atlas-development-270609.finngen_omop_dev.concept_recommended
++00.03 secs | 2026-12-01 12:53:17.553 | INFO | R: R version 4.6.1 (2026-06-24); system: Darwin 25.6.0; host: pgh3wjg66h-mac; user: javier
++00.03 secs | 2026-12-01 12:53:17.554 | INFO | time zone: Europe/Helsinki; working directory: /Users/javier/Documents/Repos/javier-gracia-tabuenca-tuni/Hecate/DATA/Cooccurrence/2_CreateTables/6_Validation
++00.04 secs | 2026-12-01 12:53:17.562 | INFO | packages: base 4.6.1, cli 3.6.6, compiler 4.6.1, datasets 4.6.1, dplyr 1.2.1, generics 0.1.4, glue 1.8.1, graphics 4.6.1, grDevices 4.6.1, lifecycle 1.0.5, magrittr 2.0.5, methods 4.6.1, ParallelLogger 3.5.1, pillar 1.11.1, pkgconfig 2.0.3, R6 2.6.1, rlang 1.3.0, rstudioapi 0.19.0, stats 4.6.1, tibble 3.3.1, tidyselect 1.2.1, utils 4.6.1, vctrs 0.7.3, yaml 2.3.12
++00.06 secs | 2026-12-01 12:53:17.583 | INFO | reading the embeddings, SPPMI values and known pairs
++00.46 secs | 2026-12-01 12:53:17.981 | INFO | validation pairs: 8,986; chosen d: 300; d95: 833
++00.55 secs | 2026-12-01 12:53:18.069 | INFO | drawing random pairs
++00.56 secs | 2026-12-01 12:53:18.079 | INFO | scoring the validation pairs
++01.92 secs | 2026-12-01 12:53:19.448 | INFO | writing the outputs
++01.94 secs | 2026-12-01 12:53:19.466 | INFO | AUC of the related validation pairs at the chosen d: 0.69
++01.95 secs | 2026-12-01 12:53:19.476 | INFO | timings:
+                                            step_name          start_time
+ reading the embeddings, SPPMI values and known pairs 2026-12-01 12:53:17
+                                 drawing random pairs 2026-12-01 12:53:18
+                         scoring the validation pairs 2026-12-01 12:53:18
+                                  writing the outputs 2026-12-01 12:53:19
+                                           Validation 2026-12-01 12:53:17
+            end_time     duration
+ 2026-12-01 12:53:18 00:00:00.485
+ 2026-12-01 12:53:18 00:00:00.011
+ 2026-12-01 12:53:19 00:00:01.369
+ 2026-12-01 12:53:19 00:00:00.017
+ 2026-12-01 12:53:19 00:00:01.949

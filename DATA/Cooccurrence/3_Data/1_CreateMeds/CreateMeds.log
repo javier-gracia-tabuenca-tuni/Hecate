@@ -1,0 +1,46 @@
++00.03 secs | 2026-12-01 12:24:23.325 | INFO | environment: build, run: -
++00.03 secs | 2026-12-01 12:24:23.330 | INFO | GOOGLE_CLOUD_PROJECT: atlas-development-270609
++00.03 secs | 2026-12-01 12:24:23.332 | INFO | DATASET_OMOP: atlas-development-270609.finngen_omop_dev_5k
++00.03 secs | 2026-12-01 12:24:23.333 | INFO | DATASET_WRITE: atlas-development-270609.sandbox
++00.04 secs | 2026-12-01 12:24:23.334 | INFO | OUTPUT_PREFIX: cooccurrence_5k_
++00.04 secs | 2026-12-01 12:24:23.335 | INFO | TABLE_CONCEPT_RECOMMENDED: atlas-development-270609.finngen_omop_dev.concept_recommended
++00.04 secs | 2026-12-01 12:24:23.336 | INFO | R: R version 4.6.1 (2026-06-24); system: Darwin 25.6.0; host: pgh3wjg66h-mac; user: javier
++00.04 secs | 2026-12-01 12:24:23.337 | INFO | time zone: Europe/Helsinki; working directory: /Users/javier/Documents/Repos/javier-gracia-tabuenca-tuni/Hecate/DATA/Cooccurrence/2_CreateTables/1_CreateMeds
++00.05 secs | 2026-12-01 12:24:23.347 | INFO | packages: base 4.6.1, cli 3.6.6, compiler 4.6.1, datasets 4.6.1, dplyr 1.2.1, generics 0.1.4, glue 1.8.1, graphics 4.6.1, grDevices 4.6.1, lifecycle 1.0.5, magrittr 2.0.5, methods 4.6.1, ParallelLogger 3.5.1, pillar 1.11.1, pkgconfig 2.0.3, R6 2.6.1, rlang 1.3.0, rstudioapi 0.19.0, stats 4.6.1, tibble 3.3.1, tidyselect 1.2.1, utils 4.6.1, vctrs 0.7.3, yaml 2.3.12
++00.07 secs | 2026-12-01 12:24:23.369 | INFO | checking the OMOP CDM tables
++00.07 secs | 2026-12-01 12:24:23.371 | INFO | source condition: atlas-development-270609.finngen_omop_dev_5k.condition_occurrence
++00.07 secs | 2026-12-01 12:24:23.373 | INFO | source drug: atlas-development-270609.finngen_omop_dev_5k.drug_exposure
++00.08 secs | 2026-12-01 12:24:23.374 | INFO | source procedure: atlas-development-270609.finngen_omop_dev_5k.procedure_occurrence
++00.08 secs | 2026-12-01 12:24:23.375 | INFO | source device: atlas-development-270609.finngen_omop_dev_5k.device_exposure
++00.08 secs | 2026-12-01 12:24:23.376 | INFO | source measurement: atlas-development-270609.finngen_omop_dev_5k.measurement
++00.08 secs | 2026-12-01 12:24:23.377 | INFO | source observation: atlas-development-270609.finngen_omop_dev_5k.observation
++00.09 secs | 2026-12-01 12:24:23.388 | INFO | creating the meds table
++04.07 secs | 2026-12-01 12:24:27.369 | INFO | meds table: 1.73 GB billed
++04.08 secs | 2026-12-01 12:24:27.374 | INFO | validating the meds table
++05.75 secs | 2026-12-01 12:24:29.050 | INFO | validation: 0.12 GB billed
++06.56 secs | 2026-12-01 12:24:29.859 | INFO | check no_duplicate_rows: PASS
++06.56 secs | 2026-12-01 12:24:29.861 | INFO | check a_concept_per_row: PASS
++06.56 secs | 2026-12-01 12:24:29.862 | INFO | check no_null_person_or_date: PASS
++06.56 secs | 2026-12-01 12:24:29.863 | INFO | check date_in_plausible_range: FAIL
++06.57 secs | 2026-12-01 12:24:29.865 | INFO | counting rows, persons and concepts
++07.39 secs | 2026-12-01 12:24:30.688 | INFO | overall counts: 0.12 GB billed
++09.42 secs | 2026-12-01 12:24:32.717 | INFO | rows per source table: 1.69 GB billed
++10.86 secs | 2026-12-01 12:24:34.161 | INFO | mapping coverage per vocabulary: 0.20 GB billed
++12.16 secs | 2026-12-01 12:24:35.460 | INFO | standard concepts per source event: 0.12 GB billed
++12.72 secs | 2026-12-01 12:24:36.014 | INFO | writing the summary
++12.75 secs | 2026-12-01 12:24:36.051 | INFO | meds table atlas-development-270609.sandbox.cooccurrence_5k_meds: 3,762,700 rows
++12.76 secs | 2026-12-01 12:24:36.061 | INFO | timings:
+                           step_name          start_time            end_time
+        checking the OMOP CDM tables 2026-12-01 12:24:23 2026-12-01 12:24:23
+             creating the meds table 2026-12-01 12:24:23 2026-12-01 12:24:27
+           validating the meds table 2026-12-01 12:24:27 2026-12-01 12:24:29
+ counting rows, persons and concepts 2026-12-01 12:24:29 2026-12-01 12:24:36
+                 writing the summary 2026-12-01 12:24:36 2026-12-01 12:24:36
+                          CreateMeds 2026-12-01 12:24:23 2026-12-01 12:24:36
+     duration
+ 00:00:00.017
+ 00:00:03.986
+ 00:00:02.492
+ 00:00:06.148
+ 00:00:00.039
+ 00:00:12.759

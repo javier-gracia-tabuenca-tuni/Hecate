@@ -1,0 +1,19 @@
++01:21 mins | 2026-12-01 12:53:07.170 | INFO | first 1,000 singular values explain 97.28% of the squared Frobenius norm; d95: 833
++01:21 mins | 2026-12-01 12:53:07.174 | INFO | writing the embeddings
++01:21 mins | 2026-12-01 12:53:07.588 | INFO | writing the summary
++01:21 mins | 2026-12-01 12:53:07.604 | INFO | embeddings: 3,189 tokens x 1,000 dimensions
++01:21 mins | 2026-12-01 12:53:07.614 | INFO | timings:
+                        step_name          start_time            end_time
+         reading the SPPMI values 2026-12-01 12:51:45 2026-12-01 12:51:45
+ building the sparse SPPMI matrix 2026-12-01 12:51:45 2026-12-01 12:51:45
+      computing the truncated SVD 2026-12-01 12:51:45 2026-12-01 12:53:07
+           writing the embeddings 2026-12-01 12:53:07 2026-12-01 12:53:07
+              writing the summary 2026-12-01 12:53:07 2026-12-01 12:53:07
+                       ComputeSvd 2026-12-01 12:51:45 2026-12-01 12:53:07
+     duration
+ 00:00:00.167
+ 00:00:00.041
+ 00:01:21.205
+ 00:00:00.413
+ 00:00:00.017
+ 00:01:21.899

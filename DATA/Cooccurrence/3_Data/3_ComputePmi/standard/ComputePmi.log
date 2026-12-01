@@ -1,0 +1,45 @@
++00.02 secs | 2026-12-01 12:51:27.465 | INFO | environment: build, run: standard
++00.03 secs | 2026-12-01 12:51:27.469 | INFO | GOOGLE_CLOUD_PROJECT: atlas-development-270609
++00.03 secs | 2026-12-01 12:51:27.471 | INFO | DATASET_OMOP: atlas-development-270609.finngen_omop_dev_5k
++00.03 secs | 2026-12-01 12:51:27.472 | INFO | DATASET_WRITE: atlas-development-270609.sandbox
++00.03 secs | 2026-12-01 12:51:27.473 | INFO | OUTPUT_PREFIX: cooccurrence_5k_
++00.03 secs | 2026-12-01 12:51:27.473 | INFO | TABLE_CONCEPT_RECOMMENDED: atlas-development-270609.finngen_omop_dev.concept_recommended
++00.03 secs | 2026-12-01 12:51:27.474 | INFO | R: R version 4.6.1 (2026-06-24); system: Darwin 25.6.0; host: pgh3wjg66h-mac; user: javier
++00.03 secs | 2026-12-01 12:51:27.475 | INFO | time zone: Europe/Helsinki; working directory: /Users/javier/Documents/Repos/javier-gracia-tabuenca-tuni/Hecate/DATA/Cooccurrence/2_CreateTables/3_ComputePmi
++00.04 secs | 2026-12-01 12:51:27.484 | INFO | packages: base 4.6.1, cli 3.6.6, compiler 4.6.1, datasets 4.6.1, dplyr 1.2.1, generics 0.1.4, glue 1.8.1, graphics 4.6.1, grDevices 4.6.1, lifecycle 1.0.5, magrittr 2.0.5, methods 4.6.1, ParallelLogger 3.5.1, pillar 1.11.1, pkgconfig 2.0.3, R6 2.6.1, rlang 1.3.0, rstudioapi 0.19.0, stats 4.6.1, tibble 3.3.1, tidyselect 1.2.1, utils 4.6.1, vctrs 0.7.3, yaml 2.3.12
++00.06 secs | 2026-12-01 12:51:27.505 | INFO | checking the input tables
++00.06 secs | 2026-12-01 12:51:27.507 | INFO | pairs: atlas-development-270609.sandbox.cooccurrence_5k_pairs_standard; tokens: atlas-development-270609.sandbox.cooccurrence_5k_tokens_standard
++00.07 secs | 2026-12-01 12:51:27.512 | INFO | computing PMI and SPPMI
++04.13 secs | 2026-12-01 12:51:31.573 | INFO | PMI: 0.20 GB billed
++04.13 secs | 2026-12-01 12:51:31.575 | INFO | describing the tokens
++06.44 secs | 2026-12-01 12:51:33.887 | INFO | token info: 0.98 GB billed
++06.45 secs | 2026-12-01 12:51:33.890 | INFO | downloading the positive SPPMI values
++07.43 secs | 2026-12-01 12:51:34.877 | INFO | positive SPPMI: 0.01 GB billed
++12.67 secs | 2026-12-01 12:51:40.116 | INFO | tokens: 0.01 GB billed
++13.47 secs | 2026-12-01 12:51:40.910 | INFO | summarising PMI
++14.00 secs | 2026-12-01 12:51:41.447 | INFO | PMI summary: 0.01 GB billed
++15.27 secs | 2026-12-01 12:51:42.709 | INFO | pairs below min_pair_persons: 0.15 GB billed
++16.43 secs | 2026-12-01 12:51:43.872 | INFO | top pairs: 0.02 GB billed
++16.95 secs | 2026-12-01 12:51:44.390 | INFO | writing the parquet files
++17.16 secs | 2026-12-01 12:51:44.608 | INFO | sppmi.parquet: 140,681 pairs; tokens.parquet: 4,633 tokens
++17.17 secs | 2026-12-01 12:51:44.610 | INFO | writing the summary
++17.20 secs | 2026-12-01 12:51:44.639 | INFO | PMI table atlas-development-270609.sandbox.cooccurrence_5k_pmi_standard: 254,053 pairs
++17.20 secs | 2026-12-01 12:51:44.648 | INFO | timings:
+                             step_name          start_time            end_time
+             checking the input tables 2026-12-01 12:51:27 2026-12-01 12:51:27
+               computing PMI and SPPMI 2026-12-01 12:51:27 2026-12-01 12:51:31
+                 describing the tokens 2026-12-01 12:51:31 2026-12-01 12:51:33
+ downloading the positive SPPMI values 2026-12-01 12:51:33 2026-12-01 12:51:40
+                       summarising PMI 2026-12-01 12:51:40 2026-12-01 12:51:44
+             writing the parquet files 2026-12-01 12:51:44 2026-12-01 12:51:44
+                   writing the summary 2026-12-01 12:51:44 2026-12-01 12:51:44
+                            ComputePmi 2026-12-01 12:51:27 2026-12-01 12:51:44
+     duration
+ 00:00:00.006
+ 00:00:04.063
+ 00:00:02.315
+ 00:00:07.019
+ 00:00:03.478
+ 00:00:00.223
+ 00:00:00.029
+ 00:00:17.201

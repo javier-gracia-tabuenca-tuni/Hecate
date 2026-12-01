@@ -1,0 +1,50 @@
++00.02 secs | 2026-12-01 12:50:54.759 | INFO | environment: build, run: standard
++00.03 secs | 2026-12-01 12:50:54.765 | INFO | GOOGLE_CLOUD_PROJECT: atlas-development-270609
++00.03 secs | 2026-12-01 12:50:54.766 | INFO | DATASET_OMOP: atlas-development-270609.finngen_omop_dev_5k
++00.03 secs | 2026-12-01 12:50:54.767 | INFO | DATASET_WRITE: atlas-development-270609.sandbox
++00.03 secs | 2026-12-01 12:50:54.768 | INFO | OUTPUT_PREFIX: cooccurrence_5k_
++00.03 secs | 2026-12-01 12:50:54.769 | INFO | TABLE_CONCEPT_RECOMMENDED: atlas-development-270609.finngen_omop_dev.concept_recommended
++00.03 secs | 2026-12-01 12:50:54.770 | INFO | R: R version 4.6.1 (2026-06-24); system: Darwin 25.6.0; host: pgh3wjg66h-mac; user: javier
++00.03 secs | 2026-12-01 12:50:54.771 | INFO | time zone: Europe/Helsinki; working directory: /Users/javier/Documents/Repos/javier-gracia-tabuenca-tuni/Hecate/DATA/Cooccurrence/2_CreateTables/2_CreateCooccurrence
++00.04 secs | 2026-12-01 12:50:54.779 | INFO | packages: base 4.6.1, cli 3.6.6, compiler 4.6.1, datasets 4.6.1, dplyr 1.2.1, generics 0.1.4, glue 1.8.1, graphics 4.6.1, grDevices 4.6.1, lifecycle 1.0.5, magrittr 2.0.5, methods 4.6.1, ParallelLogger 3.5.1, pillar 1.11.1, pkgconfig 2.0.3, R6 2.6.1, rlang 1.3.0, rstudioapi 0.19.0, stats 4.6.1, tibble 3.3.1, tidyselect 1.2.1, utils 4.6.1, vctrs 0.7.3, yaml 2.3.12
++00.06 secs | 2026-12-01 12:50:54.803 | INFO | reading the meds table
++00.06 secs | 2026-12-01 12:50:54.804 | INFO | meds table: atlas-development-270609.sandbox.cooccurrence_5k_meds, concept column: concept_id
++04.24 secs | 2026-12-01 12:50:58.980 | INFO | events: 0.09 GB billed
++06.15 secs | 2026-12-01 12:51:00.890 | INFO | persons per concept: 0.06 GB billed
++06.16 secs | 2026-12-01 12:51:00.901 | INFO | rolling up rare concepts
++07.94 secs | 2026-12-01 12:51:02.678 | INFO | roll-up level 0: 0.01 GB billed
++11.58 secs | 2026-12-01 12:51:06.317 | INFO | roll-up level 1: 2.39 GB billed
++15.18 secs | 2026-12-01 12:51:09.915 | INFO | roll-up level 2: 2.39 GB billed
++16.93 secs | 2026-12-01 12:51:11.670 | INFO | token map: 0.02 GB billed
++17.38 secs | 2026-12-01 12:51:12.121 | INFO | creating the tokens table
++20.32 secs | 2026-12-01 12:51:15.056 | INFO | tokens: 0.08 GB billed
++20.32 secs | 2026-12-01 12:51:15.061 | INFO | estimating the size of the pair join
++21.17 secs | 2026-12-01 12:51:15.906 | INFO | pair join size: 0.06 GB billed
++21.81 secs | 2026-12-01 12:51:16.549 | INFO | pair join compares 97,939,509 token pairs; at most 330 tokens in one bin
++21.81 secs | 2026-12-01 12:51:16.551 | INFO | counting persons per pair and year
++28.13 secs | 2026-12-01 12:51:22.865 | INFO | pairs: 0.08 GB billed
++28.13 secs | 2026-12-01 12:51:22.874 | INFO | counting tokens and pairs
++28.73 secs | 2026-12-01 12:51:23.466 | INFO | roll-up summary: 0.01 GB billed
++29.96 secs | 2026-12-01 12:51:24.702 | INFO | events per roll-up outcome: 0.03 GB billed
++31.43 secs | 2026-12-01 12:51:26.170 | INFO | token and pair counts: 0.20 GB billed
++32.09 secs | 2026-12-01 12:51:26.828 | INFO | writing the summary
++32.14 secs | 2026-12-01 12:51:26.881 | INFO | pairs table atlas-development-270609.sandbox.cooccurrence_5k_pairs_standard: 1,860,735 pairs of tokens
++32.15 secs | 2026-12-01 12:51:26.892 | INFO | timings:
+                            step_name          start_time            end_time
+               reading the meds table 2026-12-01 12:50:54 2026-12-01 12:51:00
+             rolling up rare concepts 2026-12-01 12:51:00 2026-12-01 12:51:12
+            creating the tokens table 2026-12-01 12:51:12 2026-12-01 12:51:15
+ estimating the size of the pair join 2026-12-01 12:51:15 2026-12-01 12:51:16
+   counting persons per pair and year 2026-12-01 12:51:16 2026-12-01 12:51:22
+            counting tokens and pairs 2026-12-01 12:51:22 2026-12-01 12:51:26
+                  writing the summary 2026-12-01 12:51:26 2026-12-01 12:51:26
+                   CreateCooccurrence 2026-12-01 12:50:54 2026-12-01 12:51:26
+     duration
+ 00:00:06.095
+ 00:00:11.221
+ 00:00:02.940
+ 00:00:01.491
+ 00:00:06.320
+ 00:00:03.954
+ 00:00:00.056
+ 00:00:32.148

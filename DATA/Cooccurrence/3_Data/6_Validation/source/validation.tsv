@@ -1,0 +1,16 @@
+score	group	n_known	auc	snr	mean_known	mean_random
+cosine, chosen d = 50	related	5,521	0.71	2.69	0.35	0.13
+cosine, chosen d = 50	related: Patient context	5,521	0.71	2.69	0.35	0.13
+cosine, chosen d = 50	similar	5,530	0.63	2.10	0.27	0.13
+cosine, chosen d = 50	similar: Ontology-descendant	2,099	0.76	3.03	0.39	0.13
+cosine, chosen d = 50	similar: Ontology-parent	3,431	0.54	1.54	0.20	0.13
+cosine, d95 = 757	related	5,521	0.67	2.47	0.07	0.03
+cosine, d95 = 757	related: Patient context	5,521	0.67	2.47	0.07	0.03
+cosine, d95 = 757	similar	5,530	0.63	3.01	0.09	0.03
+cosine, d95 = 757	similar: Ontology-descendant	2,099	0.70	3.66	0.11	0.03
+cosine, d95 = 757	similar: Ontology-parent	3,431	0.58	2.61	0.07	0.03
+SPPMI (no embedding)	related	5,521	0.60	9.61	0.11	0.01
+SPPMI (no embedding)	related: Patient context	5,521	0.60	9.61	0.11	0.01
+SPPMI (no embedding)	similar	5,530	0.56	24.84	0.30	0.01
+SPPMI (no embedding)	similar: Ontology-descendant	2,099	0.51	2.22	0.03	0.01
+SPPMI (no embedding)	similar: Ontology-parent	3,431	0.60	38.68	0.46	0.01

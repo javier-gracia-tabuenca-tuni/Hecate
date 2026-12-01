@@ -73,6 +73,13 @@ DATA/Vocabulary/*
 !DATA/Vocabulary/1_Research/
 DATA/Cooccurrence/*
 !DATA/Cooccurrence/README.md
+!DATA/Cooccurrence/1_Research/
+!DATA/Cooccurrence/2_CreateTables/
+DATA/Cooccurrence/2_CreateTables/ENVIRONMENTS/*.env
+!DATA/Cooccurrence/2_CreateTables/ENVIRONMENTS/*.template.env
+!DATA/Cooccurrence/3_Data/
+DATA/Cooccurrence/3_Data/**/*.parquet
+!DATA/Cooccurrence/3_Data/**/*.log
 DATA/xCopyToPostgres/output_postgres_db/*
 !DATA/xCopyToPostgres/output_postgres_db/README.md
 !DATA/xCopyToPostgres/output_postgres_db/log.txt

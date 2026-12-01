@@ -1,0 +1,129 @@
+# Settings
+# The settings every step reads; the same file is used in build and preview (all steps)
+## meds: which OMOP CDM event tables become events, and which concept columns they give (CreateMeds)
+## meds.sources: one entry per event table: name, CDM table, date column, source and standard concept columns
+## meds.sources.include: false leaves the table out of the meds table
+## meds.use_atc_for_drugs: true replaces a drug's RxNorm concept by its ATC 5th level ancestors, in both columns
+## tokens: how rare concepts are rolled up to a parent (CreateCooccurrence)
+## tokens.min_persons: a concept with fewer persons is replaced by its parent
+## tokens.rollup.max_levels: how many levels a concept may be rolled up; beyond that, its events are dropped
+## tokens.rollup.min_parent_code_length: a parent with a shorter concept_code is not used (ICPC and NCSP chapters)
+## tokens.rollup.excluded_parent_classes: concept classes a concept is never rolled up to (chapters, blocks)
+## pairs: which events form a pair (CreateCooccurrence)
+## pairs.window_days: two events form a pair when they are less than this many days apart
+## pmi: the pointwise mutual information (ComputePmi)
+## pmi.min_pair_persons: a pair with fewer persons, summed over the years, is dropped
+## pmi.shift_k: SPPMI = max(PMI - log(k), 0)
+## svd: the embedding vectors (ComputeSvd)
+## svd.max_dims: number of singular vectors computed; ChooseDimensions picks d up to this
+## svd.power: vectors are U times the singular values to this power
+## dimensions: choosing the number of dimensions d (ChooseDimensions)
+## dimensions.candidates: the values of d compared
+## dimensions.select_by: the known-pair type whose AUC chooses d
+## dimensions.tuning_share: share of the known pairs used to choose d; the rest is kept for Validation
+## dimensions.random_pairs: number of random token pairs compared with the known pairs
+## dimensions.max_known_pairs: at most this many known pairs per type
+## known_pairs: the pairs whose relationship is known (ChooseDimensions, Validation)
+## known_pairs.related_phoebe: PHOEBE relationship_id values counted as related pairs
+## known_pairs.similar_phoebe: PHOEBE relationship_id values counted as similar pairs
+## regression: the KESER regression (Regression)
+## regression.n_targets: the most frequent tokens used as targets
+## regression.candidates: each target is regressed on this many nearest tokens by cosine
+## regression.max_selected: at most this many selected tokens per target
+## regression.n_lambdas: number of penalty values on the LASSO path
+
+meds:
+  use_atc_for_drugs: true
+  sources:
+    - name: condition
+      table: condition_occurrence
+      date_col: condition_start_date
+      source_concept_col: condition_source_concept_id
+      standard_concept_col: condition_concept_id
+      include: true
+    - name: drug
+      table: drug_exposure
+      date_col: drug_exposure_start_date
+      source_concept_col: drug_concept_id
+      standard_concept_col: drug_concept_id
+      include: true
+    - name: procedure
+      table: procedure_occurrence
+      date_col: procedure_date
+      source_concept_col: procedure_source_concept_id
+      standard_concept_col: procedure_concept_id
+      include: true
+    - name: device
+      table: device_exposure
+      date_col: device_exposure_start_date
+      source_concept_col: device_source_concept_id
+      standard_concept_col: device_concept_id
+      include: true
+    - name: measurement
+      table: measurement
+      date_col: measurement_date
+      source_concept_col: measurement_concept_id
+      standard_concept_col: measurement_concept_id
+      include: true
+    - name: observation
+      table: observation
+      date_col: observation_date
+      source_concept_col: observation_source_concept_id
+      standard_concept_col: observation_concept_id
+      include: true
+    - name: visit
+      table: visit_occurrence
+      date_col: visit_start_date
+      source_concept_col: visit_concept_id
+      standard_concept_col: visit_concept_id
+      include: false
+
+tokens:
+  min_persons: 50
+  rollup:
+    max_levels: 2
+    min_parent_code_length: 3
+    excluded_parent_classes:
+      - ICD10 Chapter
+      - ICD10 SubChapter
+      - ICD10fi SubChapter
+      - ICD9fi Chapter
+      - ICD9fi SubChapter
+      - ICD8fi Chapter
+      - ICD8fi SubChapter
+      - ATC 1st
+      - ATC 2nd
+      - ATC 3rd
+      - NCSPfi Level 0
+      - NCSPfi Level 1
+
+pairs:
+  window_days: 30
+
+pmi:
+  min_pair_persons: 10
+  shift_k: 1
+
+svd:
+  max_dims: 1000
+  power: 0.5
+
+dimensions:
+  candidates: [25, 50, 100, 200, 300, 500, 750, 1000]
+  select_by: related
+  tuning_share: 0.1
+  random_pairs: 100000
+  max_known_pairs: 100000
+
+known_pairs:
+  related_phoebe:
+    - Patient context
+  similar_phoebe:
+    - Ontology-parent
+    - Ontology-descendant
+
+regression:
+  n_targets: 50
+  candidates: 1000
+  max_selected: 50
+  n_lambdas: 40

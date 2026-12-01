@@ -1,0 +1,30 @@
++00.02 secs | 2026-12-01 13:51:48.097 | INFO | environment: build, run: source
++00.02 secs | 2026-12-01 13:51:48.102 | INFO | GOOGLE_CLOUD_PROJECT: atlas-development-270609
++00.03 secs | 2026-12-01 13:51:48.103 | INFO | DATASET_OMOP: atlas-development-270609.finngen_omop_dev_5k
++00.03 secs | 2026-12-01 13:51:48.104 | INFO | DATASET_WRITE: atlas-development-270609.sandbox
++00.03 secs | 2026-12-01 13:51:48.105 | INFO | OUTPUT_PREFIX: cooccurrence_5k_
++00.03 secs | 2026-12-01 13:51:48.106 | INFO | TABLE_CONCEPT_RECOMMENDED: atlas-development-270609.finngen_omop_dev.concept_recommended
++00.03 secs | 2026-12-01 13:51:48.107 | INFO | R: R version 4.6.1 (2026-06-24); system: Darwin 25.6.0; host: pgh3wjg66h-mac; user: javier
++00.03 secs | 2026-12-01 13:51:48.108 | INFO | time zone: Europe/Helsinki; working directory: /Users/javier/Documents/Repos/javier-gracia-tabuenca-tuni/Hecate/DATA/Cooccurrence/2_CreateTables/7_Regression
++00.04 secs | 2026-12-01 13:51:48.116 | INFO | packages: base 4.6.1, cli 3.6.6, compiler 4.6.1, datasets 4.6.1, dplyr 1.2.1, generics 0.1.4, glue 1.8.1, graphics 4.6.1, grDevices 4.6.1, lifecycle 1.0.5, magrittr 2.0.5, methods 4.6.1, ParallelLogger 3.5.1, pillar 1.11.1, pkgconfig 2.0.3, R6 2.6.1, rlang 1.3.0, rstudioapi 0.19.0, stats 4.6.1, tibble 3.3.1, tidyselect 1.2.1, utils 4.6.1, vctrs 0.7.3, yaml 2.3.12
++00.06 secs | 2026-12-01 13:51:48.138 | INFO | reading the embeddings and tokens
++00.40 secs | 2026-12-01 13:51:48.475 | INFO | embeddings: 3,945 tokens; d = 50
++00.40 secs | 2026-12-01 13:51:48.483 | INFO | selecting the targets
++00.42 secs | 2026-12-01 13:51:48.494 | INFO | targets: the 50 tokens with the most persons
++00.42 secs | 2026-12-01 13:51:48.496 | INFO | running the regression
++01.37 secs | 2026-12-01 13:51:49.448 | INFO | selected 497 related tokens for 50 targets
++01.37 secs | 2026-12-01 13:51:49.450 | INFO | writing the outputs
++04.86 secs | 2026-12-01 13:51:52.940 | INFO | related tokens: uploaded 497 rows to atlas-development-270609.sandbox.cooccurrence_5k_related_source
++04.94 secs | 2026-12-01 13:51:53.013 | INFO | timings:
+                         step_name          start_time            end_time
+ reading the embeddings and tokens 2026-12-01 13:51:48 2026-12-01 13:51:48
+             selecting the targets 2026-12-01 13:51:48 2026-12-01 13:51:48
+            running the regression 2026-12-01 13:51:48 2026-12-01 13:51:49
+               writing the outputs 2026-12-01 13:51:49 2026-12-01 13:51:53
+                        Regression 2026-12-01 13:51:48 2026-12-01 13:51:53
+     duration
+ 00:00:00.343
+ 00:00:00.014
+ 00:00:00.955
+ 00:00:03.553
+ 00:00:04.931
