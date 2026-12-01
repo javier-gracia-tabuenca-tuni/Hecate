@@ -70,6 +70,7 @@ scripts
 # Precomputed data (large; kept out of git). READMEs and stats/logs are kept.
 DATA/Vocabulary/*
 !DATA/Vocabulary/README.md
+!DATA/Vocabulary/1_Research/
 DATA/Cooccurrence/*
 !DATA/Cooccurrence/README.md
 DATA/xCopyToPostgres/output_postgres_db/*
