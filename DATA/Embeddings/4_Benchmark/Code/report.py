@@ -100,9 +100,11 @@ def main():
             label = f"**{st}. {SETS[st]}**" if cat == "all" else ""
             # bold only the higher MRR of the two systems (neither when tied)
             tied = abs(ms["ours"]["mrr"] - ms["pantheon"]["mrr"]) < 5e-4
-            mrr = f"**{m['mrr']:.3f}**" if m["mrr"] == best_mrr and not tied else f"{m['mrr']:.3f}"
+            wins = m["mrr"] == best_mrr and not tied
+            mrr = f"**{m['mrr']:.3f}**" if wins else f"{m['mrr']:.3f}"
+            name = f"**{system}**" if wins else system  # the system with the higher MRR is bold too
             lines.append(f"| {label if system == 'ours' else ''} | {cat if system == 'ours' else ''} | "
-                         f"{m['n'] if system == 'ours' else ''} | {system} | {m['hit1']:.2f} | {m['hit5']:.2f} | "
+                         f"{m['n'] if system == 'ours' else ''} | {name} | {m['hit1']:.2f} | {m['hit5']:.2f} | "
                          f"{m['hit10']:.2f} | {mrr} | {m['not_found']:.2f} | {exact:.2f} |")
 
     comp = ["| Set | n | MRR ours − pantheon (95% CI) | Hit@1 only ours / only pantheon | McNemar p |", "|---|---|---|---|---|"]
@@ -177,7 +179,7 @@ def write_results_md(block, by_q, scored, rank):
            "- **Hit@1 / Hit@5 / Hit@10**: share of queries where the expected standard concept is ranked 1st / in the top 5 "
            "/ in the top 10.",
            "- **MRR** (mean reciprocal rank): average of 1/rank (rank 1 → 1, rank 2 → 0.5, …; 0 if not in the top 100). "
-           "The main score; the higher of the two systems is in bold.",
+           "The main score; the higher of the two systems is in bold, and so is that system's name (neither when tied).",
            "- **Not found**: share of queries whose expected concept is not in the top 100.",
            "- **Exact match**: share of queries whose top result has score 1.0, i.e. the query text matched a concept name "
            "or synonym exactly (rather than through embedding similarity).", "",
